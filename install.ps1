@@ -299,15 +299,9 @@ could not download $asset from release $Version of $Repo.
     }
 
     Write-Step 'Verifying the release signature'
-    # The hybrid (Ed25519 + ML-DSA-65) signature first; SHA256SUMS.sig is the older, Ed25519-only one.
-    $sigPath = Join-Path $Tmp 'SHA256SUMS.hybrid.sig'
+    $sigPath = Join-Path $Tmp 'SHA256SUMS.sig'
     $haveSig = $true
-    try { Get-Asset -Name 'SHA256SUMS.hybrid.sig' -Destination $sigPath } catch { $haveSig = $false }
-    if (-not $haveSig) {
-        $sigPath = Join-Path $Tmp 'SHA256SUMS.sig'
-        $haveSig = $true
-        try { Get-Asset -Name 'SHA256SUMS.sig' -Destination $sigPath } catch { $haveSig = $false }
-    }
+    try { Get-Asset -Name 'SHA256SUMS.sig' -Destination $sigPath } catch { $haveSig = $false }
 
     function Get-KeyId {
         param([byte[]]$Raw)
@@ -340,79 +334,29 @@ could not download $asset from release $Version of $Repo.
         return $null
     }
 
-    # Find an openssl.exe that can verify ML-DSA-65 (OpenSSL 3.5 or newer), by proving it can.
-    function Find-MlDsaOpenSsl {
-        $cands = @()
-        $onPath = Get-Command openssl -ErrorAction SilentlyContinue
-        if ($onPath) { $cands += $onPath.Source }
-        foreach ($root in @($env:ProgramFiles, ${env:ProgramFiles(x86)})) {
-            if ($root) { $cands += (Join-Path $root 'Git\usr\bin\openssl.exe') }
-        }
-        foreach ($c in $cands) {
-            if (-not (Test-Path -LiteralPath $c)) { continue }
-            $d = Join-Path $Tmp ('probe-' + [Guid]::NewGuid().ToString('N'))
-            New-Item -ItemType Directory -Path $d | Out-Null
-            try {
-                Invoke-Native { & $c genpkey -algorithm ML-DSA-65 -out (Join-Path $d 'k.pem') *> $null }
-                if ($LASTEXITCODE -ne 0) { continue }
-                [IO.File]::WriteAllBytes((Join-Path $d 'm'), [byte[]](120))
-                Invoke-Native { & $c pkeyutl -sign -inkey (Join-Path $d 'k.pem') -rawin -in (Join-Path $d 'm') -pkeyopt context-string:t -out (Join-Path $d 's') *> $null }
-                if ($LASTEXITCODE -ne 0) { continue }
-                Invoke-Native { & $c pkeyutl -verify -inkey (Join-Path $d 'k.pem') -rawin -in (Join-Path $d 'm') -pkeyopt context-string:t -sigfile (Join-Path $d 's') *> $null }
-                if ($LASTEXITCODE -eq 0) { return $c }
-            } finally { Remove-Item -Recurse -Force $d -ErrorAction SilentlyContinue }
-        }
-        return $null
-    }
-
     $signed = $false
-    $signedHow = ''
     if ($haveSig) {
         $sigLines = @(Get-Content -Path $sigPath)
-        $header = if ($sigLines.Count -ge 1) { $sigLines[0].Trim() } else { '' }
-        if ($header -cne 'maple-harness-release-signature v1' -and $header -cne 'maple-harness-release-signature v2') {
-            Fail 'the release signature has an unexpected header. Nothing has been installed.'
+        if ($sigLines.Count -lt 1 -or $sigLines[0].Trim() -ne 'maple-harness-release-signature v1') {
+            Fail 'SHA256SUMS.sig is not a release signature (unexpected header). Nothing has been installed.'
         }
-        # Each field once, nothing unknown, names case-sensitive: as strict as the programs' own parser.
-        $f = [System.Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)
+        $f = @{}
         foreach ($l in $sigLines | Select-Object -Skip 1) {
-            if (-not $l.Trim()) { continue }
             $k, $v = $l -split ':', 2
-            $k = $k.Trim()
-            if ($f.ContainsKey($k) -or @('key', 'tag', 'sig', 'mldsa65') -cnotcontains $k) {
-                Fail 'the release signature has a repeated or unknown field. Nothing has been installed.'
-            }
-            $f[$k] = if ($v) { $v.Trim() } else { '' }
+            if ($v) { $f[$k.Trim()] = $v.Trim() }
         }
-        foreach ($k in @('key', 'tag', 'sig', 'mldsa65')) { if (-not $f.ContainsKey($k)) { $f[$k] = '' } }
-        if (-not ($f['key'] -and $f['tag'] -and $f['sig'])) { Fail 'the release signature is incomplete. Nothing has been installed.' }
-        if ($header -ceq 'maple-harness-release-signature v2' -and -not $f['mldsa65']) { Fail 'the hybrid release signature has no ML-DSA part. Nothing has been installed.' }
-        if ($header -ceq 'maple-harness-release-signature v1' -and $f['mldsa65']) { Fail 'the release signature is malformed (an ML-DSA part in a v1 file). Nothing has been installed.' }
-        # Nothing from the file reaches the console or a command before it has a strict shape.
-        if ($f['key'] -cnotmatch '^[0-9a-f]{16}$') { Fail 'the release signature names no valid key id. Nothing has been installed.' }
-        if ($f['tag'] -cnotmatch '^v?[0-9A-Za-z][0-9A-Za-z.+-]{0,63}$') { Fail 'the release signature names no valid release. Nothing has been installed.' }
-        # Ed25519: 64 bytes (88 base64 characters); ML-DSA-65: 3309 bytes (4412).
-        if ($f['sig'] -cnotmatch '^[A-Za-z0-9+/]{86}==$') { Fail 'the Ed25519 signature has the wrong shape. Nothing has been installed.' }
-        if ($f['mldsa65'] -and $f['mldsa65'] -cnotmatch '^[A-Za-z0-9+/]{4412}$') { Fail 'the ML-DSA-65 signature has the wrong shape. Nothing has been installed.' }
+        if (-not ($f['key'] -and $f['tag'] -and $f['sig'])) { Fail 'SHA256SUMS.sig is incomplete. Nothing has been installed.' }
         if ($Version -ne 'latest' -and $f['tag'] -ne $Version) {
             Fail "the signature is for release $($f['tag']), not ${Version}: it was moved from another release. Nothing has been installed."
         }
 
         $ring = Resolve-Setting '' 'MAPLEHARNESS_RELEASE_KEYS' $DefaultReleaseKeys
-        $pubB64 = $null; $pqB64 = $null; $keyName = $null
-        $seenIds = @{}
+        $pubB64 = $null; $keyName = $null
         foreach ($entry in ($ring -split '[,\r\n]')) {
             $entry = $entry.Trim(); if (-not $entry) { continue }
             if ($entry.Contains('=')) { $name, $b64 = $entry -split '=', 2 } else { $name = 'key'; $b64 = $entry }
-            # A hybrid key is "<Ed25519 base64>:<ML-DSA-65 base64>" (":" is not in base64).
-            $pq = $null
-            if ($b64.Contains(':')) { $b64, $pq = $b64 -split ':', 2 }
             try { $raw = [Convert]::FromBase64String($b64) } catch { continue }
-            $id = Get-KeyId $raw
-            # Each key once: one listed twice (once without its ML-DSA half) is refused.
-            if ($seenIds.ContainsKey($id)) { Fail "release key $id is listed twice in the trusted keys: give each key once, with both halves. Nothing has been installed." }
-            $seenIds[$id] = $true
-            if ($id -ceq $f['key'] -and -not $pubB64) { $pubB64 = $b64; $pqB64 = $pq; $keyName = $name }
+            if ((Get-KeyId $raw) -eq $f['key']) { $pubB64 = $b64; $keyName = $name; break }
         }
         if (-not $pubB64) {
             if ($ring -like '*PLACEHOLDER-not-a-release-key*') {
@@ -426,17 +370,11 @@ this installer has no release key yet (it carries a placeholder), so it cannot v
             Fail "this release is signed by key $($f['key']), which this installer does not trust.`n`n  If the project rotated its key, get a newer installer. If you did not expect this, do not install. Nothing has been installed."
         }
 
-        # A hybrid key is satisfied only by a hybrid signature: an Ed25519 one alone is refused.
-        if ($pqB64 -and -not $f['mldsa65']) {
-            Fail "this release carries only an Ed25519 signature, but its key is hybrid (Ed25519 and ML-DSA-65): both are needed.`n`n  Nothing has been installed. Do not use these files."
-        }
-
         $msg = Join-Path $Tmp 'msg'
         $prefix = [Text.Encoding]::ASCII.GetBytes("maple-harness-release-v1`n$($f['tag'])`n")
         [IO.File]::WriteAllBytes($msg, $prefix + [IO.File]::ReadAllBytes($sumsPath))
         $sigBin = Join-Path $Tmp 'sig'
-        try { [IO.File]::WriteAllBytes($sigBin, [Convert]::FromBase64String($f['sig'])) }
-        catch { Fail 'the signature is not valid base64. Nothing has been installed.' }
+        [IO.File]::WriteAllBytes($sigBin, [Convert]::FromBase64String($f['sig']))
 
         $ossl = Find-Ed25519OpenSsl
         if ($ossl) {
@@ -448,41 +386,6 @@ this installer has no release key yet (it carries a placeholder), so it cannot v
             Invoke-Native { & $ossl pkeyutl -verify -pubin -inkey $pemPath -rawin -in $msg -sigfile $sigBin *> $null }
             if ($LASTEXITCODE -ne 0) {
                 Fail "the signature on SHA256SUMS does NOT match. The release was altered after it was signed, or is not genuine.`n`n  Nothing has been installed. Do not use these files."
-            }
-            if ($pqB64) {
-                # The ML-DSA-65 half, where this OpenSSL can (3.5 or newer): the same message, context "maple-harness-release".
-                $pqOssl = Find-MlDsaOpenSsl
-                if ($pqOssl) {
-                    # An ML-DSA-65 public key in DER is a fixed 22-byte prefix and the 1952 raw bytes.
-                    $pqDer = [byte[]](0x30,0x82,0x07,0xb2,0x30,0x0b,0x06,0x09,0x60,0x86,0x48,0x01,0x65,0x03,0x04,0x03,0x12,0x03,0x82,0x07,0xa1,0x00) + [Convert]::FromBase64String($pqB64)
-                    $pqPem = "-----BEGIN PUBLIC KEY-----`n" + (([Convert]::ToBase64String($pqDer)) -replace '(.{64})', "`$1`n").TrimEnd() + "`n-----END PUBLIC KEY-----`n"
-                    $pqPemPath = Join-Path $Tmp 'pq.pem'
-                    [IO.File]::WriteAllText($pqPemPath, $pqPem)
-                    $pqSigBin = Join-Path $Tmp 'pqsig'
-                    try { [IO.File]::WriteAllBytes($pqSigBin, [Convert]::FromBase64String($f['mldsa65'])) }
-                    catch { Fail 'the ML-DSA signature is not valid base64. Nothing has been installed.' }
-                    Invoke-Native { & $pqOssl pkeyutl -verify -pubin -inkey $pqPemPath -rawin -in $msg -pkeyopt context-string:maple-harness-release -sigfile $pqSigBin *> $null }
-                    if ($LASTEXITCODE -ne 0) {
-                        Fail "the ML-DSA-65 signature on SHA256SUMS does NOT match. The release was altered after it was signed, or is not genuine.`n`n  Nothing has been installed. Do not use these files."
-                    }
-                    $signedHow = ' (Ed25519 + ML-DSA-65)'
-                } else {
-                    # An installed maple-harness from 4.0 checks both halves with its own keys; one from
-                    # before cannot read the hybrid file, and its "no" means nothing here.
-                    $existingPq = Join-Path $InstallLocation 'maple-harness.exe'
-                    $pqViaInstalled = $false
-                    if (Test-Path -LiteralPath $existingPq) {
-                        Invoke-Native { & $existingPq update --verify-release $sumsPath --sig $sigPath --version $f['tag'] *> $null }
-                        $pqViaInstalled = ($LASTEXITCODE -eq 0)
-                    }
-                    if ($pqViaInstalled) {
-                        $signedHow = ' (Ed25519 + ML-DSA-65, the second via the installed maple-harness)'
-                    } elseif ($env:MAPLEHARNESS_REQUIRE_MLDSA) {
-                        Fail "the release's ML-DSA-65 signature cannot be checked here (OpenSSL 3.5 or newer is needed), and MAPLEHARNESS_REQUIRE_MLDSA is set.`n`n  Nothing has been installed. Install OpenSSL 3.5 or newer and run this again."
-                    } else {
-                        $signedHow = ' (Ed25519; this OpenSSL cannot check the ML-DSA-65 half, 3.5 or newer can)'
-                    }
-                }
             }
             $signed = $true
         } else {
@@ -496,7 +399,7 @@ this installer has no release key yet (it carries a placeholder), so it cannot v
                 $signed = $true
             }
         }
-        if ($signed) { Write-Info "signed by $keyName for $($f['tag'])$signedHow" }
+        if ($signed) { Write-Info "signed by $keyName for $($f['tag'])" }
     }
 
     if (-not $signed) {
@@ -508,7 +411,7 @@ this installer has no release key yet (it carries a placeholder), so it cannot v
             Write-Info 'this release is not signed; verifying its checksums only'
         } elseif (-not $haveSig) {
             Fail @"
-this release is not signed (no SHA256SUMS.hybrid.sig), so its authenticity cannot be checked.
+this release is not signed (no SHA256SUMS.sig), so its authenticity cannot be checked.
 
   Nothing has been installed. If you are sure about where you got it,
   -SkipVerify installs anyway (checksums are still enforced).
