@@ -314,24 +314,6 @@ openssl_ed25519() {
   return 1
 }
 
-# openssl_mldsa prints the openssl that can verify ML-DSA-65 (OpenSSL 3.5 or
-# newer), or nothing. Proven by signing and verifying, as above.
-openssl_mldsa() {
-  local cand
-  for cand in "${MAPLEHARNESS_OPENSSL:-openssl}" /opt/homebrew/opt/openssl/bin/openssl /usr/local/opt/openssl/bin/openssl; do
-    command -v "$cand" >/dev/null 2>&1 || continue
-    local d; d=$(mktemp -d) || continue
-    if "$cand" genpkey -algorithm ML-DSA-65 -out "$d/k.pem" >/dev/null 2>&1 \
-       && printf x > "$d/m" \
-       && "$cand" pkeyutl -sign -inkey "$d/k.pem" -rawin -in "$d/m" -pkeyopt context-string:t -out "$d/s" >/dev/null 2>&1 \
-       && "$cand" pkeyutl -verify -inkey "$d/k.pem" -rawin -in "$d/m" -pkeyopt context-string:t -sigfile "$d/s" >/dev/null 2>&1; then
-      rm -rf "$d"; printf '%s' "$cand"; return 0
-    fi
-    rm -rf "$d"
-  done
-  return 1
-}
-
 # key_id <base64 public key> — first 8 bytes of its SHA-256, in hex: the id a
 # signature file carries.
 key_id() {
@@ -347,53 +329,21 @@ sig_field() { awk -F': *' -v k="$2" '$1 == k { print $2; exit }' "$1" | tr -d '\
 # verify_signature <SHA256SUMS> <sigfile> — sets SIGNED_BY and SIGNED_TAG, or
 # exits with an explanation.
 verify_signature() {
-  local sums="$1" sigf="$2" header keyid tag sigb64 pqb64 line name pub pq id ossl d found="" ids
+  local sums="$1" sigf="$2" header keyid tag sigb64 line name pub id ossl d found=""
   header=$(head -n1 "$sigf" | tr -d '\r')
-  case "$header" in
-    "maple-harness-release-signature v1"|"maple-harness-release-signature v2") ;;
-    *) err "the release signature has an unexpected header. Nothing has been installed." ;;
-  esac
-  # Each field once, nothing unknown: as strict as the programs' own parser.
-  if tail -n +2 "$sigf" | tr -d '\r' | awk -F': *' 'NF { if (seen[$1]++ || ($1 != "key" && $1 != "tag" && $1 != "sig" && $1 != "mldsa65")) bad = 1 } END { exit !bad }'; then
-    err "the release signature has a repeated or unknown field. Nothing has been installed."
-  fi
-  pqb64=$(sig_field "$sigf" mldsa65)
-  case "$header" in
-    *v2) [ -n "$pqb64" ] || err "the hybrid release signature has no ML-DSA part. Nothing has been installed." ;;
-    *) [ -z "$pqb64" ] || err "the release signature is malformed (an ML-DSA part in a v1 file). Nothing has been installed." ;;
-  esac
+  [ "$header" = "maple-harness-release-signature v1" ] || err "SHA256SUMS.sig is not a release signature (unexpected header). Nothing has been installed."
   keyid=$(sig_field "$sigf" key); tag=$(sig_field "$sigf" tag); sigb64=$(sig_field "$sigf" sig)
-  [ -n "$keyid" ] && [ -n "$tag" ] && [ -n "$sigb64" ] || err "the release signature is incomplete. Nothing has been installed."
-  # Nothing from the file reaches the terminal or a command before it has a strict shape.
-  # Lengths by ${#...} and characters by case patterns, in the C locale: no regex repeat counts,
-  # which BSD (macOS) and busybox grep cap at 255.
-  local LC_ALL=C
-  [ "${#keyid}" -eq 16 ] && case "$keyid" in *[!0-9a-f]*) false ;; esac \
-    || err "the release signature names no valid key id. Nothing has been installed."
-  [ "${#tag}" -ge 1 ] && [ "${#tag}" -le 65 ] && case "$tag" in *[!0-9A-Za-z.+-]*|[.+-]*|v[.+-]*) false ;; esac \
-    || err "the release signature names no valid release. Nothing has been installed."
-  # Ed25519: 64 bytes (86 base64 characters and "=="); ML-DSA-65: 3309 bytes (4412, no padding).
-  [ "${#sigb64}" -eq 88 ] && case "${sigb64%==}" in *[!A-Za-z0-9+/]*) false ;; esac && [ "${sigb64%==}" != "$sigb64" ] \
-    || err "the Ed25519 signature has the wrong shape. Nothing has been installed."
-  if [ -n "$pqb64" ]; then
-    [ "${#pqb64}" -eq 4412 ] && case "$pqb64" in *[!A-Za-z0-9+/]*) false ;; esac \
-      || err "the ML-DSA-65 signature has the wrong shape. Nothing has been installed."
-  fi
+  [ -n "$keyid" ] && [ -n "$tag" ] && [ -n "$sigb64" ] || err "SHA256SUMS.sig is incomplete. Nothing has been installed."
   if [ "$VERSION" != "latest" ] && [ "$tag" != "$VERSION" ]; then
     err "the signature is for release ${tag}, not ${VERSION}: it was moved from another release. Nothing has been installed."
   fi
 
-  # Which trusted key made it? Each key once: one listed twice (once without its ML-DSA half) is refused.
-  ids=" "
+  # Which trusted key made it?
   while IFS= read -r line; do
     line=$(printf '%s' "$line" | tr -d ' \r'); [ -n "$line" ] || continue
     case "$line" in *=*) name="${line%%=*}"; pub="${line#*=}" ;; *) name="key"; pub="$line" ;; esac
-    # A hybrid key is "<Ed25519 base64>:<ML-DSA-65 base64>" (":" is not in base64).
-    pq=""; case "$pub" in *:*) pq="${pub#*:}"; pub="${pub%%:*}" ;; esac
     id=$(key_id "$pub") || continue
-    case "$ids" in *" $id "*) err "release key ${id} is listed twice in the trusted keys: give each key once, with both halves. Nothing has been installed." ;; esac
-    ids="${ids}${id} "
-    if [ "$id" = "$keyid" ] && [ -z "$found" ]; then found=1; SIGNED_BY="$name"; SIGNED_PUB="$pub"; SIGNED_PQ="$pq"; fi
+    if [ "$id" = "$keyid" ]; then found=1; SIGNED_BY="$name"; SIGNED_PUB="$pub"; break; fi
   done <<KEYS
 $(printf '%s' "$RELEASE_KEYS" | tr ',' '\n')
 KEYS
@@ -412,12 +362,6 @@ KEYS
   Nothing has been installed."
   fi
   SIGNED_TAG="$tag"
-  # A hybrid key is satisfied only by a hybrid signature: an Ed25519 one alone is refused.
-  if [ -n "$SIGNED_PQ" ] && [ -z "$pqb64" ]; then
-    err "this release carries only an Ed25519 signature, but its key is hybrid (Ed25519 and ML-DSA-65): both are needed.
-
-  Nothing has been installed. Do not use these files."
-  fi
 
   d=$(mktemp -d)
   printf 'maple-harness-release-v1\n%s\n' "$tag" > "$d/msg"; cat "$sums" >> "$d/msg"
@@ -428,34 +372,7 @@ KEYS
     { printf '\x30\x2a\x30\x05\x06\x03\x2b\x65\x70\x03\x21\x00'; printf '%s' "$SIGNED_PUB" | base64 -d; } > "$d/pub.der"
     { echo '-----BEGIN PUBLIC KEY-----'; base64 < "$d/pub.der" | tr -d '\n' | fold -w 64; echo; echo '-----END PUBLIC KEY-----'; } > "$d/pub.pem"
     if "$ossl" pkeyutl -verify -pubin -inkey "$d/pub.pem" -rawin -in "$d/msg" -sigfile "$d/sig" >/dev/null 2>&1; then
-      if [ -z "$SIGNED_PQ" ]; then rm -rf "$d"; return 0; fi
-      # The ML-DSA-65 half, where this OpenSSL can (3.5 or newer). The same message, context "maple-harness-release".
-      if ossl=$(openssl_mldsa); then
-        # An ML-DSA-65 public key in DER is a fixed 22-byte prefix and the 1952 raw bytes.
-        { printf '\x30\x82\x07\xb2\x30\x0b\x06\x09\x60\x86\x48\x01\x65\x03\x04\x03\x12\x03\x82\x07\xa1\x00'; printf '%s' "$SIGNED_PQ" | base64 -d; } > "$d/pq.der"
-        { echo '-----BEGIN PUBLIC KEY-----'; base64 < "$d/pq.der" | tr -d '\n' | fold -w 64; echo; echo '-----END PUBLIC KEY-----'; } > "$d/pq.pem"
-        printf '%s' "$pqb64" | base64 -d > "$d/pqsig" 2>/dev/null || err "the ML-DSA signature is not valid base64. Nothing has been installed."
-        if "$ossl" pkeyutl -verify -pubin -inkey "$d/pq.pem" -rawin -in "$d/msg" -pkeyopt context-string:maple-harness-release -sigfile "$d/pqsig" >/dev/null 2>&1; then
-          rm -rf "$d"; SIGNED_HOW=" (Ed25519 + ML-DSA-65)"; return 0
-        fi
-        rm -rf "$d"
-        err "the ML-DSA-65 signature on SHA256SUMS does NOT match. The release was altered after it was signed, or is not genuine.
-
-  Nothing has been installed. Do not use these files."
-      fi
-      # This OpenSSL cannot check ML-DSA-65. An installed maple-harness from 4.0 can (its own keys,
-      # both halves); one from before cannot read the hybrid file, and its "no" means nothing here.
-      if [ -x "${bindir}/maple-harness" ] \
-         && "${bindir}/maple-harness" update --verify-release "$sums" --sig "$sigf" --version "$tag" >/dev/null 2>&1; then
-        rm -rf "$d"; SIGNED_HOW=" (Ed25519 + ML-DSA-65, the second via the installed maple-harness)"; return 0
-      fi
-      rm -rf "$d"
-      if [ -n "${MAPLEHARNESS_REQUIRE_MLDSA:-}" ]; then
-        err "the release's ML-DSA-65 signature cannot be checked here (OpenSSL 3.5 or newer is needed), and MAPLEHARNESS_REQUIRE_MLDSA is set.
-
-  Nothing has been installed. Install OpenSSL 3.5 or newer and run this again."
-      fi
-      SIGNED_HOW=" (Ed25519; this OpenSSL cannot check the ML-DSA-65 half, 3.5 or newer can)"; return 0
+      rm -rf "$d"; return 0
     fi
     rm -rf "$d"
     err "the signature on SHA256SUMS does NOT match. The release was altered after it was signed, or is not genuine.
@@ -477,19 +394,15 @@ KEYS
   return 2
 }
 
-SIGNED_BY=""; SIGNED_TAG=""; SIGNED_PUB=""; SIGNED_PQ=""; SIGNED_HOW=""
+SIGNED_BY=""; SIGNED_TAG=""; SIGNED_PUB=""
 if ! fetch "SHA256SUMS" "${tmp}/SHA256SUMS" 2>/dev/null; then
   err "this release publishes no SHA256SUMS; refusing to install unverified binaries."
 fi
 step "Verifying the release signature"
-# The hybrid (Ed25519 + ML-DSA-65) signature first; SHA256SUMS.sig is the older, Ed25519-only one.
-sigfile=""
-if fetch "SHA256SUMS.hybrid.sig" "${tmp}/SHA256SUMS.hybrid.sig" 2>/dev/null; then sigfile="${tmp}/SHA256SUMS.hybrid.sig"
-elif fetch "SHA256SUMS.sig" "${tmp}/SHA256SUMS.sig" 2>/dev/null; then sigfile="${tmp}/SHA256SUMS.sig"; fi
-if [ -n "$sigfile" ]; then
-  verify_signature "${tmp}/SHA256SUMS" "$sigfile" && vrc=0 || vrc=$?
+if fetch "SHA256SUMS.sig" "${tmp}/SHA256SUMS.sig" 2>/dev/null; then
+  verify_signature "${tmp}/SHA256SUMS" "${tmp}/SHA256SUMS.sig" && vrc=0 || vrc=$?
   if [ "$vrc" -eq 0 ]; then
-    info "${GREEN}✓${RESET} SHA256SUMS is signed by ${SIGNED_BY} for ${SIGNED_TAG}${SIGNED_HOW}"
+    info "${GREEN}✓${RESET} SHA256SUMS is signed by ${SIGNED_BY} for ${SIGNED_TAG}"
   elif [ -n "$SKIP_VERIFY" ]; then
     printf '%s!%s %s\n' "$RED" "$RESET" "the signature could not be checked here; continuing because of --skip-verify. The checksums still apply, but nothing proves they came from the project."
   else
@@ -509,9 +422,9 @@ else
     # unsigned release is refused, so stripping a signature does nothing.)
     info "this release is not signed; verifying its checksums only"
   elif [ -n "$SKIP_VERIFY" ]; then
-    printf '%s!%s %s\n' "$RED" "$RESET" "this release has no signature (SHA256SUMS.hybrid.sig); continuing because of --skip-verify. Nothing proves it came from the project."
+    printf '%s!%s %s\n' "$RED" "$RESET" "this release has no signature (SHA256SUMS.sig); continuing because of --skip-verify. Nothing proves it came from the project."
   else
-    err "this release is not signed (no SHA256SUMS.hybrid.sig), so its authenticity cannot be checked.
+    err "this release is not signed (no SHA256SUMS.sig), so its authenticity cannot be checked.
 
   Nothing has been installed. If you are sure about where you got it,
   --skip-verify installs anyway (checksums are still enforced)."
