@@ -23,11 +23,12 @@
 # choke on.
 #
 # Every release is signed. The installer checks SHA256SUMS against the
-# project's Ed25519 release key (built into this script, and into the
-# binaries) before it trusts a single hash in it, and refuses to install
-# when it cannot. It needs OpenSSL 3 for that; without it, an already
-# installed maple-harness can do the check; with neither, it stops and says
-# how to proceed. See https://kinncj.github.io/maple-harness/docs/install.html.
+# project's release key (built into this script, and into the binaries)
+# before it trusts a single hash in it, and refuses a signature that does not
+# match. It needs OpenSSL 3 for that; without it, an already installed
+# maple-harness can do the check; with neither (a stock Mac, OpenSSL 1.1), it
+# installs on the checksums and says so, or refuses with
+# MAPLEHARNESS_REQUIRE_SIGNATURE=1. See https://kinncj.github.io/maple-harness/docs/install.html.
 #
 # Environment overrides:
 #   MAPLEHARNESS_VERSION   release tag to install (default: latest)
@@ -43,12 +44,9 @@ REPO="${MAPLEHARNESS_REPO:-kinncj/maple-harness-dist}"
 VERSION="${MAPLEHARNESS_VERSION:-latest}"
 BINARIES=("maple-proxy" "maple-harness")
 
-# The keys releases are signed with, "name=base64 Ed25519 public key", one
-# per line. Must match common/pkg/selfupdate/keys.go (a test enforces it).
-# The placeholder is a real key whose private half does not exist: until the
-# project's release key replaces it, no release can verify, so this script
-# refuses to install one — which is the point.
-RELEASE_KEYS="${MAPLEHARNESS_RELEASE_KEYS:-PLACEHOLDER-not-a-release-key=kdIYytfg0VNDBAGp4Lco4AjgX+p/7m/mdJsFcSjO5K0=}"
+# The keys releases are signed with, "name=<ed25519 base64>:<ml-dsa-65 base64>",
+# comma separated. Must match common/pkg/selfupdate/keys.go (a test enforces it).
+RELEASE_KEYS="${MAPLEHARNESS_RELEASE_KEYS:-current=1XGlJ101khS7yQlsN+s16TlDKd5qSIiiwPATvDiMW9k=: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}"
 
 # Releases API base and public-download base. Overridable for one reason
 # only: this script's own tests drive both paths against a local stub, and
@@ -78,8 +76,8 @@ Install the MapleHarness binaries.
   --install-location DIR   where to put the binaries (default: /usr/local/bin)
   --no-herdr               skip the herdr integration entirely
   --quiet                  suppress the logo
-  --skip-verify            install even if the release signature cannot be checked
-                           (the checksums are still enforced). Not recommended.
+  --skip-verify            install a release that is not signed, or whose attestation
+                           fails (the checksums are still enforced). Not recommended.
   -h, --help               this message
 
 Environment:
@@ -87,6 +85,8 @@ Environment:
   MAPLEHARNESS_BIN_DIR   install directory
   MAPLEHARNESS_REPO      owner/repo to install from
   GITHUB_TOKEN           optional (avoids rate limits, or needed for a private fork)
+  MAPLEHARNESS_REQUIRE_SIGNATURE  set to refuse, rather than install on the checksums,
+                         when this machine cannot check the release signature
   MAPLEHARNESS_RELEASE_KEYS  trusted release keys (name=base64 public key, comma
                          separated) instead of the ones built into this script
 EOF
@@ -295,11 +295,22 @@ case "$bindir" in "~"/*) bindir="${HOME}/${bindir#"~"/}" ;; esac
 # exact bytes of SHA256SUMS, so a signature cannot be moved to another
 # release or another file.
 
+# openssl_candidates sets OPENSSL_CANDS: MAPLEHARNESS_OPENSSL alone when it is set (it chooses the
+# OpenSSL, so a typo is refused rather than quietly replaced), otherwise the one on PATH, then Homebrew's.
+openssl_candidates() {
+  if [ -n "${MAPLEHARNESS_OPENSSL:-}" ]; then
+    OPENSSL_CANDS=("$MAPLEHARNESS_OPENSSL")
+  else
+    OPENSSL_CANDS=(openssl /opt/homebrew/opt/openssl/bin/openssl /usr/local/opt/openssl/bin/openssl)
+  fi
+}
+
 # openssl_ed25519 prints the openssl that can verify Ed25519 with raw input,
 # or nothing. macOS ships LibreSSL, which cannot; Homebrew's OpenSSL can.
 openssl_ed25519() {
   local cand
-  for cand in "${MAPLEHARNESS_OPENSSL:-openssl}" /opt/homebrew/opt/openssl/bin/openssl /usr/local/opt/openssl/bin/openssl; do
+  openssl_candidates
+  for cand in "${OPENSSL_CANDS[@]}"; do
     command -v "$cand" >/dev/null 2>&1 || continue
     # Prove it, rather than trusting a version string: sign and verify.
     local d; d=$(mktemp -d) || continue
@@ -314,11 +325,37 @@ openssl_ed25519() {
   return 1
 }
 
+# openssl_mldsa prints the openssl that can verify ML-DSA-65 (OpenSSL 3.5 or
+# newer), or nothing. Proven by signing and verifying, as above.
+openssl_mldsa() {
+  local cand
+  openssl_candidates
+  for cand in "${OPENSSL_CANDS[@]}"; do
+    command -v "$cand" >/dev/null 2>&1 || continue
+    local d; d=$(mktemp -d) || continue
+    if "$cand" genpkey -algorithm ML-DSA-65 -out "$d/k.pem" >/dev/null 2>&1 \
+       && printf x > "$d/m" \
+       && "$cand" pkeyutl -sign -inkey "$d/k.pem" -rawin -in "$d/m" -pkeyopt context-string:t -out "$d/s" >/dev/null 2>&1 \
+       && "$cand" pkeyutl -verify -inkey "$d/k.pem" -rawin -in "$d/m" -pkeyopt context-string:t -sigfile "$d/s" >/dev/null 2>&1; then
+      rm -rf "$d"; printf '%s' "$cand"; return 0
+    fi
+    rm -rf "$d"
+  done
+  return 1
+}
+
+# b64d — decode base64 from stdin. GNU and busybox take -d; older macOS releases documented only
+# -D (or --decode). Reads its input once, so a failed first try can be retried.
+b64d() {
+  local in; in=$(cat)
+  printf '%s' "$in" | base64 -d 2>/dev/null || printf '%s' "$in" | base64 -D 2>/dev/null
+}
+
 # key_id <base64 public key> — first 8 bytes of its SHA-256, in hex: the id a
 # signature file carries.
 key_id() {
   local d; d=$(mktemp -d)
-  printf '%s' "$1" | base64 -d > "$d/raw" 2>/dev/null || { rm -rf "$d"; return 1; }
+  printf '%s' "$1" | b64d > "$d/raw" 2>/dev/null || { rm -rf "$d"; return 1; }
   if command -v sha256sum >/dev/null 2>&1; then sha256sum "$d/raw" | cut -c1-16
   else shasum -a 256 "$d/raw" | cut -c1-16; fi
   rm -rf "$d"
@@ -329,21 +366,55 @@ sig_field() { awk -F': *' -v k="$2" '$1 == k { print $2; exit }' "$1" | tr -d '\
 # verify_signature <SHA256SUMS> <sigfile> — sets SIGNED_BY and SIGNED_TAG, or
 # exits with an explanation.
 verify_signature() {
-  local sums="$1" sigf="$2" header keyid tag sigb64 line name pub id ossl d found=""
+  local sums="$1" sigf="$2" header keyid tag sigb64 pqb64 line name pub pq id ossl d found="" ids
+  # MAPLEHARNESS_OPENSSL naming no program is a typo: refused before anything else is tried.
+  if [ -n "${MAPLEHARNESS_OPENSSL:-}" ] && ! command -v "$MAPLEHARNESS_OPENSSL" >/dev/null 2>&1; then return 4; fi
   header=$(head -n1 "$sigf" | tr -d '\r')
-  [ "$header" = "maple-harness-release-signature v1" ] || err "SHA256SUMS.sig is not a release signature (unexpected header). Nothing has been installed."
+  case "$header" in
+    "maple-harness-release-signature v1"|"maple-harness-release-signature v2") ;;
+    *) err "the release signature has an unexpected header. Nothing has been installed." ;;
+  esac
+  # Each field once, nothing unknown: as strict as the programs' own parser.
+  if tail -n +2 "$sigf" | tr -d '\r' | awk -F': *' 'NF { if (seen[$1]++ || ($1 != "key" && $1 != "tag" && $1 != "sig" && $1 != "mldsa65")) bad = 1 } END { exit !bad }'; then
+    err "the release signature has a repeated or unknown field. Nothing has been installed."
+  fi
+  pqb64=$(sig_field "$sigf" mldsa65)
+  case "$header" in
+    *v2) [ -n "$pqb64" ] || err "the hybrid release signature has no ML-DSA part. Nothing has been installed." ;;
+    *) [ -z "$pqb64" ] || err "the release signature is malformed (an ML-DSA part in a v1 file). Nothing has been installed." ;;
+  esac
   keyid=$(sig_field "$sigf" key); tag=$(sig_field "$sigf" tag); sigb64=$(sig_field "$sigf" sig)
-  [ -n "$keyid" ] && [ -n "$tag" ] && [ -n "$sigb64" ] || err "SHA256SUMS.sig is incomplete. Nothing has been installed."
+  [ -n "$keyid" ] && [ -n "$tag" ] && [ -n "$sigb64" ] || err "the release signature is incomplete. Nothing has been installed."
+  # Nothing from the file reaches the terminal or a command before it has a strict shape.
+  # Lengths by ${#...} and characters by case patterns, in the C locale: no regex repeat counts,
+  # which BSD (macOS) and busybox grep cap at 255.
+  local LC_ALL=C
+  [ "${#keyid}" -eq 16 ] && case "$keyid" in *[!0-9a-f]*) false ;; esac \
+    || err "the release signature names no valid key id. Nothing has been installed."
+  [ "${#tag}" -ge 1 ] && [ "${#tag}" -le 65 ] && case "$tag" in *[!0-9A-Za-z.+-]*|[.+-]*|v[.+-]*) false ;; esac \
+    || err "the release signature names no valid release. Nothing has been installed."
+  # Ed25519: 64 bytes (86 base64 characters and "=="); ML-DSA-65: 3309 bytes (4412, no padding).
+  [ "${#sigb64}" -eq 88 ] && case "${sigb64%==}" in *[!A-Za-z0-9+/]*) false ;; esac && [ "${sigb64%==}" != "$sigb64" ] \
+    || err "the Ed25519 signature has the wrong shape. Nothing has been installed."
+  if [ -n "$pqb64" ]; then
+    [ "${#pqb64}" -eq 4412 ] && case "$pqb64" in *[!A-Za-z0-9+/]*) false ;; esac \
+      || err "the ML-DSA-65 signature has the wrong shape. Nothing has been installed."
+  fi
   if [ "$VERSION" != "latest" ] && [ "$tag" != "$VERSION" ]; then
     err "the signature is for release ${tag}, not ${VERSION}: it was moved from another release. Nothing has been installed."
   fi
 
-  # Which trusted key made it?
+  # Which trusted key made it? Each key once: one listed twice (once without its ML-DSA half) is refused.
+  ids=" "
   while IFS= read -r line; do
     line=$(printf '%s' "$line" | tr -d ' \r'); [ -n "$line" ] || continue
     case "$line" in *=*) name="${line%%=*}"; pub="${line#*=}" ;; *) name="key"; pub="$line" ;; esac
+    # A hybrid key is "<Ed25519 base64>:<ML-DSA-65 base64>" (":" is not in base64).
+    pq=""; case "$pub" in *:*) pq="${pub#*:}"; pub="${pub%%:*}" ;; esac
     id=$(key_id "$pub") || continue
-    if [ "$id" = "$keyid" ]; then found=1; SIGNED_BY="$name"; SIGNED_PUB="$pub"; break; fi
+    case "$ids" in *" $id "*) err "release key ${id} is listed twice in the trusted keys: give each key once, with both halves. Nothing has been installed." ;; esac
+    ids="${ids}${id} "
+    if [ "$id" = "$keyid" ] && [ -z "$found" ]; then found=1; SIGNED_BY="$name"; SIGNED_PUB="$pub"; SIGNED_PQ="$pq"; fi
   done <<KEYS
 $(printf '%s' "$RELEASE_KEYS" | tr ',' '\n')
 KEYS
@@ -362,17 +433,50 @@ KEYS
   Nothing has been installed."
   fi
   SIGNED_TAG="$tag"
+  # A hybrid key is satisfied only by a hybrid signature: an Ed25519 one alone is refused.
+  if [ -n "$SIGNED_PQ" ] && [ -z "$pqb64" ]; then
+    err "this release carries only an Ed25519 signature, but its key is hybrid (Ed25519 and ML-DSA-65): both are needed.
+
+  Nothing has been installed. Do not use these files."
+  fi
 
   d=$(mktemp -d)
   printf 'maple-harness-release-v1\n%s\n' "$tag" > "$d/msg"; cat "$sums" >> "$d/msg"
-  printf '%s' "$sigb64" | base64 -d > "$d/sig" 2>/dev/null || err "the signature is not valid base64. Nothing has been installed."
+  printf '%s' "$sigb64" | b64d > "$d/sig" 2>/dev/null || err "the signature is not valid base64. Nothing has been installed."
 
   if ossl=$(openssl_ed25519); then
     # An Ed25519 public key in DER is a fixed 12-byte prefix and the 32 raw bytes.
-    { printf '\x30\x2a\x30\x05\x06\x03\x2b\x65\x70\x03\x21\x00'; printf '%s' "$SIGNED_PUB" | base64 -d; } > "$d/pub.der"
+    { printf '\x30\x2a\x30\x05\x06\x03\x2b\x65\x70\x03\x21\x00'; printf '%s' "$SIGNED_PUB" | b64d; } > "$d/pub.der"
     { echo '-----BEGIN PUBLIC KEY-----'; base64 < "$d/pub.der" | tr -d '\n' | fold -w 64; echo; echo '-----END PUBLIC KEY-----'; } > "$d/pub.pem"
     if "$ossl" pkeyutl -verify -pubin -inkey "$d/pub.pem" -rawin -in "$d/msg" -sigfile "$d/sig" >/dev/null 2>&1; then
-      rm -rf "$d"; return 0
+      if [ -z "$SIGNED_PQ" ]; then rm -rf "$d"; return 0; fi
+      # The ML-DSA-65 half, where this OpenSSL can (3.5 or newer). The same message, context "maple-harness-release".
+      if ossl=$(openssl_mldsa); then
+        # An ML-DSA-65 public key in DER is a fixed 22-byte prefix and the 1952 raw bytes.
+        { printf '\x30\x82\x07\xb2\x30\x0b\x06\x09\x60\x86\x48\x01\x65\x03\x04\x03\x12\x03\x82\x07\xa1\x00'; printf '%s' "$SIGNED_PQ" | b64d; } > "$d/pq.der"
+        { echo '-----BEGIN PUBLIC KEY-----'; base64 < "$d/pq.der" | tr -d '\n' | fold -w 64; echo; echo '-----END PUBLIC KEY-----'; } > "$d/pq.pem"
+        printf '%s' "$pqb64" | b64d > "$d/pqsig" 2>/dev/null || err "the ML-DSA signature is not valid base64. Nothing has been installed."
+        if "$ossl" pkeyutl -verify -pubin -inkey "$d/pq.pem" -rawin -in "$d/msg" -pkeyopt context-string:maple-harness-release -sigfile "$d/pqsig" >/dev/null 2>&1; then
+          rm -rf "$d"; SIGNED_HOW=" (Ed25519 + ML-DSA-65)"; return 0
+        fi
+        rm -rf "$d"
+        err "the ML-DSA-65 signature on SHA256SUMS does NOT match. The release was altered after it was signed, or is not genuine.
+
+  Nothing has been installed. Do not use these files."
+      fi
+      # This OpenSSL cannot check ML-DSA-65. An installed maple-harness from 4.0 can (its own keys,
+      # both halves); one from before cannot read the hybrid file, and its "no" means nothing here.
+      if [ -x "${bindir}/maple-harness" ] \
+         && "${bindir}/maple-harness" update --verify-release "$sums" --sig "$sigf" --version "$tag" >/dev/null 2>&1; then
+        rm -rf "$d"; SIGNED_HOW=" (Ed25519 + ML-DSA-65, the second via the installed maple-harness)"; return 0
+      fi
+      rm -rf "$d"
+      if [ -n "${MAPLEHARNESS_REQUIRE_MLDSA:-}" ]; then
+        err "the release's ML-DSA-65 signature cannot be checked here (OpenSSL 3.5 or newer is needed), and MAPLEHARNESS_REQUIRE_MLDSA is set.
+
+  Nothing has been installed. Install OpenSSL 3.5 or newer and run this again."
+      fi
+      SIGNED_HOW=" (Ed25519; this OpenSSL cannot check the ML-DSA-65 half, 3.5 or newer can)"; return 0
     fi
     rm -rf "$d"
     err "the signature on SHA256SUMS does NOT match. The release was altered after it was signed, or is not genuine.
@@ -391,29 +495,121 @@ KEYS
     err "the installed maple-harness rejected the signature on SHA256SUMS. Nothing has been installed."
   fi
   rm -rf "$d"
+  # Nothing here could check it: 2 where no OpenSSL 3 is present (a stock Mac's LibreSSL, OpenSSL 1.1);
+  # 3 where an OpenSSL 3 or later failed the probe (FIPS mode without Ed25519, a broken OPENSSL_CONF, a
+  # full temp folder), said as such; 4 where MAPLEHARNESS_OPENSSL names no program (a typo: refused).
+  local cand
+  if [ -n "${MAPLEHARNESS_OPENSSL:-}" ] && ! command -v "$MAPLEHARNESS_OPENSSL" >/dev/null 2>&1; then return 4; fi
+  openssl_candidates
+  for cand in "${OPENSSL_CANDS[@]}"; do
+    command -v "$cand" >/dev/null 2>&1 || continue
+    # OpenSSL 3 or later (not LibreSSL, OpenSSL 1.x or BoringSSL's "OpenSSL 1.1.1 (compatible...)").
+    case "$("$cand" version 2>/dev/null)" in "OpenSSL "[3-9]*|"OpenSSL "[1-9][0-9]*) return 3 ;; esac
+  done
   return 2
 }
 
-SIGNED_BY=""; SIGNED_TAG=""; SIGNED_PUB=""
+SIGNED_BY=""; SIGNED_TAG=""; SIGNED_PUB=""; SIGNED_PQ=""; SIGNED_HOW=""; SIGNATURE_UNCHECKED=""
+
+# Releases published before releases were signed, as "tag sha256-of-their-SHA256SUMS". An unsigned
+# release installs only if its SHA256SUMS is exactly one of these (and is that tag, when one is asked
+# for); every later release must carry a signature. The same list is in install.ps1 (a test checks).
+# scripts/pre-signing-releases.sh prints it from the published releases. "latest" takes only
+# PRE_SIGNING_LATEST, the last stable release before signing (what "latest" was until a signed one):
+# never an older one, so "latest" cannot be rolled back to a release with problems since fixed.
+PRE_SIGNING_LATEST="v3.3.6"
+PRE_SIGNING_RELEASES="
+v4.0.0-rc3 ce88764b50dd506704e419232b02726ac1120f9ff04d0f64ddd721409069045f
+v4.0.0-rc2 23fef6956b3dac3130a106398773d6cbcbcc708c74c5e86c27dcafe48523703f
+v4.0.0-rc1 a8ac0310aa3d68531899652d021076bdb82a20c978972bd009b51b9fcfba94e1
+v3.3.6 56d32c8a5fa3077b7e0f6cc0533b03952e57586f71d21a5c3d08466432718bb6
+v3.3.5 96dba1828501bc07ccaba8c15e77552e99787dc98b5470b8389af359a15905fe
+v3.3.4 50cf36dbf34aea3fd2580e0581aa96d39f9913edfc050b88f0678e3c02013ebf
+v3.3.3 8b6a78d70515b9590cbffdcdb7832ed5739d9e49c7f54df87c377513f2da051e
+v3.3.2 ac31ad3ef3e9653a3c2263a83e4027b01b96401569c25f98689392c526892706
+v3.3.1 a40f5333f30eae8d937c3076f0764ff249af2087cb93036078cea9131b1340ee
+v3.3.0 d0a5fc713848395673f00d740cd97a88eacaed3664ab66a63712972017419763
+v3.2.0 1107eddb391fd85c1a770d15b3ccb3bdb303f2a08f64409c72641d0f31d10a61
+v3.1.0 db2c7bc233f27d21cdb2cd326f5c211fcc7b8690b409ca94ab88cbb7e1d34923
+v3.0.2 dbb08afc0f2fd4c393e42f32ddc6a70ab88e61ea68c02465628a26305d7e4c95
+v3.0.1 6f1aff98333423ddd89d2c2c895becfb625baee5afe930dd3300a7a6ce2f8b39
+v3.0.0 95b7aa22fbad2a2a3ddf4bbea48b2ef61d45015d5b763c2110f88cb96cf4959c
+v2.6.3 4a33401905b146f8130b6ae23bccf8f7ce5b95f209609f13c4722e6b1ab37382
+v2.6.2 ae85939871c9f008fbbb2c190d7718956b4803b7eccb8e1375dd36531d563afa
+v2.6.1 fc5d3323a96da94d815cea555540aabfbf8d6f459950cbbdc3670ee74ccb47b3
+v2.6.0 47b466898da4058a0278caaa3d736e379eddeab7d9c5220c65813585877cf325
+v2.5.0 9994d2c9ec49ed54b8fa301ede435e139d353f2964b4d671a2d145a6941bc679
+v2.4.0 5ef4229f4ecbea4c48b6ed401beb518eef9071219ab1d0d825721d936183d479
+v2.3.1 f03a9c8fca92807c98ce0c34faafb49225f26fb5cefdf4b1f6ee3ae0d5ed32b1
+v2.3.0 d96a43f96acaed359500be0a13a03449cdc34e65ec8a8449eece7336bcd51150
+v2.2.3 efc29961944bc3f84ff4a43d2f120bbaaf400e172414941297f69899a2a64400
+v2.2.2 e561636bdfd7de026242a0074463268cdcb3bd8cbab9519e59b8331c7b4c80f6
+v2.2.1 6c7943393bc541b8d8b7f52c88d80ffe33a42c995538e69df3f4b77f4427ebd6
+v2.2.0 522dffe8d57e9c25eabc6a6380a07581ee8475f872fecff71f524903fb07bd46
+v2.1.2 f65ee7f7c2973e574388cee6a15688aad03e86398842035ff479f143ee745f7d
+v2.1.1 32a64b4056853258487b4d6871aab66c200f6180a31e6b5678a0cefac4406e8d
+v2.1.0 2417287bede974ebb68fd187066ba6e62ae5d2285b9173cdf91e6f910424a476
+v2.0.1 d41db55f156408783cc1088da496804011d49165699e06a5cae858c0ade21258
+v2.0.0 f646e646603b221f8d2bddc654c31d5f1db33a25c9457af062e7e1bd5c42e564
+"
+# pre_signing_release <SHA256SUMS> — prints the tag when the file is one of those releases.
+pre_signing_release() {
+  local h line t
+  if command -v sha256sum >/dev/null 2>&1; then h=$(sha256sum "$1" | awk '{print $1}'); else h=$(shasum -a 256 "$1" | awk '{print $1}'); fi
+  while IFS= read -r line; do
+    [ -n "$line" ] || continue
+    t="${line%% *}"
+    [ "${line#* }" = "$h" ] || continue
+    if [ "$VERSION" = "$t" ] || { [ "$VERSION" = "latest" ] && [ "$t" = "$PRE_SIGNING_LATEST" ]; }; then printf '%s' "$t"; return 0; fi
+  done <<LIST
+$PRE_SIGNING_RELEASES
+LIST
+  return 1
+}
 if ! fetch "SHA256SUMS" "${tmp}/SHA256SUMS" 2>/dev/null; then
   err "this release publishes no SHA256SUMS; refusing to install unverified binaries."
 fi
 step "Verifying the release signature"
-if fetch "SHA256SUMS.sig" "${tmp}/SHA256SUMS.sig" 2>/dev/null; then
-  verify_signature "${tmp}/SHA256SUMS" "${tmp}/SHA256SUMS.sig" && vrc=0 || vrc=$?
+# The hybrid (Ed25519 + ML-DSA-65) signature first; SHA256SUMS.sig is the older, Ed25519-only one.
+sigfile=""
+if fetch "SHA256SUMS.hybrid.sig" "${tmp}/SHA256SUMS.hybrid.sig" 2>/dev/null; then sigfile="${tmp}/SHA256SUMS.hybrid.sig"
+elif fetch "SHA256SUMS.sig" "${tmp}/SHA256SUMS.sig" 2>/dev/null; then sigfile="${tmp}/SHA256SUMS.sig"; fi
+if [ -n "$sigfile" ]; then
+  verify_signature "${tmp}/SHA256SUMS" "$sigfile" && vrc=0 || vrc=$?
+  # The tag and signer come from the file: they count only once the signature checked out.
+  [ "$vrc" -eq 0 ] || { SIGNED_TAG=""; SIGNED_BY=""; }
   if [ "$vrc" -eq 0 ]; then
-    info "${GREEN}✓${RESET} SHA256SUMS is signed by ${SIGNED_BY} for ${SIGNED_TAG}"
+    info "${GREEN}✓${RESET} SHA256SUMS is signed by ${SIGNED_BY} for ${SIGNED_TAG}${SIGNED_HOW}"
   elif [ -n "$SKIP_VERIFY" ]; then
-    printf '%s!%s %s\n' "$RED" "$RESET" "the signature could not be checked here; continuing because of --skip-verify. The checksums still apply, but nothing proves they came from the project."
-  else
-    err "cannot check the release signature: this machine has no OpenSSL 3 (macOS's built-in one is too old),
-  and no maple-harness is installed yet to do it.
-
-  Either:
-    - install OpenSSL 3 (brew install openssl) and run this again, or
-    - verify by hand as https://kinncj.github.io/maple-harness/docs/install.html describes, then re-run with --skip-verify.
-
+    SIGNATURE_UNCHECKED=1
+    printf '%s!%s %s\n' "$RED" "$RESET" "the release signature was not checked; continuing because of --skip-verify. The checksums still apply, but nothing proves they came from the project."
+  elif [ "$vrc" -eq 4 ]; then
+    err "MAPLEHARNESS_OPENSSL names no program (${MAPLEHARNESS_OPENSSL}). Fix it or unset it, then run this again.
   Nothing has been installed."
+  elif [ "$vrc" -eq 3 ]; then
+    # Everyone must be able to install (owner, 2026-12-10): a machine whose OpenSSL cannot do Ed25519
+    # (RHEL in FIPS mode) goes on as one without OpenSSL 3 does, and says why; the attestation is still
+    # required where gh can check it.
+    [ -z "${MAPLEHARNESS_REQUIRE_SIGNATURE:-}" ] || err "the OpenSSL 3 here failed a test signature (FIPS mode, OPENSSL_CONF, a full temporary folder?), and MAPLEHARNESS_REQUIRE_SIGNATURE is set.
+  Nothing has been installed."
+    SIGNATURE_UNCHECKED=1
+    printf '%s!%s %s\n' "$RED" "$RESET" "the OpenSSL 3 here failed a test signature (FIPS mode without Ed25519, OPENSSL_CONF, or a full temporary folder), so the release signature was not checked; going on with its checksums."
+    info "Every update from now on checks the signature itself."
+  elif [ "$vrc" -ne 2 ]; then
+    err "the release signature could not be checked. Nothing has been installed."
+  elif [ -n "${MAPLEHARNESS_REQUIRE_SIGNATURE:-}" ]; then
+    err "cannot check the release signature: this machine has no OpenSSL 3 (macOS's built-in one cannot),
+  no maple-harness is installed yet to do it, and MAPLEHARNESS_REQUIRE_SIGNATURE is set.
+
+  Install OpenSSL 3 (brew install openssl) and run this again.
+  Nothing has been installed."
+  else
+    # Nothing here can check it: a stock Mac (its LibreSSL has no Ed25519), or an old system without
+    # OpenSSL 3. Install on the checksums, as every release before signing did, and say so. A signature
+    # that is checked and fails still stops everything above; once installed, every update checks it.
+    SIGNATURE_UNCHECKED=1
+    info "the release signature could not be checked on this machine (that needs OpenSSL 3); going on with its checksums."
+    info "Every update from now on checks the signature itself. To check it here too: brew install openssl, or install OpenSSL 3."
   fi
 else
   if [ -z "$SKIP_VERIFY" ] && [ -z "${MAPLEHARNESS_RELEASE_KEYS:-}" ] && case "$RELEASE_KEYS" in *PLACEHOLDER-not-a-release-key*) true ;; *) false ;; esac; then
@@ -422,9 +618,13 @@ else
     # unsigned release is refused, so stripping a signature does nothing.)
     info "this release is not signed; verifying its checksums only"
   elif [ -n "$SKIP_VERIFY" ]; then
-    printf '%s!%s %s\n' "$RED" "$RESET" "this release has no signature (SHA256SUMS.sig); continuing because of --skip-verify. Nothing proves it came from the project."
+    printf '%s!%s %s\n' "$RED" "$RESET" "this release has no signature (SHA256SUMS.hybrid.sig); continuing because of --skip-verify. Nothing proves it came from the project."
+  elif [ -z "${MAPLEHARNESS_REQUIRE_SIGNATURE:-}" ] && pre=$(pre_signing_release "${tmp}/SHA256SUMS"); then
+    # Published before releases were signed: its exact SHA256SUMS is built into this installer, which
+    # ties it to the project as a signature would. Anything else unsigned is refused below.
+    info "${GREEN}✓${RESET} ${pre} is from before releases were signed; its SHA256SUMS is the one this installer knows"
   else
-    err "this release is not signed (no SHA256SUMS.sig), so its authenticity cannot be checked.
+    err "this release is not signed (no SHA256SUMS.hybrid.sig), so its authenticity cannot be checked.
 
   Nothing has been installed. If you are sure about where you got it,
   --skip-verify installs anyway (checksums are still enforced)."
@@ -453,6 +653,9 @@ attest_expected() {  # every release from 3.0 has one: decided by the release's 
     rtag=$(curl -fsSL -H "Accept: application/vnd.github+json" "${API}/repos/${REPO}/releases/latest" 2>/dev/null \
       | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -n1) || rtag=""   # pipefail: a curl error is "not known"
   fi
+  # A signature that could not be checked vouches for nothing (not even its tag), so its release must be
+  # attested: every signed release is 4.0 or later, and has one.
+  [ -z "$SIGNATURE_UNCHECKED" ] || return 0
   [ -n "$rtag" ] || return 1               # not known (GitHub not answering): a rate limit must not stop installs
   # Fails closed: only a tag that reads as a version below 3 is spared ("v9-x" or "V9.0.0" is not).
   case "$rtag" in
@@ -468,6 +671,14 @@ check_release_tag() {
   if command -v sha256sum >/dev/null 2>&1; then got=$(sha256sum "${tmp}/RELEASE_TAG" | awk '{print $1}'); else got=$(shasum -a 256 "${tmp}/RELEASE_TAG" | awk '{print $1}'); fi
   [ "$got" = "$want" ] || { attest_fail "RELEASE_TAG does not match its checksum"; return; }
   named=$(tr -d '\r\n' < "${tmp}/RELEASE_TAG")
+  # A signature that could not be checked: only a release from 4.0 (every signed one) is taken, whatever
+  # GitHub's API says or does not say, so genuine older files cannot stand in (security review 259).
+  if [ -n "$SIGNATURE_UNCHECKED" ]; then
+    nmaj=${named#v}; nmaj=${nmaj%%[!0-9]*}
+    if [ -z "$nmaj" ] || [ "$nmaj" -lt 4 ]; then
+      attest_fail "the release signature could not be checked here, and the attested files are release ${named}: only a signed release (4.0 or later) is taken that way"; return
+    fi
+  fi
   if [ -n "$rtag" ] && [ "$named" != "$rtag" ]; then
     attest_fail "release ${rtag} carries the attested files of release ${named}: an older release's files under a newer name are how a fixed problem comes back"
   elif [ -z "$rtag" ]; then

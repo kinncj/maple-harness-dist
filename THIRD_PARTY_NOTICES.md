@@ -104,9 +104,9 @@ The modules compiled into `maple-harness` and `maple-proxy` on any of the releas
 | `github.com/yuin/goldmark-emoji` | v1.0.6 | MIT |
 | `go.opentelemetry.io/proto/otlp` | v1.11.0 | Apache-2.0 |
 | `go.uber.org/atomic` | v1.12.0 | MIT |
-| `golang.org/x/crypto` | v0.59.0 | BSD-3-Clause |
+| `golang.org/x/crypto` | v0.60.0 | BSD-3-Clause |
 | `golang.org/x/image` | v0.45.0 | BSD-3-Clause |
-| `golang.org/x/net` | v0.62.0 | BSD-3-Clause |
+| `golang.org/x/net` | v0.64.0 | BSD-3-Clause |
 | `golang.org/x/oauth2` | v0.37.0 | BSD-3-Clause |
 | `golang.org/x/sync` | v0.25.0 | BSD-3-Clause |
 | `golang.org/x/sys` | v0.50.0 | BSD-3-Clause |
@@ -6783,7 +6783,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### golang.org/x/crypto v0.59.0 — BSD-3-Clause
+### golang.org/x/crypto v0.60.0 — BSD-3-Clause
 
 `LICENSE`
 
@@ -6905,7 +6905,7 @@ rights granted to you under this License for this implementation of Go
 shall terminate as of the date such litigation is filed.
 ```
 
-### golang.org/x/net v0.62.0 — BSD-3-Clause
+### golang.org/x/net v0.64.0 — BSD-3-Clause
 
 `LICENSE`
 

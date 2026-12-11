@@ -15,7 +15,8 @@
 # The release to package, as tagged (v2.0.0). Required: no image is built from "whatever is latest".
 ARG MAPLE_VERSION
 
-FROM --platform=$BUILDPLATFORM debian:bookworm-slim AS fetch
+# Debian 13: its OpenSSL (3.5) checks the release's ML-DSA-65 signature as well as the Ed25519 one.
+FROM --platform=$BUILDPLATFORM debian:trixie-slim AS fetch
 ARG MAPLE_VERSION
 ARG TARGETARCH
 ARG MAPLE_REPO=kinncj/maple-harness-dist

@@ -18,11 +18,12 @@
 # URL templates with braces that a hand-rolled parser can choke on.
 #
 # Every release is signed. SHA256SUMS is checked against the project's
-# Ed25519 release key (built into this script and the binaries) before any
-# hash in it is trusted, and the install is refused when that cannot be done.
+# release key (built into this script and the binaries) before any hash in it
+# is trusted, and a signature that does not match is refused.
 # Windows has no built-in Ed25519, so this uses openssl.exe (OpenSSL 3, e.g.
 # the one that ships with Git for Windows) or an already-installed
-# maple-harness.exe; with neither, it stops and says how to proceed. NOTE: this
+# maple-harness.exe; with neither, it installs on the checksums and says so
+# (MAPLEHARNESS_REQUIRE_SIGNATURE=1 refuses instead). NOTE: this
 # part of the script has not been run on Windows. See https://kinncj.github.io/maple-harness/docs/install.html.
 #
 # Environment overrides (parameters win over all of them):
@@ -50,11 +51,50 @@ $LASTEXITCODE = 0
 $BinaryNames = @('maple-proxy', 'maple-harness')
 $DefaultRepo = 'kinncj/maple-harness-dist'
 
-# The keys releases are signed with, "name=base64 Ed25519 public key". Must
-# match common/pkg/selfupdate/keys.go and scripts/install.sh. The placeholder
-# is a real key whose private half does not exist, so until the project's key
-# replaces it nothing verifies and this script refuses to install.
-$DefaultReleaseKeys = 'PLACEHOLDER-not-a-release-key=kdIYytfg0VNDBAGp4Lco4AjgX+p/7m/mdJsFcSjO5K0='
+# The keys releases are signed with, "name=<ed25519 base64>:<ml-dsa-65 base64>",
+# comma separated. Must match common/pkg/selfupdate/keys.go and scripts/install.sh.
+$DefaultReleaseKeys = 'current=1XGlJ101khS7yQlsN+s16TlDKd5qSIiiwPATvDiMW9k=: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'
+
+# Releases published before releases were signed, as "tag sha256-of-their-SHA256SUMS". An unsigned
+# release installs only if its SHA256SUMS is exactly one of these (and is that tag, when one is asked
+# for); every later release must carry a signature. The same list is in install.sh (a test checks).
+# scripts/pre-signing-releases.sh prints it from the published releases. "latest" takes only
+# $PreSigningLatest (the same as install.sh's PRE_SIGNING_LATEST).
+$PreSigningLatest = 'v3.3.6'
+$PreSigningReleases = @"
+v4.0.0-rc3 ce88764b50dd506704e419232b02726ac1120f9ff04d0f64ddd721409069045f
+v4.0.0-rc2 23fef6956b3dac3130a106398773d6cbcbcc708c74c5e86c27dcafe48523703f
+v4.0.0-rc1 a8ac0310aa3d68531899652d021076bdb82a20c978972bd009b51b9fcfba94e1
+v3.3.6 56d32c8a5fa3077b7e0f6cc0533b03952e57586f71d21a5c3d08466432718bb6
+v3.3.5 96dba1828501bc07ccaba8c15e77552e99787dc98b5470b8389af359a15905fe
+v3.3.4 50cf36dbf34aea3fd2580e0581aa96d39f9913edfc050b88f0678e3c02013ebf
+v3.3.3 8b6a78d70515b9590cbffdcdb7832ed5739d9e49c7f54df87c377513f2da051e
+v3.3.2 ac31ad3ef3e9653a3c2263a83e4027b01b96401569c25f98689392c526892706
+v3.3.1 a40f5333f30eae8d937c3076f0764ff249af2087cb93036078cea9131b1340ee
+v3.3.0 d0a5fc713848395673f00d740cd97a88eacaed3664ab66a63712972017419763
+v3.2.0 1107eddb391fd85c1a770d15b3ccb3bdb303f2a08f64409c72641d0f31d10a61
+v3.1.0 db2c7bc233f27d21cdb2cd326f5c211fcc7b8690b409ca94ab88cbb7e1d34923
+v3.0.2 dbb08afc0f2fd4c393e42f32ddc6a70ab88e61ea68c02465628a26305d7e4c95
+v3.0.1 6f1aff98333423ddd89d2c2c895becfb625baee5afe930dd3300a7a6ce2f8b39
+v3.0.0 95b7aa22fbad2a2a3ddf4bbea48b2ef61d45015d5b763c2110f88cb96cf4959c
+v2.6.3 4a33401905b146f8130b6ae23bccf8f7ce5b95f209609f13c4722e6b1ab37382
+v2.6.2 ae85939871c9f008fbbb2c190d7718956b4803b7eccb8e1375dd36531d563afa
+v2.6.1 fc5d3323a96da94d815cea555540aabfbf8d6f459950cbbdc3670ee74ccb47b3
+v2.6.0 47b466898da4058a0278caaa3d736e379eddeab7d9c5220c65813585877cf325
+v2.5.0 9994d2c9ec49ed54b8fa301ede435e139d353f2964b4d671a2d145a6941bc679
+v2.4.0 5ef4229f4ecbea4c48b6ed401beb518eef9071219ab1d0d825721d936183d479
+v2.3.1 f03a9c8fca92807c98ce0c34faafb49225f26fb5cefdf4b1f6ee3ae0d5ed32b1
+v2.3.0 d96a43f96acaed359500be0a13a03449cdc34e65ec8a8449eece7336bcd51150
+v2.2.3 efc29961944bc3f84ff4a43d2f120bbaaf400e172414941297f69899a2a64400
+v2.2.2 e561636bdfd7de026242a0074463268cdcb3bd8cbab9519e59b8331c7b4c80f6
+v2.2.1 6c7943393bc541b8d8b7f52c88d80ffe33a42c995538e69df3f4b77f4427ebd6
+v2.2.0 522dffe8d57e9c25eabc6a6380a07581ee8475f872fecff71f524903fb07bd46
+v2.1.2 f65ee7f7c2973e574388cee6a15688aad03e86398842035ff479f143ee745f7d
+v2.1.1 32a64b4056853258487b4d6871aab66c200f6180a31e6b5678a0cefac4406e8d
+v2.1.0 2417287bede974ebb68fd187066ba6e62ae5d2285b9173cdf91e6f910424a476
+v2.0.1 d41db55f156408783cc1088da496804011d49165699e06a5cae858c0ade21258
+v2.0.0 f646e646603b221f8d2bddc654c31d5f1db33a25c9457af062e7e1bd5c42e564
+"@
 
 function Write-Banner {
     if ($Quiet) { return }
@@ -101,7 +141,7 @@ Install the MapleHarness binaries.
   -Version TAG           release tag to install (default: latest)
   -Repo OWNER/NAME       source repository (default: $DefaultRepo)
   -Quiet                 suppress the logo
-  -SkipVerify            install even if the release signature cannot be checked
+  -SkipVerify            install a release that is not signed, or whose attestation fails
                          (checksums are still enforced). Not recommended.
   -Help                  this message
 
@@ -109,6 +149,8 @@ Environment:
   MAPLEHARNESS_VERSION   release tag
   MAPLEHARNESS_BIN_DIR   install directory
   MAPLEHARNESS_REPO      owner/repo to install from
+  MAPLEHARNESS_REQUIRE_SIGNATURE  set to refuse, rather than install on the checksums,
+                         when this machine cannot check the release signature
   MAPLEHARNESS_RELEASE_KEYS  trusted release keys (name=base64, comma separated)
   GITHUB_TOKEN            optional (or GH_TOKEN, or an authenticated gh);
                           only needed for a private repository
@@ -146,6 +188,7 @@ if ($PSVersionTable.PSVersion.Major -lt 6) {
 # Test-only override, so this script's tests can drive the token path
 # against a local stub without touching the network.
 $ApiBase = Resolve-Setting '' 'MAPLEHARNESS_API' 'https://api.github.com'
+$PublicBase = Resolve-Setting '' 'MAPLEHARNESS_PUBLIC_BASE' 'https://github.com'
 
 # ---------------------------------------------------------------------------
 # Platform
@@ -203,9 +246,9 @@ function Get-Asset {
     }
 
     $publicUrl = if ($Version -eq 'latest') {
-        "https://github.com/$Repo/releases/latest/download/$Name"
+        "$PublicBase/$Repo/releases/latest/download/$Name"
     } else {
-        "https://github.com/$Repo/releases/download/$Version/$Name"
+        "$PublicBase/$Repo/releases/download/$Version/$Name"
     }
     try {
         Invoke-WebRequest -Uri $publicUrl -OutFile $Destination -UseBasicParsing
@@ -299,14 +342,54 @@ could not download $asset from release $Version of $Repo.
     }
 
     Write-Step 'Verifying the release signature'
-    $sigPath = Join-Path $Tmp 'SHA256SUMS.sig'
+    # The hybrid (Ed25519 + ML-DSA-65) signature first; SHA256SUMS.sig is the older, Ed25519-only one.
+    $sigPath = Join-Path $Tmp 'SHA256SUMS.hybrid.sig'
     $haveSig = $true
-    try { Get-Asset -Name 'SHA256SUMS.sig' -Destination $sigPath } catch { $haveSig = $false }
+    try { Get-Asset -Name 'SHA256SUMS.hybrid.sig' -Destination $sigPath } catch { $haveSig = $false }
+    if (-not $haveSig) {
+        $sigPath = Join-Path $Tmp 'SHA256SUMS.sig'
+        $haveSig = $true
+        try { Get-Asset -Name 'SHA256SUMS.sig' -Destination $sigPath } catch { $haveSig = $false }
+    }
 
     function Get-KeyId {
         param([byte[]]$Raw)
         $hash = [System.Security.Cryptography.SHA256]::Create().ComputeHash($Raw)
         return (($hash[0..7] | ForEach-Object { $_.ToString('x2') }) -join '')
+    }
+
+    # The tag of a release from before signing whose SHA256SUMS this is, or $null. "latest" takes only
+    # $PreSigningLatest, the last stable release before signing: never an older one.
+    function Get-PreSigningRelease([string]$path) {
+        $h = (Get-FileHash -Algorithm SHA256 -LiteralPath $path).Hash.ToLowerInvariant()
+        foreach ($line in ($PreSigningReleases -split "`r?`n")) {
+            $parts = $line.Trim() -split ' '
+            if ($parts.Count -ne 2 -or $parts[1] -cne $h) { continue }
+            if ($Version -ceq $parts[0] -or ($Version -eq 'latest' -and $parts[0] -ceq $PreSigningLatest)) { return $parts[0] }
+        }
+        return $null
+    }
+
+    # The openssl.exe files the probes try: the one on PATH, then Git for Windows'.
+    function Get-OpenSslCandidates {
+        $cands = @()
+        $onPath = Get-Command openssl -ErrorAction SilentlyContinue
+        if ($onPath) { $cands += $onPath.Source }
+        foreach ($root in @($env:ProgramFiles, ${env:ProgramFiles(x86)})) {
+            if ($root) { $cands += (Join-Path $root 'Git\usr\bin\openssl.exe') }
+        }
+        return ,$cands
+    }
+
+    # True when one of them is OpenSSL 3 or later (not LibreSSL, 1.x or BoringSSL's "OpenSSL 1.1.1
+    # (compatible...)"): one that then failed the probe is a fault to fix, never a reason to skip.
+    function Test-OpenSsl3Present {
+        foreach ($c in (Get-OpenSslCandidates)) {
+            if (-not (Test-Path -LiteralPath $c)) { continue }
+            $v = "$(try { Invoke-Native { & $c version 2>$null } } catch { '' })"
+            if ($v -cmatch '^OpenSSL (\d+)' -and [int]$Matches[1] -ge 3) { return $true }
+        }
+        return $false
     }
 
     # Find an openssl.exe that can verify raw Ed25519, by proving it can.
@@ -334,29 +417,79 @@ could not download $asset from release $Version of $Repo.
         return $null
     }
 
+    # Find an openssl.exe that can verify ML-DSA-65 (OpenSSL 3.5 or newer), by proving it can.
+    function Find-MlDsaOpenSsl {
+        $cands = @()
+        $onPath = Get-Command openssl -ErrorAction SilentlyContinue
+        if ($onPath) { $cands += $onPath.Source }
+        foreach ($root in @($env:ProgramFiles, ${env:ProgramFiles(x86)})) {
+            if ($root) { $cands += (Join-Path $root 'Git\usr\bin\openssl.exe') }
+        }
+        foreach ($c in $cands) {
+            if (-not (Test-Path -LiteralPath $c)) { continue }
+            $d = Join-Path $Tmp ('probe-' + [Guid]::NewGuid().ToString('N'))
+            New-Item -ItemType Directory -Path $d | Out-Null
+            try {
+                Invoke-Native { & $c genpkey -algorithm ML-DSA-65 -out (Join-Path $d 'k.pem') *> $null }
+                if ($LASTEXITCODE -ne 0) { continue }
+                [IO.File]::WriteAllBytes((Join-Path $d 'm'), [byte[]](120))
+                Invoke-Native { & $c pkeyutl -sign -inkey (Join-Path $d 'k.pem') -rawin -in (Join-Path $d 'm') -pkeyopt context-string:t -out (Join-Path $d 's') *> $null }
+                if ($LASTEXITCODE -ne 0) { continue }
+                Invoke-Native { & $c pkeyutl -verify -inkey (Join-Path $d 'k.pem') -rawin -in (Join-Path $d 'm') -pkeyopt context-string:t -sigfile (Join-Path $d 's') *> $null }
+                if ($LASTEXITCODE -eq 0) { return $c }
+            } finally { Remove-Item -Recurse -Force $d -ErrorAction SilentlyContinue }
+        }
+        return $null
+    }
+
     $signed = $false
+    $signedHow = ''
     if ($haveSig) {
         $sigLines = @(Get-Content -Path $sigPath)
-        if ($sigLines.Count -lt 1 -or $sigLines[0].Trim() -ne 'maple-harness-release-signature v1') {
-            Fail 'SHA256SUMS.sig is not a release signature (unexpected header). Nothing has been installed.'
+        $header = if ($sigLines.Count -ge 1) { $sigLines[0].Trim() } else { '' }
+        if ($header -cne 'maple-harness-release-signature v1' -and $header -cne 'maple-harness-release-signature v2') {
+            Fail 'the release signature has an unexpected header. Nothing has been installed.'
         }
-        $f = @{}
+        # Each field once, nothing unknown, names case-sensitive: as strict as the programs' own parser.
+        $f = [System.Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)
         foreach ($l in $sigLines | Select-Object -Skip 1) {
+            if (-not $l.Trim()) { continue }
             $k, $v = $l -split ':', 2
-            if ($v) { $f[$k.Trim()] = $v.Trim() }
+            $k = $k.Trim()
+            if ($f.ContainsKey($k) -or @('key', 'tag', 'sig', 'mldsa65') -cnotcontains $k) {
+                Fail 'the release signature has a repeated or unknown field. Nothing has been installed.'
+            }
+            $f[$k] = if ($v) { $v.Trim() } else { '' }
         }
-        if (-not ($f['key'] -and $f['tag'] -and $f['sig'])) { Fail 'SHA256SUMS.sig is incomplete. Nothing has been installed.' }
+        foreach ($k in @('key', 'tag', 'sig', 'mldsa65')) { if (-not $f.ContainsKey($k)) { $f[$k] = '' } }
+        if (-not ($f['key'] -and $f['tag'] -and $f['sig'])) { Fail 'the release signature is incomplete. Nothing has been installed.' }
+        if ($header -ceq 'maple-harness-release-signature v2' -and -not $f['mldsa65']) { Fail 'the hybrid release signature has no ML-DSA part. Nothing has been installed.' }
+        if ($header -ceq 'maple-harness-release-signature v1' -and $f['mldsa65']) { Fail 'the release signature is malformed (an ML-DSA part in a v1 file). Nothing has been installed.' }
+        # Nothing from the file reaches the console or a command before it has a strict shape.
+        if ($f['key'] -cnotmatch '^[0-9a-f]{16}$') { Fail 'the release signature names no valid key id. Nothing has been installed.' }
+        if ($f['tag'] -cnotmatch '^v?[0-9A-Za-z][0-9A-Za-z.+-]{0,63}$') { Fail 'the release signature names no valid release. Nothing has been installed.' }
+        # Ed25519: 64 bytes (88 base64 characters); ML-DSA-65: 3309 bytes (4412).
+        if ($f['sig'] -cnotmatch '^[A-Za-z0-9+/]{86}==$') { Fail 'the Ed25519 signature has the wrong shape. Nothing has been installed.' }
+        if ($f['mldsa65'] -and $f['mldsa65'] -cnotmatch '^[A-Za-z0-9+/]{4412}$') { Fail 'the ML-DSA-65 signature has the wrong shape. Nothing has been installed.' }
         if ($Version -ne 'latest' -and $f['tag'] -ne $Version) {
             Fail "the signature is for release $($f['tag']), not ${Version}: it was moved from another release. Nothing has been installed."
         }
 
         $ring = Resolve-Setting '' 'MAPLEHARNESS_RELEASE_KEYS' $DefaultReleaseKeys
-        $pubB64 = $null; $keyName = $null
+        $pubB64 = $null; $pqB64 = $null; $keyName = $null
+        $seenIds = @{}
         foreach ($entry in ($ring -split '[,\r\n]')) {
             $entry = $entry.Trim(); if (-not $entry) { continue }
             if ($entry.Contains('=')) { $name, $b64 = $entry -split '=', 2 } else { $name = 'key'; $b64 = $entry }
+            # A hybrid key is "<Ed25519 base64>:<ML-DSA-65 base64>" (":" is not in base64).
+            $pq = $null
+            if ($b64.Contains(':')) { $b64, $pq = $b64 -split ':', 2 }
             try { $raw = [Convert]::FromBase64String($b64) } catch { continue }
-            if ((Get-KeyId $raw) -eq $f['key']) { $pubB64 = $b64; $keyName = $name; break }
+            $id = Get-KeyId $raw
+            # Each key once: one listed twice (once without its ML-DSA half) is refused.
+            if ($seenIds.ContainsKey($id)) { Fail "release key $id is listed twice in the trusted keys: give each key once, with both halves. Nothing has been installed." }
+            $seenIds[$id] = $true
+            if ($id -ceq $f['key'] -and -not $pubB64) { $pubB64 = $b64; $pqB64 = $pq; $keyName = $name }
         }
         if (-not $pubB64) {
             if ($ring -like '*PLACEHOLDER-not-a-release-key*') {
@@ -370,11 +503,17 @@ this installer has no release key yet (it carries a placeholder), so it cannot v
             Fail "this release is signed by key $($f['key']), which this installer does not trust.`n`n  If the project rotated its key, get a newer installer. If you did not expect this, do not install. Nothing has been installed."
         }
 
+        # A hybrid key is satisfied only by a hybrid signature: an Ed25519 one alone is refused.
+        if ($pqB64 -and -not $f['mldsa65']) {
+            Fail "this release carries only an Ed25519 signature, but its key is hybrid (Ed25519 and ML-DSA-65): both are needed.`n`n  Nothing has been installed. Do not use these files."
+        }
+
         $msg = Join-Path $Tmp 'msg'
         $prefix = [Text.Encoding]::ASCII.GetBytes("maple-harness-release-v1`n$($f['tag'])`n")
         [IO.File]::WriteAllBytes($msg, $prefix + [IO.File]::ReadAllBytes($sumsPath))
         $sigBin = Join-Path $Tmp 'sig'
-        [IO.File]::WriteAllBytes($sigBin, [Convert]::FromBase64String($f['sig']))
+        try { [IO.File]::WriteAllBytes($sigBin, [Convert]::FromBase64String($f['sig'])) }
+        catch { Fail 'the signature is not valid base64. Nothing has been installed.' }
 
         $ossl = Find-Ed25519OpenSsl
         if ($ossl) {
@@ -386,6 +525,41 @@ this installer has no release key yet (it carries a placeholder), so it cannot v
             Invoke-Native { & $ossl pkeyutl -verify -pubin -inkey $pemPath -rawin -in $msg -sigfile $sigBin *> $null }
             if ($LASTEXITCODE -ne 0) {
                 Fail "the signature on SHA256SUMS does NOT match. The release was altered after it was signed, or is not genuine.`n`n  Nothing has been installed. Do not use these files."
+            }
+            if ($pqB64) {
+                # The ML-DSA-65 half, where this OpenSSL can (3.5 or newer): the same message, context "maple-harness-release".
+                $pqOssl = Find-MlDsaOpenSsl
+                if ($pqOssl) {
+                    # An ML-DSA-65 public key in DER is a fixed 22-byte prefix and the 1952 raw bytes.
+                    $pqDer = [byte[]](0x30,0x82,0x07,0xb2,0x30,0x0b,0x06,0x09,0x60,0x86,0x48,0x01,0x65,0x03,0x04,0x03,0x12,0x03,0x82,0x07,0xa1,0x00) + [Convert]::FromBase64String($pqB64)
+                    $pqPem = "-----BEGIN PUBLIC KEY-----`n" + (([Convert]::ToBase64String($pqDer)) -replace '(.{64})', "`$1`n").TrimEnd() + "`n-----END PUBLIC KEY-----`n"
+                    $pqPemPath = Join-Path $Tmp 'pq.pem'
+                    [IO.File]::WriteAllText($pqPemPath, $pqPem)
+                    $pqSigBin = Join-Path $Tmp 'pqsig'
+                    try { [IO.File]::WriteAllBytes($pqSigBin, [Convert]::FromBase64String($f['mldsa65'])) }
+                    catch { Fail 'the ML-DSA signature is not valid base64. Nothing has been installed.' }
+                    Invoke-Native { & $pqOssl pkeyutl -verify -pubin -inkey $pqPemPath -rawin -in $msg -pkeyopt context-string:maple-harness-release -sigfile $pqSigBin *> $null }
+                    if ($LASTEXITCODE -ne 0) {
+                        Fail "the ML-DSA-65 signature on SHA256SUMS does NOT match. The release was altered after it was signed, or is not genuine.`n`n  Nothing has been installed. Do not use these files."
+                    }
+                    $signedHow = ' (Ed25519 + ML-DSA-65)'
+                } else {
+                    # An installed maple-harness from 4.0 checks both halves with its own keys; one from
+                    # before cannot read the hybrid file, and its "no" means nothing here.
+                    $existingPq = Join-Path $InstallLocation 'maple-harness.exe'
+                    $pqViaInstalled = $false
+                    if (Test-Path -LiteralPath $existingPq) {
+                        Invoke-Native { & $existingPq update --verify-release $sumsPath --sig $sigPath --version $f['tag'] *> $null }
+                        $pqViaInstalled = ($LASTEXITCODE -eq 0)
+                    }
+                    if ($pqViaInstalled) {
+                        $signedHow = ' (Ed25519 + ML-DSA-65, the second via the installed maple-harness)'
+                    } elseif ($env:MAPLEHARNESS_REQUIRE_MLDSA) {
+                        Fail "the release's ML-DSA-65 signature cannot be checked here (OpenSSL 3.5 or newer is needed), and MAPLEHARNESS_REQUIRE_MLDSA is set.`n`n  Nothing has been installed. Install OpenSSL 3.5 or newer and run this again."
+                    } else {
+                        $signedHow = ' (Ed25519; this OpenSSL cannot check the ML-DSA-65 half, 3.5 or newer can)'
+                    }
+                }
             }
             $signed = $true
         } else {
@@ -399,9 +573,10 @@ this installer has no release key yet (it carries a placeholder), so it cannot v
                 $signed = $true
             }
         }
-        if ($signed) { Write-Info "signed by $keyName for $($f['tag'])" }
+        if ($signed) { Write-Info "signed by $keyName for $($f['tag'])$signedHow" }
     }
 
+    $signatureUnchecked = $false
     if (-not $signed) {
         if ($SkipVerify) {
             Write-Host '! the release signature was not checked; continuing because of -SkipVerify. The checksums still apply, but nothing proves they came from the project.'
@@ -409,23 +584,40 @@ this installer has no release key yet (it carries a placeholder), so it cannot v
             # No release key is embedded: this project does not sign, so the
             # checksums are what is verified.
             Write-Info 'this release is not signed; verifying its checksums only'
+        } elseif (-not $haveSig -and -not $env:MAPLEHARNESS_REQUIRE_SIGNATURE -and ($pre = Get-PreSigningRelease $sumsPath)) {
+            # Published before releases were signed: its exact SHA256SUMS is built into this installer,
+            # which ties it to the project as a signature would. Anything else unsigned is refused below.
+            Write-Info "$pre is from before releases were signed; its SHA256SUMS is the one this installer knows"
         } elseif (-not $haveSig) {
             Fail @"
-this release is not signed (no SHA256SUMS.sig), so its authenticity cannot be checked.
+this release is not signed (no SHA256SUMS.hybrid.sig), so its authenticity cannot be checked.
 
   Nothing has been installed. If you are sure about where you got it,
   -SkipVerify installs anyway (checksums are still enforced).
 "@
-        } else {
+        } elseif ($env:MAPLEHARNESS_REQUIRE_SIGNATURE -and (Test-OpenSsl3Present)) {
+            Fail "the OpenSSL 3 here failed a test signature (FIPS mode, OPENSSL_CONF, a full temporary folder?), and MAPLEHARNESS_REQUIRE_SIGNATURE is set.`n`n  Nothing has been installed."
+        } elseif (Test-OpenSsl3Present) {
+            # Everyone must be able to install (owner, 2026-12-10): an OpenSSL that cannot do Ed25519 (FIPS
+            # mode) goes on as a machine without OpenSSL 3 does, and says why; the attestation is still
+            # required where gh can check it.
+            $signatureUnchecked = $true
+            Write-Host '! the OpenSSL 3 here failed a test signature (FIPS mode without Ed25519, OPENSSL_CONF, or a full temporary folder), so the release signature was not checked; going on with its checksums.'
+            Write-Info 'Every update from now on checks the signature itself.'
+        } elseif ($env:MAPLEHARNESS_REQUIRE_SIGNATURE) {
             Fail @"
-cannot check the release signature: no OpenSSL 3 (openssl.exe) was found, and no maple-harness is installed yet to do it.
+cannot check the release signature: no OpenSSL 3 (openssl.exe) was found, no maple-harness is installed yet to do it, and MAPLEHARNESS_REQUIRE_SIGNATURE is set.
 
-  Either:
-    - install Git for Windows (it ships OpenSSL 3) or another OpenSSL 3 and run this again, or
-    - verify by hand as https://kinncj.github.io/maple-harness/docs/install.html describes, then re-run with -SkipVerify.
-
+  Install Git for Windows (it ships OpenSSL 3) or another OpenSSL 3 and run this again.
   Nothing has been installed.
 "@
+        } else {
+            # Nothing here can check it (Windows has no Ed25519 of its own). Install on the checksums, as
+            # every release before signing did, and say so. A signature that is checked and fails still
+            # stops everything above; once installed, every update checks it.
+            $signatureUnchecked = $true
+            Write-Info 'the release signature could not be checked on this machine (that needs OpenSSL 3); going on with its checksums.'
+            Write-Info 'Every update from now on checks the signature itself. To check it here too: install Git for Windows (it ships OpenSSL 3).'
         }
     }
 
@@ -462,7 +654,11 @@ cannot check the release signature: no OpenSSL 3 (openssl.exe) was found, and no
         # Fails closed: only a tag that reads as a version below 3 is spared ("v9-x" or "V9.0.0" is
         # not); a tag that cannot be learnt at all (GitHub not answering) is not refused for that.
         $expected = $false
-        if ("$rtag") {
+        if ($signatureUnchecked) {
+            # A signature that could not be checked vouches for nothing (not even its tag), so its release
+            # must be attested: every signed release is 4.0 or later, and has one.
+            $expected = $true
+        } elseif ("$rtag") {
             $expected = -not ("$rtag" -cmatch '^v?(\d+)' -and [int]$Matches[1] -lt 3)
         }
         $attestProblem = $null
@@ -494,7 +690,11 @@ cannot check the release signature: no OpenSSL 3 (openssl.exe) was found, and no
                     $attestProblem = 'RELEASE_TAG does not match its checksum'
                 } else {
                     $named = (Get-Content -Raw -LiteralPath $tagPath).Trim()
-                    if ("$rtag" -and $named -ne "$rtag") {
+                    if ($signatureUnchecked -and -not ($named -cmatch '^v?(\d+)' -and [int]$Matches[1] -ge 4)) {
+                        # A signature that could not be checked: only a release from 4.0 (every signed one)
+                        # is taken, whatever GitHub's API says, so genuine older files cannot stand in.
+                        $attestProblem = "the release signature could not be checked here, and the attested files are release ${named}: only a signed release (4.0 or later) is taken that way"
+                    } elseif ("$rtag" -and $named -ne "$rtag") {
                         $attestProblem = "release $rtag carries the attested files of release ${named}: an older release's files under a newer name are how a fixed problem comes back"
                     } elseif (-not "$rtag") {
                         Write-Info "the attested files are release $named"
