@@ -356,7 +356,7 @@
     sq.removeAttribute('aria-activedescendant');
     if (!ts.length) {
       // Nothing typed yet: the first pages of the reading order, as a place to start.
-      var starts = docs.filter(function (o) { return o.page && o.d.s === 'Get started' && (!o.d.m || o.d.m === 'both' || o.d.m === mode); }).slice(0, 6);
+      var starts = docs.filter(function (o) { return o.page && o.d.s === 'Quick start' && (!o.d.m || o.d.m === 'both' || o.d.m === mode); }).slice(0, 6);
       if (starts.length) { list.appendChild(group('Start here')); starts.forEach(function (o) { list.appendChild(item(o.d, [], 'page')); }); }
       count.textContent = 'Searches every page and section, offline.';
       ids();
