@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en" data-mode="single" data-page-mode="single" data-modes="single teams" data-release="4.0.1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-BF8lQhtgeVCXDlPr5OC9tiAB7YDSzscaFtbbCEHELko='; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Prompts to try · Maple Harness docs</title>
+<meta name="description" content="Real requests to copy and start from: everyday asks for a plain session, one-liners for /get-shit-done, and long, precise ones that spell out a whole small product. Each one has a copy button.">
+<meta name="theme-color" content="#E4572E">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs/docs.css?v=f919a0db">
+<script>(function(){var r=document.documentElement;r.classList.add('js');var t;try{t=localStorage.getItem('maple-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';r.setAttribute('data-theme-auto','')}r.setAttribute('data-theme',t);var p=r.getAttribute('data-page-mode');try{if(p==='both'){var m=localStorage.getItem('maple-docs-mode');if(m&&(' '+r.getAttribute('data-modes')+' ').indexOf(' '+m+' ')>=0)r.setAttribute('data-mode',m)}else if(p)localStorage.setItem('maple-docs-mode',p)}catch(e){}try{var v=r.getAttribute('data-release');if(v&&localStorage.getItem('maple-release-dismissed')===v)r.classList.add('rel-off')}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="top">
+<button type="button" class="icon menu-btn" id="menu" aria-controls="side" aria-expanded="false" aria-label="Documentation menu"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<a class="brand" href="../index.html"><img src="../img/logo.svg" alt="Maple Harness home" width="118" height="30"></a>
+<a class="top-docs" href="../docs/index.html">Docs</a>
+<button type="button" class="find" id="find" data-docs="../docs/" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="find-l">Search the docs</span><kbd class="find-k" aria-hidden="true">Ctrl K</kbd></button>
+<button type="button" class="icon theme" id="theme" aria-label="Colour theme" title="Colour theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><path class="i-moon" d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/><g class="i-auto"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></g></svg></button>
+</header>
+<div class="relbar" role="region" aria-label="New release"><p>Maple Harness 4.0.1 released! <a href="https://github.com/kinncj/maple-harness-dist/releases/tag/v4.0.1" rel="noopener">What's new<span class="sr"> in 4.0.1</span></a></p><button type="button" class="relx" id="relx" aria-label="Dismiss the 4.0.1 release notice" title="Dismiss"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<div class="scrim" id="scrim"></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="Documentation"><div class="modebar"><p class="modebar-h" id="modes-h">Docs for</p><div class="modes" role="tablist" aria-labelledby="modes-h"><a class="mode" role="tab" data-m="single" href="../docs/index.html" aria-selected="true" tabindex="0">Single user</a><a class="mode" role="tab" data-m="teams" href="../docs/teams-and-hubs.html" aria-selected="false" tabindex="-1">Teams &amp; hubs</a></div><p class="mode-blurb mset m-single">One person, one machine: the agent, the proxy and your own usage.</p><p class="mode-blurb mset m-teams">Several people, from one shared proxy up to a hub of hubs.</p></div><div class="mset m-single"><a class="side-new" href="../docs/whats-new-4.0.html"><span class="side-new-dot" aria-hidden="true"></span>What&#x27;s new in 4.0</a><details class="sec" data-sec="get-started"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2.5 4L16 12H5"/></svg><span class="sec-l">Get started</span><span class="sec-n" aria-hidden="true">13</span></summary><ul><li><a href="../docs/index.html">Overview</a></li><li><a href="../docs/whats-new-4.0.html">What&#x27;s new in 4.0</a></li><li><a href="../docs/whats-new-3.1.html">What&#x27;s new in 3.1</a></li><li><a href="../docs/whats-new-3.0.html">What&#x27;s new in 3.0</a></li><li><a href="../docs/whats-inside.html">What&#x27;s inside Maple</a></li><li><a href="../docs/install.html">Install</a></li><li><a href="../docs/which-setup.html">Which setup do I need?</a></li><li><a href="../docs/getting-started.html">Your first session</a></li><li><a href="../docs/sign-in.html">Sign in</a></li><li><a href="../docs/models.html">Choose a model</a></li><li class="grp"><span>Upgrading</span><ul><li><a href="../docs/upgrading-to-4.0.html">Upgrading to 4.0</a></li><li><a href="../docs/upgrading-to-3.0.html">Upgrading to 3.0</a></li><li><a href="../docs/upgrading-to-2.0.html">Upgrading to 2.0</a></li></ul></li></ul></details><details class="sec" data-sec="guides" open><summary class="cur"><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M12 5.5h6l2.25 2.25L18 10h-6M12 12.5H6l-2.25 2.25L6 17h6"/></svg><span class="sec-l">Guides</span><span class="sec-n" aria-hidden="true">19</span></summary><ul><li><a href="../docs/guides.html">Guides</a></li><li class="grp"><span>Start</span><ul><li><a href="../docs/guide-install.html">Install and first run</a></li><li><a href="../docs/guide-first-session.html">Run a simple session</a></li><li><a href="../docs/guide-ways-to-run.html">One prompt, many ways</a></li></ul></li><li class="grp"><span>Everyday work</span><ul><li><a href="../docs/guide-work-safely.html">Work safely in your project</a></li><li><a href="../docs/guide-review.html">Review a change before you commit</a></li><li><a href="../docs/guide-settings.html">Change a setting</a></li><li><a href="../docs/guide-loops.html">Repeat, wait and schedule</a></li></ul></li><li class="grp"><span>Agents and runs</span><ul><li><a href="../docs/guide-custom-agent.html">Write a custom agent</a></li><li><a href="../docs/guide-presets.html">Timbit, Double-double or All-dressed</a></li><li><a href="../docs/guide-crew.html">Choose and tune your crew</a></li><li><a href="../docs/guide-gsd-new-project.html">Build a new project with /get-shit-done</a></li><li><a href="../docs/guide-proof.html">See how a run proves its work</a></li><li><a href="../docs/guide-gsd-existing-project.html">Add a feature to a project you already have</a></li><li><a href="../docs/guide-prompts.html" aria-current="page">Prompts to try</a></li></ul></li><li class="grp"><span>Models and connections</span><ul><li><a href="../docs/guide-models.html">Connect your models</a></li><li><a href="../docs/guide-phone.html">Drive a session from your phone</a></li><li><a href="../docs/guide-mcp.html">Add MCP servers</a></li></ul></li><li class="grp"><span>Beyond one laptop</span><ul><li><a href="../docs/guide-team.html">Join or share with a team</a></li></ul></li></ul></details><details class="sec" data-sec="harness"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15H17"/></svg><span class="sec-l">Using the harness</span><span class="sec-n" aria-hidden="true">11</span></summary><ul><li class="grp"><span>Day to day</span><ul><li><a href="../docs/plan-mode.html">Plan mode</a></li><li><a href="../docs/questions.html">Questions the agent asks you</a></li><li><a href="../docs/approvals.html">Approvals when nobody answers</a></li><li><a href="../docs/editing-tools.html">Several edits, patches and renames</a></li><li><a href="../docs/web-and-files.html">Web pages, downloads and finding files</a></li><li><a href="../docs/notes-files-and-resources.html">Notes, files, MCP resources and loading tools</a></li></ul></li><li class="grp"><span>Knows your code</span><ul><li><a href="../docs/search-by-meaning.html">Search by meaning</a></li><li><a href="../docs/language-servers.html">Language servers</a></li></ul></li><li class="grp"><span>Safety and limits</span><ul><li><a href="../docs/sandbox.html">The shell sandbox</a></li><li><a href="../docs/memory-limits.html">Memory caps and heavy runs</a></li><li><a href="../docs/limit-resets.html">When a provider&#x27;s limit runs out</a></li></ul></li></ul></details><details class="sec" data-sec="agents"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="8" width="15" height="11" rx="3"/><path d="M12 4.5V8M9.5 12.5v1.5M14.5 12.5v1.5M2 13.5h2.5M19.5 13.5H22"/></svg><span class="sec-l">Agents &amp; automation</span><span class="sec-n" aria-hidden="true">16</span></summary><ul><li class="grp"><span>Agents</span><ul><li><a href="../docs/agents-crew-and-runs.html">Agents, the crew and runs</a></li><li><a href="../docs/built-in-agents.html">Built-in agents</a></li><li><a href="../docs/subagents.html">Subagents</a></li><li><a href="../docs/background-agents.html">Background agents: out on the ice while you talk</a></li><li><a href="../docs/a2a.html">Agents that call agents (A2A)</a></li></ul></li><li class="grp"><span>Crew and runs</span><ul><li><a href="../docs/crew-and-agents.html">The crew and agent files</a></li><li><a href="../docs/how-get-shit-done-works.html">How get shit done works</a></li><li><a href="../docs/get-shit-done.html">Get shit done</a></li><li><a href="../docs/get-shit-done-walkthrough.html">A run, start to finish</a></li><li><a href="../docs/reviews.html">Reviews</a></li><li><a href="../docs/ship-and-steward.html">Ship a run, and the steward</a></li></ul></li><li class="grp"><span>Automation</span><ul><li><a href="../docs/background-commands.html">Background commands and monitors</a></li><li><a href="../docs/scheduling.html">Scheduled work</a></li><li><a href="../docs/loops.html">Loops</a></li><li><a href="../docs/worktrees.html">Worktrees</a></li><li><a href="../docs/rpc.html">Drive it from another program</a></li></ul></li></ul></details><details class="sec" data-sec="proxy"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6.5" rx="2"/><rect x="3" y="13.5" width="18" height="6.5" rx="2"/><path d="M7 7.25h.01M7 16.75h.01M11 7.25h6M11 16.75h6"/></svg><span class="sec-l">The proxy</span><span class="sec-n" aria-hidden="true">9</span></summary><ul><li><a href="../docs/proxy.html">The proxy and its setup page</a></li><li class="grp"><span>Models and providers</span><ul><li><a href="../docs/clouds.html">Azure and Google Cloud</a></li><li><a href="../docs/bedrock.html">Amazon Bedrock</a></li><li><a href="../docs/endpoints.html">Connect a model server</a></li><li><a href="../docs/local-gpu.html">Get the most from a local GPU</a></li><li><a href="../docs/small-models.html">Small models</a></li></ul></li><li class="grp"><span>Features</span><ul><li><a href="../docs/guardrails.html">Guardrails</a></li><li><a href="../docs/semantic-cache.html">The semantic cache</a></li><li><a href="../docs/mcp-hub.html">MCP hub</a></li></ul></li></ul></details><details class="sec" data-sec="tools"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4"/></svg><span class="sec-l">Connect other tools</span><span class="sec-n" aria-hidden="true">6</span></summary><ul><li><a href="../docs/endpoints.html#use-your-models-from-other-tools">Use your models from other tools</a></li><li><a href="../docs/other-tools.html">What the proxy adds for other tools</a></li><li><a href="../docs/more-endpoints.html">More API routes: rerank, images, audio, files and pass-through</a></li><li><a href="../docs/litellm.html">Use it with LiteLLM</a></li><li><a href="../docs/mcp.html">Give other tools this project&#x27;s knowledge</a></li><li><a href="../docs/herdr.html">Use it with herdr</a></li><li><a href="../docs/tmux.html">Use it with tmux</a></li></ul></details><details class="sec" data-sec="remote"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg><span class="sec-l">Remote control</span><span class="sec-n" aria-hidden="true">1</span></summary><ul><li><a href="../docs/remote-control.html">Control it from your phone</a></li></ul></details><details class="sec" data-sec="cost"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M6 17v-5M10.5 17V7M15 17v-7.5M19.5 17V4.5"/></svg><span class="sec-l">Cost &amp; usage</span><span class="sec-n" aria-hidden="true">12</span></summary><ul><li><a href="../docs/saving-tokens.html">See and reduce what a task costs</a></li><li><a href="../docs/cost.html">What /cost tells you</a></li><li><a href="../docs/three-es.html">Settings by goal</a></li><li><a href="../docs/dollar-budgets.html">Monthly dollar budgets</a></li><li><a href="../docs/alerts-and-forecasts.html">Alerts and forecasts</a></li><li><a href="../docs/proof.html">Check it yourself</a><ul><li><a href="../docs/bench.html">Measure with bench</a></li></ul></li><li class="grp"><span>Watch it</span><ul><li><a href="../docs/observability.html">See and filter your usage</a></li><li><a href="../docs/health.html">Provider health</a></li><li><a href="../docs/investigations.html">Investigations</a></li><li><a href="../docs/metrics-and-telemetry.html">Metrics and telemetry export</a></li><li><a href="../docs/content-export.html">Content export and callbacks</a></li></ul></li></ul></details><details class="sec" data-sec="data"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.75"/><path d="M4.5 5.5v13c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75v-13M4.5 12c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75"/></svg><span class="sec-l">Your data</span><span class="sec-n" aria-hidden="true">4</span></summary><ul><li><a href="../docs/your-data.html">Your data: where it lives and how to query it</a></li><li><a href="../docs/usage-export.html">Your usage data</a></li><li><a href="../docs/querying.html">Query your usage</a></li><li><a href="../docs/data-lake.html">The Maple data lake (DuckLake)</a></li></ul></details><details class="sec" data-sec="deploy"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5l-9-4.75L3 7.5l9 4.75zM3 7.5v9l9 4.75 9-4.75v-9M12 12.25v9"/></svg><span class="sec-l">Deploy</span><span class="sec-n" aria-hidden="true">2</span></summary><ul><li><a href="../docs/proxy-service.html">Keep it running in the background</a></li><li><a href="../docs/docker.html">Run the proxy in Docker</a></li></ul></details><details class="sec" data-sec="reference"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7h6"/></svg><span class="sec-l">Reference</span><span class="sec-n" aria-hidden="true">4</span></summary><ul><li><a href="../docs/commands.html">Commands and keys</a></li><li><a href="../docs/configuration.html">Harness settings</a></li><li><a href="../docs/proxy-settings.html">Proxy settings</a></li><li><a href="../docs/glossary.html">Glossary</a></li></ul></details><details class="sec" data-sec="help"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.75"/><path d="M5.6 5.6l3.75 3.75M14.65 14.65l3.75 3.75M18.4 5.6l-3.75 3.75M9.35 14.65L5.6 18.4"/></svg><span class="sec-l">Help</span><span class="sec-n" aria-hidden="true">3</span></summary><ul><li><a href="../docs/troubleshooting.html">Troubleshooting</a></li><li><a href="../docs/security.html">Security</a></li><li><a href="../docs/license.html">Licence</a></li><li><a href="https://github.com/kinncj/maple-harness-dist/releases" rel="noopener">Release notes <span aria-hidden="true">↗</span></a></li></ul></details></div></nav>
+<main id="main" class="doc" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/guides.html">Guides</a></li><li>Agents and runs</li><li aria-current="page">Prompts to try</li></ol></div></nav>
+<article>
+<p class="eyebrow"><span class="eb">Guides</span><span class="eb">Agents and runs</span><span class="rt" title="Estimated at about 220 words a minute">4 min read</span></p>
+<h1 id="prompts-to-try">Prompts to try <a class="anchor" href="#prompts-to-try" aria-label="Link to this heading">#</a></h1>
+<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#step-by-step">Step by step</a><ol><li><a href="#1-pick-how-to-send-it">1. Pick how to send it</a></li><li><a href="#2-everyday-prompts-straight-into-a-session">2. Everyday prompts, straight into a session</a></li><li><a href="#3-short-get-shit-done-prompts">3. Short /get-shit-done prompts</a></li><li><a href="#4-detailed-prompts">4. Detailed prompts</a></li></ol></li><li><a href="#what-you-get">What you get</a></li><li><a href="#learn-more">Learn more</a></li></ol></details>
+
+<p class="lede">Real requests to copy and start from: everyday asks for a plain session, one-liners for <code>/get-shit-done</code>, and long,
+precise ones that spell out a whole small product. Each one has a copy button.</p>
+<section class="panel panel-plain" aria-labelledby="in-plain-words"><p class="panel-tag" aria-hidden="true">The short version</p>
+<h2 id="in-plain-words">In plain words <a class="anchor" href="#in-plain-words" aria-label="Link to this heading">#</a></h2>
+<ul><li><strong>There is no right or wrong way.</strong> Any prompt here can go straight into a session as a message, into
+<code>/get-shit-done</code>, to one of your agents, into a loop or a schedule, or into a shell with nobody at the keyboard.
+Pick what suits the job and the day; you can always start one way and switch.</li><li><strong>Why you want it.</strong> A blank prompt box is the hardest part. These are requests Maple was really given while it
+was being built, word for word, so you can see what a short ask and a detailed one look like.</li><li><strong>Short or long.</strong> A short request works: Maple asks what it needs to know. A long one that names every rule
+answers those questions up front.</li></ul></section>
+<h2 id="step-by-step">Step by step <a class="anchor" href="#step-by-step" aria-label="Link to this heading">#</a></h2>
+<h3 id="1-pick-how-to-send-it">1. Pick how to send it <a class="anchor" href="#1-pick-how-to-send-it" aria-label="Link to this heading">#</a></h3>
+<ol class="steps"><li><p>Choose a way. Any of them takes any prompt below:</p>
+<div class="tablewrap"><table><thead><tr><th>You want</th><th>Send it as</th></tr></thead><tbody><tr><td>An answer or a small change, with you watching</td><td>A plain message in a session</td></tr><tr><td>To agree on a plan before anything changes</td><td><code>/plan</code> first, then the message</td></tr><tr><td>One of your agents to take it, while you carry on</td><td><code>@name</code> and the message</td></tr><tr><td>A feature built test first and proven, scenario by scenario</td><td><code>/get-shit-done</code> and the message</td></tr><tr><td>The same thing again and again, or until a check passes</td><td><code>/loop</code> or <code>/goal</code> and the message</td></tr><tr><td>One answer from a shell or a script</td><td><code>maple-harness --prompt "..."</code> (or <code>--prompt-file</code>)</td></tr><tr><td>A whole proven run from a shell, nobody at the keyboard</td><td><code>maple-harness --grill "..."</code></td></tr></tbody></table></div>
+<p><a href="guide-ways-to-run.html">One prompt, many ways</a> runs one request each of these ways, side by side.</p>
+<p>The crew and your preset work on <code>/get-shit-done</code> runs and reviews. A plain message is answered by your session's
+own agent: see <a href="guide-crew.html#when-the-crew-is-at-work-and-when-it-is-not">When the crew is at work</a>.</p></li><li><p>For a long prompt, save it to a file and hand Maple the file from a shell:</p>
+<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">mkdir</span> slime-maze &amp;&amp; <span class="t-k">cd</span> slime-maze
+<span class="t-k">maple-harness</span> <span class="t-f">--prompt-file</span> ~/prompts/maze.txt         <span class="t-c"># one plain session turn</span>
+<span class="t-k">maple-harness</span> <span class="t-f">--grill</span> <span class="t-s">"$(cat ~/prompts/maze.txt)"</span>      <span class="t-c"># or a whole /get-shit-done run</span></code></pre></div>
+<p>In a session, paste it after the message box's prompt (or after <code>/get-shit-done </code>): a pasted prompt keeps its
+lines.</p></li><li><p>Starting a new project? Run it in an empty folder. On a project you already have, start from a clean commit, so
+every change is easy to see and to undo.</p></li></ol>
+<h3 id="2-everyday-prompts-straight-into-a-session">2. Everyday prompts, straight into a session <a class="anchor" href="#2-everyday-prompts-straight-into-a-session" aria-label="Link to this heading">#</a></h3>
+<ol class="steps"><li><p>Get your bearings in a project you just opened:</p>
+<div class="codeblock"><pre><code class="language-text">what does this project do, and where are its tests?</code></pre></div></li><li><p>Ask for a change; Maple shows the edit and asks before it writes:</p>
+<div class="codeblock"><pre><code class="language-text">make Cancel return a named error for an order that has shipped</code></pre></div></li><li><p>Hand a job to one of your agents and keep working (here, a reviewer you wrote in
+<a href="guide-custom-agent.html">Write a custom agent</a>):</p>
+<div class="codeblock"><pre><code class="language-text">@api-reviewer review the change to the orders handler</code></pre></div></li><li><p>Keep going until the tests agree:</p>
+<div class="codeblock"><pre><code class="language-text">/goal --check "go test ./..." make every test pass</code></pre></div></li><li><p>Check back on something every ten minutes, and stop once it is done:</p>
+<div class="codeblock"><pre><code class="language-text">/loop 10m --until "go test ./..." look at the failing tests, fix one, and tell me what you changed</code></pre></div></li><li><p>One answer from a shell, nothing else printed to the file:</p>
+<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">maple-harness</span> <span class="t-f">--prompt</span> <span class="t-s">"summarise what changed in the last five commits"</span> &gt; summary.txt</code></pre></div></li></ol>
+<h3 id="3-short-get-shit-done-prompts">3. Short /get-shit-done prompts <a class="anchor" href="#3-short-get-shit-done-prompts" aria-label="Link to this heading">#</a></h3>
+<ol class="steps"><li><p>A new project, in one line:</p>
+<div class="codeblock"><pre><code class="language-text">/get-shit-done a falling-sand sandbox in TypeScript and React</code></pre></div></li><li><p>A change to your own code, on the branch you name:</p>
+<div class="codeblock"><pre><code class="language-text">/get-shit-done give the errors Cancel returns names that callers can check, and create a new branch fix/cancel-errors</code></pre></div></li><li><p>Dependency upkeep. Packages come from the network, so give the run some with <code>--network</code>:</p>
+<div class="codeblock"><pre><code class="language-text">/get-shit-done --network look at all open dependabot issues, create a new branch fix/dependabot, fix them</code></pre></div></li><li><p>While it works, just ask:</p>
+<div class="codeblock"><pre><code class="language-text">how is the run going?</code></pre></div></li></ol>
+<h3 id="4-detailed-prompts">4. Detailed prompts <a class="anchor" href="#4-detailed-prompts" aria-label="Link to this heading">#</a></h3>
+<p>Three long requests, each a whole small product with its rules spelled out. They are as happy in a plain session
+as in a run: send one as a message and watch Maple build it with you, or give it to <code>/get-shit-done</code> for a spec, a
+test per rule and a report. Open one, copy it, and send it as in step 1.</p>
+<ol class="steps"><li><p><strong>A slime-mold maze.</strong> One self-contained HTML file: agents find their way through a generated maze by following
+a scent trail, with exact rules for decay, deposits and movement. Good for seeing every rule become a scenario.</p>
+<details class="fold"><summary>The slime-mold maze prompt</summary><div class="codeblock"><pre><code class="language-text">Act as an expert software engineer specializing in simulation algorithms and 2D grid graphics.
+
+Your task is to build a self-contained "Slime Mold Pathfinding" simulation inside a single, beautifully styled HTML file. The entire application must be written in vanilla HTML, CSS, and JavaScript with NO external libraries or dependencies.
+
+Do not reuse a tutorial layout or repo you already know. Implement from the rules below.
+
+Goal:
+Agents explore a maze from a fixed start tile toward a fixed goal tile. Over time, scent trails should reinforce a visible path through the maze — similar to how slime mold finds efficient routes. Prioritize correct simulation rules and readable code first — that is what this test measures. Also make it presentable on screen using CSS only (dark dashboard, styled control panel, vivid scent heat overlay). Do not add extra effects or features just for visuals. The emergent trail should be easy to see, not a bare debug grid.
+
+### Visual &amp; UI Requirements:
+1. UI Layout: A clean, cohesive dark-themed dashboard with styled buttons and readable stats. Center the simulation canvas. Include a control panel with:
+   - "Regenerate Maze" — builds a new maze and resets the simulation
+   - "Reset Agents" — clears scent and respawns agents at the start without changing the maze
+   - A readout showing: agent count, simulation tick count, and whether any agent has reached the goal this run
+2. Canvas: Fixed at 500×500 pixels. Use `image-rendering: pixelated` in CSS. Internal grid: exactly 50×50 cells (10×10 pixels per cell on canvas).
+3. Colors:
+   - Background / unexplored floor: #1a1a2e
+   - Walls: #4a4e69
+   - Start tile: #2a9d8f (label or "S" optional)
+   - Goal tile: #e76f51 (label or "G" optional)
+   - Agents: #55ff33 (bright green dots or 1-cell sprites)
+   - Scent heat: render as a translucent warm overlay (yellow → orange → red by intensity); higher scent = brighter. The trail must be clearly visible against the floor as it forms — this is required simulation feedback, not optional decoration.
+
+### Grid &amp; Maze:
+1. Represent the world as a 2D grid with cell types: Wall, Floor, Start, Goal.
+2. Start and Goal must always be Floor tiles on opposite sides of the maze (e.g. start near top-left region, goal near bottom-right region).
+3. Maze generation: use recursive backtracker (or an equivalent perfect-maze algorithm) on an odd-sized cell grid so walls form coherent corridors. Ensure a valid path exists from Start to Goal.
+4. "Regenerate Maze" must produce a different layout each time (use randomness in the generator).
+
+### Simulation Rules (implement exactly):
+Maintain two 2D arrays: `grid` (walls/floor/start/goal) and `scent` (non-negative floats, same dimensions).
+
+1. Agents:
+   - Run exactly 40 agents per simulation.
+   - All agents spawn on the Start tile when the maze loads or resets.
+   - Each tick, each agent moves exactly one cell to an adjacent orthogonal neighbor (up/down/left/right). No diagonal moves. Cannot enter Wall cells.
+   - If an agent reaches the Goal tile, remove it from the active set (it "arrived") and increment an arrived counter.
+
+2. Scent deposit:
+   - After each agent moves, add 0.8 scent only to the cell it **left** (trail behind). Do not deposit on the cell the agent enters.
+   - Cap scent on the Start tile at 2.0 (clamp after deposit) so spawn point does not become an immovable attractor.
+
+3. Scent decay:
+   - At the start of every tick, multiply every cell's scent value by 0.90 (10% decay per tick). Apply decay before agent movement and deposit.
+
+4. Movement choice (the core algorithm):
+   Each agent stores the grid coordinates of the cell it occupied on the previous tick (`previousX`, `previousY`; `null` on first move after spawn).
+
+   a) Build candidates: all valid orthogonal neighbors (in bounds, not Wall).
+
+   b) Anti-backtracking: if there are 2 or more candidates, remove the `previous` cell from candidates. If that leaves zero candidates, allow all valid neighbors (dead-end exception).
+
+   c) Exploration (15%): with probability 0.15, pick uniformly at random among candidates and move there — skip steps (d)–(e) for this agent this tick.
+
+   d) Gradient weights: for each candidate, compute
+      `weight = max(0, scent[candidate] - scent[current]) + 0.05`
+      This follows the scent **gradient**, not absolute scent — agents move toward stronger signal ahead, not back and forth between two hot neighbors.
+
+   e) Weighted choice: pick a candidate by weighted random using the weights from (d). If every weight is identical, break ties uniformly at random.
+
+5. Anti-oscillation (required):
+   - Agents must spread through the maze over time; bouncing between two adjacent tiles is a bug.
+   - The combination of gradient weights, anti-backtracking, one-sided deposit, and 15% exploration must prevent 2-cell loops. Do not implement movement that only compares raw `scent[neighbor]` values without subtracting `scent[current]`.
+
+6. Loop:
+   - Drive the simulation with `requestAnimationFrame` (or a fixed-interval timer at ~30 fps).
+   - Simulation should run continuously until paused or reset; pausing is optional but not required.
+
+### Critical Implementation Rules:
+- Do not read or write scent on Wall cells for movement (agents never occupy walls).
+- Decay must run on the full scent grid every tick — not only on visited cells.
+- Do not use pathfinding libraries or precomputed shortest path; the path must emerge from agent behavior only.
+- Keep agent update order randomized each tick (shuffle agent array before processing) to avoid directional bias artifacts.
+- Each agent must update `previousX`/`previousY` after every move.
+- When 40 agents share the Start tile, they will disperse via random exploration and anti-backtracking — do not special-case Start beyond the scent cap.
+
+### Deliverable:
+Provide the complete, production-ready code inside a single code block containing the full HTML, CSS, and JavaScript. Do not omit logic, do not use placeholders, and do not use comments like "// implement here". The file must be runnable when saved as `.html` and opened locally in a browser.
+
+Note: You may not have access to a browser, dev server, or vision tools — do not rely on running or visually inspecting the simulation for verification. Validate by reading and reasoning about the code instead.
+
+Before finishing, review the code to confirm:
+- Maze generation produces walls with a valid start-to-goal route
+- Scent decays by ×0.90 at the start of each tick before deposits
+- Scent is deposited only on the departed cell (0.8), not the entered cell; Start scent is capped at 2.0
+- Agents cannot pass through walls; movement is orthogonal only
+- Movement uses gradient weights `max(0, scent[neighbor] - scent[current]) + 0.05`, not raw neighbor scent alone
+- Anti-backtracking excludes the previous cell when 2+ candidates exist
+- 15% exploration picks a random valid neighbor before gradient weighting runs
+- Agent processing order is shuffled each tick; previous position is tracked per agent
+- Regenerate and Reset controls are wired to the correct state resets
+- No empty functions or stubbed logic remain</code></pre></div></details></li><li><p><strong>A falling-sand sandbox.</strong> TypeScript and React: sand, water, walls and acid, with physics rules, a palette and
+performance constraints. It names roles of its own (an orchestrator, a rubber duck, a reviewer...); Maple's crew
+plays the matching ones.</p>
+<details class="fold"><summary>The falling-sand prompt</summary><div class="codeblock"><pre><code class="language-text"># Multi-Agent Engineering Task: Falling Sand Cellular Automata (TypeScript + React)
+
+## Objective
+Build a modular, production-ready **Falling Sand Physics Simulation** (cellular automata) in **TypeScript** and **React** with zero external simulation or physics libraries.
+
+## Agent Roster &amp; Operating Protocol
+You are operating in a multi-agent session with strict separation of concerns. Execute the workflow in sequence using the following roles:
+
+1. **Orchestrator Agent (Lead):** Owns task breakdown, interface contracts, dependency sequencing, and final integration. Enforces boundaries so simulation math remains strictly decoupled from React rendering state.
+2. **Rubber Duck Agent (Design &amp; Edge-Case Challenger):** Challenges the technical design *before* implementation begins. Specifically audits grid representation (`Uint8Array` vs. object arrays), double-buffering/moved-flag strategies, React `requestAnimationFrame` lifecycle cleanup, pointer coordinate scaling, and acid-dissolution race conditions.
+3. **Coding Agent (Implementation):** Writes strict, type-safe TypeScript and clean React components according to the approved architecture. No `any` types, no `// TODO`s, no omitted edge cases.
+4. **Review Agent (Verification &amp; Static Audit):** Performs a line-by-line code review against all physics rules, React hook hygiene, memory allocation in hot loops, and TypeScript strictness. Since browser/visual execution may be unavailable, validate correctness through deterministic state tracing and unit-testable pure functions.
+5. **Documentation Agent (Technical Docs &amp; Runbooks):** Produces concise, developer-grade documentation covering architecture, state transition rules, performance characteristics, and local setup.
+
+---
+
+## Workflow Execution Sequence
+
+### Phase 1: Architecture &amp; Rubber Duck Audit (Orchestrator + Rubber Duck)
+Before writing application code, define and stress-test:
+
+- **File &amp; Module Structure:**
+  - `src/simulation/types.ts` — Element enums/constants, grid dimensions, simulation config.
+  - `src/simulation/engine.ts` — Pure TypeScript cellular automata step logic (zero React imports).
+  - `src/simulation/renderer.ts` — `ImageData` / `Uint32Array` pixel buffer blitting onto `&lt;canvas&gt;`.
+  - `src/components/SandboxCanvas.tsx` — Canvas ref lifecycle, `requestAnimationFrame` loop, pointer/mouse painting with Bresenham line interpolation (prevents gaps during fast mouse drags).
+  - `src/components/ControlPanel.tsx` — Material selector, brush size slider, play/pause/step controls, clear button.
+  - `src/App.tsx` &amp; `src/App.css` — Dark-themed dashboard layout.
+- **Rubber Duck Checkpoint:** Explicitly resolve:
+  1. How to prevent double-updating a particle in the same tick (e.g., a `visited` bitmask/tag array reset per tick, or in-place swaps with an updated-generation byte) while preserving bottom-to-top iteration.
+  2. How to handle Acid dissolving adjacent Sand/Wall without biasing directional checks.
+  3. How to map client pointer coordinates accurately to internal grid coordinates regardless of CSS scaling or device pixel ratio.
+
+### Phase 2: Implementation (Coding Agent)
+Implement all modules in strict TypeScript (`strict: true`) and functional React (Hooks).
+
+#### Technical &amp; Visual Specifications
+1. **UI Layout &amp; Theme:**
+   - Clean, modern dark-themed dashboard (`#121216` background, `#1e1e24` surfaces, subtle borders).
+   - Centered simulation canvas alongside or beneath a crisp control panel.
+   - Controls required:
+     - Active material selector buttons (`Empty/Eraser`, `Sand`, `Water`, `Wall`, `Acid`) with active visual state and color swatches.
+     - Brush/drop radius slider (e.g., `1` to `10` cells) with live numeric readout.
+     - **Clear Canvas** button.
+     - Optional simulation controls: Pause/Resume toggle and Single-Step button (aids deterministic debugging).
+2. **Canvas &amp; Grid Resolution:**
+   - Display size: Fixed at `400x400` CSS pixels with `image-rendering: pixelated;`.
+   - Internal simulation grid: `100x100` or `150x150` cells (configurable constant, default `150x150`), rendered via `ctx.putImageData` onto an offscreen/backing buffer matching grid resolution so CSS upscales it crisply without blurry smoothing.
+3. **Element Color Palette:**
+   - **Empty Space:** `#1e1e24`
+   - **Sand:** `#e9c46a`
+   - **Water:** `#457b9d`
+   - **Wall (Impassable):** `#6c757d`
+   - **Acid:** `#55ff33`
+
+#### Simulation Mechanics &amp; Physics Rules
+Implement a discrete 2D grid updated frame-by-frame via `requestAnimationFrame`:
+
+1. **Wall:** Static. Cannot move, fall, or be displaced.
+2. **Sand:**
+   - Falls straight down `(x, y + 1)` if Empty.
+   - If blocked below by Sand or Wall, randomly checks diagonal down-left `(x - 1, y + 1)` or down-right `(x + 1, y + 1)` first, moving into the first Empty diagonal cell.
+   - **Density displacement:** If the target cell below (or chosen diagonal) contains **Water** or **Acid**, Sand sinks by swapping places with the liquid (displacing the liquid upward/diagonally into the Sand's previous cell).
+3. **Water:**
+   - Falls straight down if Empty.
+   - If blocked below, randomly checks diagonal down-left or down-right first into Empty space.
+   - If both diagonals are blocked, randomly checks horizontal left `(x - 1, y)` or right `(x + 1, y)` first and moves into Empty space.
+4. **Acid:**
+   - **Corrosive check (4-way orthogonal neighbors: top, bottom, left, right):** In randomized neighbor order, if any orthogonal neighbor is **Sand** or **Wall**, Acid dissolves both itself and that single neighbor cell—turning both into **Empty Space**—and ends its turn for that tick.
+   - If no Sand or Wall is orthogonally adjacent, Acid falls and flows horizontally using the exact same movement rules as **Water**.
+
+#### Critical Implementation Constraints
+- **Bottom-to-Top Processing:** Iterate `y` from `height - 1` down to `0` so downward-falling particles move at most one cell per frame rather than teleporting to the bottom.
+- **Horizontal Shuffling:** Randomize left-vs-right check order per cell (and column traversal direction per row or shuffled x-order) so liquids and sand piles never skew left or right.
+- **Zero Per-Frame Garbage Collection Churn:** Store grid state in typed arrays (`Uint8Array`) and reuse buffers across frames rather than allocating nested JS objects or arrays inside the `requestAnimationFrame` loop.
+- **Smooth Painting:** Support mouse and pointer drag events (`onPointerDown`, `onPointerMove`, `onPointerUp`) with linear interpolation between previous and current grid coordinates so fast cursor movements paint continuous strokes.
+
+### Phase 3: Static Audit &amp; Code Review (Review Agent)
+Do **not** rely on launching a browser or visual inspection. Validate the codebase by reading and tracing the code to verify:
+
+- [ ] All TypeScript types are strict and complete; zero `any` or unsafe casts.
+- [ ] `requestAnimationFrame` loop and event listeners clean up cleanly on component unmount, and simulation state lives in refs/engine instances rather than triggering 60fps React re-renders.
+- [ ] Grid updates strictly bottom-to-top (`y = height - 1` to `0`) with per-tick update tracking so swapped/moved particles are not processed twice in one frame.
+- [ ] Left/right directional checks are randomized for diagonal and horizontal movement.
+- [ ] Sand sinks through Water and Acid via cell swap; Wall never moves; Acid dissolves itself + 1 orthogonal Sand/Wall pixel on contact.
+- [ ] UI controls (material buttons, brush slider, clear button) mutate or reset the active simulation engine state accurately.
+- [ ] Every file is complete with zero placeholders, stubs, or omitted logic.
+
+### Phase 4: Documentation (Documentation Agent)
+Produce a concise `README.md` covering:
+
+- Project architecture and decoupling between the simulation engine, pixel renderer, and React UI.
+- Cellular automata state transition summary and tick-order guarantees.
+- How to run (`npm install`, `npm run dev`, `npm run build`) and extend with new elements.
+
+---
+
+## Final Deliverable Format
+Present the output cleanly organized by agent phase:
+
+1. **Rubber Duck Audit Summary** (key architectural decisions and edge-case resolutions).
+2. **Complete Source Files** (each file labeled with its exact path and full, runnable TypeScript/React/CSS code).
+3. **Review Agent Sign-Off Checklist** (explicit verification of every physics rule and React constraint).
+4. **Documentation (`README.md`)**.</code></pre></div></details></li><li><p><strong>A Kanban board.</strong> Vanilla HTML, CSS and JavaScript: columns, cards, drag and drop, an archive, search, filters
+and a theme, saved in the browser. A small real product rather than a simulation.</p>
+<details class="fold"><summary>The Kanban prompt</summary><div class="codeblock"><pre><code class="language-text">Build a Kanban web app using vanilla HTML, CSS, and JavaScript.
+
+Goal:
+Create a polished, usable Kanban board for personal task management. Prioritize working features, clear UX, and maintainable code over unnecessary complexity. This should feel like a real small product, not a demo with placeholder behavior.
+
+Technical requirements:
+- Use only vanilla HTML, CSS, and JavaScript (no React, Vue, Svelte, etc.).
+- You may use small third-party libraries where they add clear value (for example, a drag-and-drop helper), but the app logic should remain in your own JS.
+- The app must run locally without a backend:
+  - either by opening a single HTML file, or
+  - via a simple dev setup (for example: npm run dev with Vite or similar).
+- Persist all board data in localStorage so refresh/reload does not lose work.
+- Include a README with:
+  - how to run the app
+  - feature overview
+  - brief notes on code structure
+
+Core features:
+
+1. Board &amp; columns
+   - Default columns: "To Do", "In Progress", "Done".
+   - Add, rename, reorder, and delete columns.
+   - Reorder columns via drag-and-drop on column headers.
+   - Deleting a column should not silently destroy its cards (move them to archive or prompt the user — explain behavior in the README).
+
+2. Cards
+   - Create, edit, and delete cards within columns.
+   - Each card must include:
+     - title (required)
+     - description (plain textarea — no Markdown rendering required)
+     - one or more colour-coded labels
+     - optional assignee name
+   - Cards in the "Done" column should show a visible completion indicator (for example, a checkmark on the card).
+   - Drag and drop cards:
+     - between columns
+     - reorder within a column
+
+3. Archiving
+   - Soft-delete cards and/or columns to an archive area.
+   - Archived items can be viewed and restored.
+   - Permanent delete is optional but archive must exist.
+
+4. Search &amp; filtering
+   - Search bar filters cards by title and description.
+   - Filter by label (colour/category).
+   - Filter by assignee.
+   - Filters should combine sensibly (search + label + assignee together).
+
+5. Theme
+   - Dark/light mode toggle.
+   - Consistent styling across the whole app.
+   - Persist theme preference across reloads.
+
+UX expectations:
+- The app should be understandable without instructions.
+- Use clear empty states (empty board, empty column, no search results).
+- Card editing should be easy (modal, slide-over, or inline — your choice, but keep it usable).
+- Provide visible feedback for actions (add, archive, delete, save).
+- Keyboard and mouse should both work for normal use; full accessibility compliance is not required.
+
+Code quality expectations:
+- Organize code into clear modules/files rather than one giant script.
+- Separate concerns where reasonable (state, DOM/rendering, persistence, drag-and-drop, filters).
+- Use readable names and avoid hard-coded magic values scattered everywhere.
+- No dead features: if assignee filtering exists, assignee must be editable on cards.
+
+Scope guidance:
+- Do NOT build: user accounts, backend API, real-time collaboration, notifications, or mobile apps.
+- Do NOT spend time on auth, deployment, or CI unless core features are complete.
+- Simple, clean UI is preferred over flashy but fragile UI.
+
+Deliverables:
+- All source files needed to run the app
+- README with run instructions
+- App works end-to-end without manual code edits
+
+Note: You may not have access to a browser, dev server, or vision tools — do not rely on running or visually inspecting the app for verification. Validate by reading and reasoning about the code instead.
+
+Before finishing, review the code to confirm:
+- Drag-and-drop handlers are wired for cards (between and within columns) and column header reorder
+- Column add/rename/reorder/delete is implemented (including safe handling when deleting columns with cards)
+- Cards include title, plain description, labels, and assignee; Done column shows a completion indicator
+- Archive and restore flow is implemented
+- Search and filters (label, assignee) combine correctly in the filtering logic
+- Dark/light mode and board data persist to localStorage
+- README includes run instructions and feature overview</code></pre></div></details></li></ol>
+<h2 id="what-you-get">What you get <a class="anchor" href="#what-you-get" aria-label="Link to this heading">#</a></h2>
+<ul><li>A start for your own requests: short when you want Maple to ask, detailed when you already know the rules.</li><li>A run per prompt, on its own branch, with a spec, a test for each scenario, and a report.</li></ul>
+<h2 id="learn-more">Learn more <a class="anchor" href="#learn-more" aria-label="Link to this heading">#</a></h2>
+<ul class="cards-grid"><li><a href="guide-gsd-new-project.html">Build a new project with /get-shit-done</a> A run in an empty folder, step by step.</li><li><a href="guide-gsd-existing-project.html">Add a feature to a project you already have</a> A run on your own repository.</li><li><a href="get-shit-done.html">Get shit done</a> Every way in, the spec formats, sizes, the network, and when a run ends.</li><li><a href="guide-models.html">Next: Connect your models</a> An account or a model server, and the model for each job.</li></ul>
+</article>
+<nav class="pn" aria-label="Previous and next pages"><div class="mset m-single"><a class="prev" href="../docs/guide-gsd-existing-project.html" rel="prev"><small>Previous</small>Add a feature to a project you already have</a><a class="next" href="../docs/guide-models.html" rel="next"><small>Next</small>Connect your models</a></div></nav>
+<footer class="foot"><p class="links">Maple Harness documentation · Copyright © 2026 Kinn Coelho Juliao ·
+<a href="../docs/license.html">Licence</a> · <a href="../index.html">Home</a> · <a href="https://github.com/kinncj/maple-harness-dist/releases" rel="noopener">Releases</a></p>
+<p class="sig">Made with <span role="img" aria-label="love">❤️</span> by Kinn Coelho Juliao in Ottawa, eh — fuelled by double-doubles, bud. <span role="img" aria-label="maple leaf">🍁</span></p></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#step-by-step">Step by step</a><ol><li><a href="#1-pick-how-to-send-it">1. Pick how to send it</a></li><li><a href="#2-everyday-prompts-straight-into-a-session">2. Everyday prompts, straight into a session</a></li><li><a href="#3-short-get-shit-done-prompts">3. Short /get-shit-done prompts</a></li><li><a href="#4-detailed-prompts">4. Detailed prompts</a></li></ol></li><li><a href="#what-you-get">What you get</a></li><li><a href="#learn-more">Learn more</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../docs/site.js?v=05287fac" defer></script>
+</body>
+</html>
