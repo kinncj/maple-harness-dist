@@ -28,7 +28,7 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/guides.html">Guides</a></li><li>Everyday work</li><li aria-current="page">Repeat, wait and schedule</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Guides</span><span class="eb">Everyday work</span><span class="rt" title="Estimated at about 220 words a minute">7 min read</span></p>
+<p class="eyebrow"><span class="eb">Guides</span><span class="eb">Everyday work</span><span class="rt" title="Estimated at about 220 words a minute">8 min read</span></p>
 <h1 id="repeat-wait-and-schedule">Repeat, wait and schedule <a class="anchor" href="#repeat-wait-and-schedule" aria-label="Link to this heading">#</a></h1>
 <details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#step-by-step">Step by step</a><ol><li><a href="#1-keep-going-until-a-check-passes-goal">1. Keep going until a check passes: /goal</a></li><li><a href="#2-come-back-every-so-often-loop">2. Come back every so often: /loop</a></li><li><a href="#3-schedule-it-in-your-own-words-and-schedule">3. Schedule it: in your own words, and /schedule</a></li><li><a href="#4-wait-for-something-slow-with-nobody-watching">4. Wait for something slow, with nobody watching</a></li><li><a href="#5-leave-it-alone-what-happens-when-nobody-answers">5. Leave it alone: what happens when nobody answers</a></li><li><a href="#6-run-it-while-maple-harness-is-closed">6. Run it while Maple Harness is closed</a></li></ol></li><li><a href="#recipes-to-copy">Recipes to copy</a></li><li><a href="#what-you-get">What you get</a></li><li><a href="#learn-more">Learn more</a></li></ol></details>
 
@@ -37,7 +37,8 @@ the tests pass, check the build every ten minutes until it is green, come back a
 wait for a long command without anyone watching, and run a job while Maple Harness is closed.</p>
 <section class="panel panel-plain" aria-labelledby="in-plain-words"><p class="panel-tag" aria-hidden="true">The short version</p>
 <h2 id="in-plain-words">In plain words <a class="anchor" href="#in-plain-words" aria-label="Link to this heading">#</a></h2>
-<ul><li><strong>What you will do.</strong> Use <code>/goal</code> (keep going until a check passes), <code>/loop</code> (come back every so often),
+<ul><li><strong>What you will do.</strong> Use <code>/goal</code> (keep going until a check passes, one part at a time if the work comes in
+steps, and commit and push on its own if you say it may), <code>/loop</code> (come back every so often),
 <code>/schedule</code> (see and change the jobs), and ask in your own words for work at a time or on a timetable. Then leave
 it alone and see what it does when nobody is there.</li><li><strong>Why you want it.</strong> The loop stops itself when the work is done, not when you notice. With a check a program can
 run, like <code>go test ./...</code>, "done" is a fact, not the model's opinion.</li><li><strong>The safe default.</strong> A loop changes no permission. Its turns ask exactly as yours do, a turn you did not start
@@ -60,7 +61,33 @@ into "done".</p></li><li><p>Set its limits if you want them: <code>--max N</code
 at most 100 AI units, its checks included).</p></li><li><p><code>/goal</code> shows where it stands; <code>/goal clear</code> ends it. The status bar says <code>goal: turn 2/20</code> while the second turn
 works. A new <code>/goal</code> replaces the one before.</p>
 <p>A goal also pauses by itself on an error, after three turns in a row that make no progress, or when a guard stops
-a stuck turn. It stays set, and your next message carries on toward it.</p></li></ol>
+a stuck turn. It stays set, and your next message carries on toward it.</p></li><li><p>Work in steps? Give the goal in parts. Each <code>--part</code> is one step, with its own check right after it, and Maple
+does them in order: it only moves on to the next part once the one before has passed its check.</p>
+<div class="codeblock"><pre><code class="language-text">/goal --part "fix the refund bug" --check "go test ./billing/..." --part "whole suite passes" --check "make test" --part "changelog updated" --says "CHANGELOG UPDATED" the refund fix is done</code></pre></div>
+<figure>
+<img class="shot shot-light" src="../img/docs/tui-goal-parts-set-light.webp" alt="The goal set: the refund fix is done, checked by 3 parts in order, each by its own check, at most 20 turns; part 1, fix the refund bug, marked as the one being worked on and checked by go test ./billing/...; part 2, whole suite passes, by make test; part 3, changelog updated, by the answer saying CHANGELOG UPDATED" width="1000" height="128" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/tui-goal-parts-set-dark.webp" alt="The goal set: the refund fix is done, checked by 3 parts in order, each by its own check, at most 20 turns; part 1, fix the refund bug, marked as the one being worked on and checked by go test ./billing/...; part 2, whole suite passes, by make test; part 3, changelog updated, by the answer saying CHANGELOG UPDATED" width="1000" height="128" loading="lazy" decoding="async">
+<figcaption>Three parts, three checks. A demo setup with a scripted model.</figcaption>
+</figure>
+<p>Each time a part passes you get a line saying so, with what proved it, and the status bar says which part it is
+on (<code>goal p2/3 3/20</code>: part 2 of 3, turn 3 of 20). When the last part passes, the goal is met.</p>
+<figure>
+<img class="shot shot-light" src="../img/docs/tui-goal-parts-met-light.webp" alt="The end of the run: make test passes and part 2 of 3 is done; the next turn adds a Fixed entry to CHANGELOG.md and answers with CHANGELOG UPDATED; part 3 of 3 done, then goal met after 4 turns: all 3 parts passed their checks" width="1000" height="813" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/tui-goal-parts-met-dark.webp" alt="The end of the run: make test passes and part 2 of 3 is done; the next turn adds a Fixed entry to CHANGELOG.md and answers with CHANGELOG UPDATED; part 3 of 3 done, then goal met after 4 turns: all 3 parts passed their checks" width="1000" height="813" loading="lazy" decoding="async">
+<figcaption>Part 2 passes, the changelog gets its line, part 3 passes, and the goal is met. A demo setup with a scripted model.</figcaption>
+</figure>
+<p><code>/goal</code> then ticks every part off, each with its proof:</p>
+<figure>
+<img class="shot shot-light" src="../img/docs/tui-goal-parts-status-light.webp" alt="/goal after the goal was met: last goal (met), the refund fix is done; 3/3 parts done in 4 of 20 turns; each part ticked with its proof: go test&#x27;s ok line for the billing package, make test&#x27;s last ok line, and the answer saying CHANGELOG UPDATED" width="1000" height="251" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/tui-goal-parts-status-dark.webp" alt="/goal after the goal was met: last goal (met), the refund fix is done; 3/3 parts done in 4 of 20 turns; each part ticked with its proof: go test&#x27;s ok line for the billing package, make test&#x27;s last ok line, and the answer saying CHANGELOG UPDATED" width="1000" height="251" loading="lazy" decoding="async">
+<figcaption>Every part ticked, with what proved it. A demo setup with a scripted model.</figcaption>
+</figure></li><li><p>Want it to commit and push on its own? Say so when you set the goal: <code>--may commit,push</code> (add <code>tag</code> and <code>watch</code>
+for a release), or a ready-made list, <code>--profile docs-only</code> (commit, push) or <code>--profile patch-release</code> (commit,
+push, tag, watch). A profile shows exactly what it allows and waits for <code>/goal yes</code>:</p>
+<figure>
+<img class="shot shot-light" src="../img/docs/tui-goal-profile-light.webp" alt="/goal --profile docs-only with a grep check: the profile docs-only grants commit and push, main to origin, and lists the exact commands git add, git commit -m and git push origin main; /goal yes starts the goal with it, /goal clear drops it" width="1000" height="146" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/tui-goal-profile-dark.webp" alt="/goal --profile docs-only with a grep check: the profile docs-only grants commit and push, main to origin, and lists the exact commands git add, git commit -m and git push origin main; /goal yes starts the goal with it, /goal clear drops it" width="1000" height="146" loading="lazy" decoding="async">
+<figcaption>The docs-only profile, waiting for a yes. A demo setup with a scripted model.</figcaption>
+</figure>
+<p>The permission covers those plain commands on your branch and <code>origin</code>, only while the goal runs: never a force
+push, a delete or a skipped check, and your own deny rules still win. Everything else asks as usual.
+<a href="loops.html#let-it-ship---may">Let it ship</a> has every detail.</p></li></ol>
 <h3 id="2-come-back-every-so-often-loop">2. Come back every so often: /loop <a class="anchor" href="#2-come-back-every-so-often-loop" aria-label="Link to this heading">#</a></h3>
 <ol class="steps"><li><p>Give an interval and a prompt. It runs now, then every interval, for up to seven days:</p>
 <div class="codeblock"><pre><code class="language-text">/loop 10m check the deploy and tell me when it is green</code></pre></div></li><li><p>Tell it when to stop, so it removes itself:</p>

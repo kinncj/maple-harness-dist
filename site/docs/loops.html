@@ -28,7 +28,7 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/agents-crew-and-runs.html">Agents &amp; automation</a></li><li>Automation</li><li aria-current="page">Loops</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Agents &amp; automation</span><span class="eb">Automation</span><span class="rt" title="Estimated at about 220 words a minute">14 min read</span></p>
+<p class="eyebrow"><span class="eb">Agents &amp; automation</span><span class="eb">Automation</span><span class="rt" title="Estimated at about 220 words a minute">15 min read</span></p>
 <h1 id="loops">Loops <a class="anchor" href="#loops" aria-label="Link to this heading">#</a></h1>
 <details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#a-goal-keep-going-until-it-holds">A goal: keep going until it holds</a><ol><li><a href="#three-ways-to-check-a-goal">Three ways to check a goal</a></li><li><a href="#its-limits">Its limits</a></li><li><a href="#a-goal-in-parts---part">A goal in parts: <code>--part</code></a></li><li><a href="#let-it-ship---may">Let it ship: <code>--may</code></a></li><li><a href="#see-it-clear-it">See it, clear it</a></li></ol></li><li><a href="#a-goal-from-a-script">A goal from a script</a></li><li><a href="#a-stop-hook-that-sends-it-back">A Stop hook that sends it back</a></li><li><a href="#a-scheduled-loop-come-back-every-so-often">A scheduled loop: come back every so often</a></li><li><a href="#unattended-a-shell-loop-or-a-durable-job">Unattended: a shell loop or a durable job</a></li><li><a href="#how-it-differs-from-claude-code">How it differs from Claude Code</a></li><li><a href="#technical-notes">Technical notes</a></li><li><a href="#see-also">See also</a></li></ol></details>
 
@@ -82,20 +82,36 @@ round and round), the goal pauses instead of sending it back in. A goal never ov
 <h3 id="a-goal-in-parts---part">A goal in parts: <code>--part</code> <a class="anchor" href="#a-goal-in-parts---part" aria-label="Link to this heading">#</a></h3>
 <p>Some work comes in steps that must happen in order: fix it, then prove it, then write it up. Give each step as a
 <code>--part</code>, with its own check right after it:</p>
-<div class="codeblock"><pre><code class="language-text">/goal --part "fix the refund rounding bug" --check "go test ./billing/..." --part "the whole suite still passes" --check "make test" --part "the changelog says what changed" --says "CHANGELOG UPDATED" the refund fix is done and written up</code></pre></div>
+<div class="codeblock"><pre><code class="language-text">/goal --part "fix the refund bug" --check "go test ./billing/..." --part "whole suite passes" --check "make test" --part "changelog updated" --says "CHANGELOG UPDATED" the refund fix is done</code></pre></div>
+<figure>
+<img class="shot shot-light" src="../img/docs/tui-goal-parts-set-light.webp" alt="The goal set: the refund fix is done, checked by 3 parts in order, each by its own check, at most 20 turns; part 1, fix the refund bug, marked as the one being worked on and checked by go test ./billing/...; part 2, whole suite passes, by make test; part 3, changelog updated, by the answer saying CHANGELOG UPDATED" width="1000" height="128" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/tui-goal-parts-set-dark.webp" alt="The goal set: the refund fix is done, checked by 3 parts in order, each by its own check, at most 20 turns; part 1, fix the refund bug, marked as the one being worked on and checked by go test ./billing/...; part 2, whole suite passes, by make test; part 3, changelog updated, by the answer saying CHANGELOG UPDATED" width="1000" height="128" loading="lazy" decoding="async">
+<figcaption>The goal set: three parts, the first one marked as the one being worked on. A demo setup with a scripted model.</figcaption>
+</figure>
 <p>The agent works on one part at a time and sees the whole list, with the part it is on marked. After each turn the
 harness checks only the current part. When that check passes, the part is done: the harness keeps what proved it (the
 last line the command printed, or the model's reason) and hands the agent the next part. The second part's check never
 runs before the first part has passed.</p>
-<div class="codeblock"><pre><code class="language-text">◎ goal not met yet (turn 1 of 20): `go test ./billing/...` failed: --- FAIL: TestRefundRounding …
-◎ part 1 of 3 done: fix the refund rounding bug (`go test ./billing/...` passed: ok  acme/billing 0.41s)
-◎ part 2 of 3 done: the whole suite still passes (`make test` passed: 214 tests, 0 failures)
-◎ part 3 of 3 done: the changelog says what changed (the answer says "CHANGELOG UPDATED")
-◎ goal met after 4 turns (0.61 AI units): all 3 parts passed their checks</code></pre></div>
+<div class="codeblock"><pre><code class="language-text">◎ goal not met yet (turn 1 of 20): `go test ./billing/...` failed: --- FAIL: TestRefundRounding (0.00s) …
+◎ part 1 of 3 done: fix the refund bug (`go test ./billing/...` passed: ok example.com/acme-api/billing (cached))
+◎ part 2 of 3 done: whole suite passes (`make test` passed: ok example.com/acme-api/internal/orders (cached))
+◎ part 3 of 3 done: changelog updated (the answer says "CHANGELOG UPDATED")
+◎ goal met after 4 turns (7.04 AI units): all 3 parts passed their checks</code></pre></div>
+<figure>
+<img class="shot shot-light" src="../img/docs/tui-goal-parts-progress-light.webp" alt="Mid-run: the first turn finds the failing refund test, goal not met yet (turn 1 of 20); the second turn edits billing/refund.go to round to the nearest cent and runs the billing tests, which pass; part 1 of 3 done, with go test&#x27;s ok line as its proof; the third turn asks to run make test, and the status bar reads goal p2/3 3/20" width="1000" height="813" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/tui-goal-parts-progress-dark.webp" alt="Mid-run: the first turn finds the failing refund test, goal not met yet (turn 1 of 20); the second turn edits billing/refund.go to round to the nearest cent and runs the billing tests, which pass; part 1 of 3 done, with go test&#x27;s ok line as its proof; the third turn asks to run make test, and the status bar reads goal p2/3 3/20" width="1000" height="813" loading="lazy" decoding="async">
+<figcaption>Part 1 done, with its proof; part 2 starts and waits for its approval. The bar says part 2 of 3, turn 3 of 20. A demo setup with a scripted model.</figcaption>
+</figure>
+<figure>
+<img class="shot shot-light" src="../img/docs/tui-goal-parts-met-light.webp" alt="The end of the run: make test passes and part 2 of 3 is done; the next turn adds a Fixed entry to CHANGELOG.md and answers with CHANGELOG UPDATED; part 3 of 3 done, then goal met after 4 turns: all 3 parts passed their checks" width="1000" height="813" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/tui-goal-parts-met-dark.webp" alt="The end of the run: make test passes and part 2 of 3 is done; the next turn adds a Fixed entry to CHANGELOG.md and answers with CHANGELOG UPDATED; part 3 of 3 done, then goal met after 4 turns: all 3 parts passed their checks" width="1000" height="813" loading="lazy" decoding="async">
+<figcaption>Each part passes its own check, then the goal is met. A demo setup with a scripted model.</figcaption>
+</figure>
 <ul><li>A part's <code>--check</code> or <code>--says</code> goes right after its <code>--part</code>. A part with neither is judged by the model, from what
 the conversation shows.</li><li>A <code>--check</code> or <code>--says</code> before the first <code>--part</code> is the goal's own: it runs once every part has passed, and the goal
 holds only when it passes too.</li><li>Without words after the options, the goal's condition is the list of parts.</li><li>At most 20 parts. <code>--max</code> and <code>--budget</code> count the whole goal, every part included.</li><li><code>/goal</code> lists the parts: <code>✓</code> done, with its proof, <code>▸</code> the one being worked on, <code>○</code> still to come. The status bar
-shows the part too: <code>goal: part 2/3 · turn 4/20</code>.</li><li>A goal brought back with <code>--resume</code> carries on from the part it was on.</li></ul>
+shows the part too: <code>goal: part 2/3 · turn 4/20</code>, or <code>goal p2/3 4/20</code> when the bar is short of room.
+<figure>
+<img class="shot shot-light" src="../img/docs/tui-goal-parts-status-light.webp" alt="/goal after the goal was met: last goal (met), the refund fix is done; 3/3 parts done in 4 of 20 turns; each part ticked with its proof: go test&#x27;s ok line for the billing package, make test&#x27;s last ok line, and the answer saying CHANGELOG UPDATED" width="1000" height="251" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/tui-goal-parts-status-dark.webp" alt="/goal after the goal was met: last goal (met), the refund fix is done; 3/3 parts done in 4 of 20 turns; each part ticked with its proof: go test&#x27;s ok line for the billing package, make test&#x27;s last ok line, and the answer saying CHANGELOG UPDATED" width="1000" height="251" loading="lazy" decoding="async">
+<figcaption>/goal once it is met: every part ticked, with what proved it. A demo setup with a scripted model.</figcaption>
+</figure></li><li>A goal brought back with <code>--resume</code> carries on from the part it was on.</li></ul>
 <p><strong>When it gets stuck.</strong> A goal in parts tries harder before it gives up. After three turns in a row with no
 progress, the next turn is told to step back, say what it tried, and try another way. If it gets stuck again on the
 same part and <a href="models.html#automatic-choice">automatic model choice</a> is on, its next turns use the strongest model it can
@@ -118,7 +134,16 @@ to use, and <code>harness.goal_profiles</code> in your settings adds your own:</
 <span class="t-k">  goal_profiles:</span>
 <span class="t-k">    nightly:</span> commit,push,watch</code></pre></div>
 <p>A profile is a starting list: in the message box <code>/goal --profile nightly …</code> shows what it grants and waits for
-<code>/goal yes</code> to start (<code>/goal clear</code> drops it). <code>--may</code> adds to it. On the command line, <code>--prompt "/goal --profile …"</code>
+<code>/goal yes</code> to start (<code>/goal clear</code> drops it).</p>
+<figure>
+<img class="shot shot-light" src="../img/docs/tui-goal-profile-light.webp" alt="/goal --profile docs-only with a grep check: the profile docs-only grants commit and push, main to origin, and lists the exact commands git add, git commit -m and git push origin main; /goal yes starts the goal with it, /goal clear drops it" width="1000" height="146" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/tui-goal-profile-dark.webp" alt="/goal --profile docs-only with a grep check: the profile docs-only grants commit and push, main to origin, and lists the exact commands git add, git commit -m and git push origin main; /goal yes starts the goal with it, /goal clear drops it" width="1000" height="146" loading="lazy" decoding="async">
+<figcaption>A profile's grant, shown before it holds, waiting for /goal yes. A demo setup with a scripted model.</figcaption>
+</figure>
+<figure>
+<img class="shot shot-light" src="../img/docs/tui-goal-may-light.webp" alt="After /goal yes: goal set, with what it may do without asking (commit, push, main to origin) until the goal ends, never a force, a delete or a skipped check; the README edit is approved as usual, then git add, git commit and git push origin main each run with the note allowed by the goal&#x27;s grant; goal met after 1 turn" width="1000" height="813" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/tui-goal-may-dark.webp" alt="After /goal yes: goal set, with what it may do without asking (commit, push, main to origin) until the goal ends, never a force, a delete or a skipped check; the README edit is approved as usual, then git add, git commit and git push origin main each run with the note allowed by the goal&#x27;s grant; goal met after 1 turn" width="1000" height="813" loading="lazy" decoding="async">
+<figcaption>After /goal yes: the edit still asks, the commit and the push run on the grant. A demo setup with a scripted model.</figcaption>
+</figure>
+<p><code>--may</code> adds to it. On the command line, <code>--prompt "/goal --profile …"</code>
 starts straight away: the command you typed is the yes. A project's own settings file cannot define profiles, and a
 scheduled job's prompt cannot grant anything.</p>
 <h3 id="see-it-clear-it">See it, clear it <a class="anchor" href="#see-it-clear-it" aria-label="Link to this heading">#</a></h3>
