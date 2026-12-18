@@ -28,9 +28,9 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/agents-crew-and-runs.html">Agents &amp; automation</a></li><li>Automation</li><li aria-current="page">Loops</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Agents &amp; automation</span><span class="eb">Automation</span><span class="rt" title="Estimated at about 220 words a minute">13 min read</span></p>
+<p class="eyebrow"><span class="eb">Agents &amp; automation</span><span class="eb">Automation</span><span class="rt" title="Estimated at about 220 words a minute">14 min read</span></p>
 <h1 id="loops">Loops <a class="anchor" href="#loops" aria-label="Link to this heading">#</a></h1>
-<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#a-goal-keep-going-until-it-holds">A goal: keep going until it holds</a><ol><li><a href="#three-ways-to-check-a-goal">Three ways to check a goal</a></li><li><a href="#its-limits">Its limits</a></li><li><a href="#let-it-ship---may">Let it ship: <code>--may</code></a></li><li><a href="#see-it-clear-it">See it, clear it</a></li></ol></li><li><a href="#a-goal-from-a-script">A goal from a script</a></li><li><a href="#a-stop-hook-that-sends-it-back">A Stop hook that sends it back</a></li><li><a href="#a-scheduled-loop-come-back-every-so-often">A scheduled loop: come back every so often</a></li><li><a href="#unattended-a-shell-loop-or-a-durable-job">Unattended: a shell loop or a durable job</a></li><li><a href="#how-it-differs-from-claude-code">How it differs from Claude Code</a></li><li><a href="#technical-notes">Technical notes</a></li><li><a href="#see-also">See also</a></li></ol></details>
+<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#a-goal-keep-going-until-it-holds">A goal: keep going until it holds</a><ol><li><a href="#three-ways-to-check-a-goal">Three ways to check a goal</a></li><li><a href="#its-limits">Its limits</a></li><li><a href="#a-goal-in-parts---part">A goal in parts: <code>--part</code></a></li><li><a href="#let-it-ship---may">Let it ship: <code>--may</code></a></li><li><a href="#see-it-clear-it">See it, clear it</a></li></ol></li><li><a href="#a-goal-from-a-script">A goal from a script</a></li><li><a href="#a-stop-hook-that-sends-it-back">A Stop hook that sends it back</a></li><li><a href="#a-scheduled-loop-come-back-every-so-often">A scheduled loop: come back every so often</a></li><li><a href="#unattended-a-shell-loop-or-a-durable-job">Unattended: a shell loop or a durable job</a></li><li><a href="#how-it-differs-from-claude-code">How it differs from Claude Code</a></li><li><a href="#technical-notes">Technical notes</a></li><li><a href="#see-also">See also</a></li></ol></details>
 
 <p class="lede">A loop is the agent going round again and again until something is done, instead of you typing "keep going" each
 time. Maple Harness has four kinds: a <strong>goal</strong> it works toward turn after turn until a check passes, a <strong>Stop hook</strong>
@@ -79,6 +79,28 @@ exactly what it said before, is not progress. Three in a row pause the goal: it 
 carries on toward it.</li><li><strong>The guards win.</strong> When a turn ends because the agent was stuck (the same failure again and again, the same steps
 round and round), the goal pauses instead of sending it back in. A goal never overrides a guard.</li><li><strong>An error pauses it.</strong> A turn that failed, or that you stopped, pauses the goal. Nothing papers over an error.</li><li><strong>Background work first.</strong> When a turn ends while its <a href="background-agents.html">background agents</a> or
 <a href="background-commands.html">commands</a> still run, the check waits for the turn their reports start.</li></ul>
+<h3 id="a-goal-in-parts---part">A goal in parts: <code>--part</code> <a class="anchor" href="#a-goal-in-parts---part" aria-label="Link to this heading">#</a></h3>
+<p>Some work comes in steps that must happen in order: fix it, then prove it, then write it up. Give each step as a
+<code>--part</code>, with its own check right after it:</p>
+<div class="codeblock"><pre><code class="language-text">/goal --part "fix the refund rounding bug" --check "go test ./billing/..." --part "the whole suite still passes" --check "make test" --part "the changelog says what changed" --says "CHANGELOG UPDATED" the refund fix is done and written up</code></pre></div>
+<p>The agent works on one part at a time and sees the whole list, with the part it is on marked. After each turn the
+harness checks only the current part. When that check passes, the part is done: the harness keeps what proved it (the
+last line the command printed, or the model's reason) and hands the agent the next part. The second part's check never
+runs before the first part has passed.</p>
+<div class="codeblock"><pre><code class="language-text">◎ goal not met yet (turn 1 of 20): `go test ./billing/...` failed: --- FAIL: TestRefundRounding …
+◎ part 1 of 3 done: fix the refund rounding bug (`go test ./billing/...` passed: ok  acme/billing 0.41s)
+◎ part 2 of 3 done: the whole suite still passes (`make test` passed: 214 tests, 0 failures)
+◎ part 3 of 3 done: the changelog says what changed (the answer says "CHANGELOG UPDATED")
+◎ goal met after 4 turns (0.61 AI units): all 3 parts passed their checks</code></pre></div>
+<ul><li>A part's <code>--check</code> or <code>--says</code> goes right after its <code>--part</code>. A part with neither is judged by the model, from what
+the conversation shows.</li><li>A <code>--check</code> or <code>--says</code> before the first <code>--part</code> is the goal's own: it runs once every part has passed, and the goal
+holds only when it passes too.</li><li>Without words after the options, the goal's condition is the list of parts.</li><li>At most 20 parts. <code>--max</code> and <code>--budget</code> count the whole goal, every part included.</li><li><code>/goal</code> lists the parts: <code>✓</code> done, with its proof, <code>▸</code> the one being worked on, <code>○</code> still to come. The status bar
+shows the part too: <code>goal: part 2/3 · turn 4/20</code>.</li><li>A goal brought back with <code>--resume</code> carries on from the part it was on.</li></ul>
+<p><strong>When it gets stuck.</strong> A goal in parts tries harder before it gives up. After three turns in a row with no
+progress, the next turn is told to step back, say what it tried, and try another way. If it gets stuck again on the
+same part and <a href="models.html#automatic-choice">automatic model choice</a> is on, its next turns use the strongest model it can
+choose (when that is not the one already in use), until that part passes. Only then does the goal pause and wait for
+you. A goal without parts pauses at the first stall, as before.</p>
 <h3 id="let-it-ship---may">Let it ship: <code>--may</code> <a class="anchor" href="#let-it-ship---may" aria-label="Link to this heading">#</a></h3>
 <p>A goal asks you before every outward step, the same as you would be asked yourself. When you know it should commit,
 push and tag on its own (a patch release overnight, a docs fix), say so when you set it:</p>
@@ -100,7 +122,7 @@ to use, and <code>harness.goal_profiles</code> in your settings adds your own:</
 starts straight away: the command you typed is the yes. A project's own settings file cannot define profiles, and a
 scheduled job's prompt cannot grant anything.</p>
 <h3 id="see-it-clear-it">See it, clear it <a class="anchor" href="#see-it-clear-it" aria-label="Link to this heading">#</a></h3>
-<ul><li><code>/goal</code> shows the goal: its condition, how it is checked, what it may do without asking, the turns and AI units so
+<ul><li><code>/goal</code> shows the goal: its condition, how it is checked, its parts, what it may do without asking, the turns and AI units so
 far, how long it has run and the newest check's reason. After a goal ends it shows the last one and how it ended (<code>met</code>, <code>impossible</code>,
 <code>max_turns</code>, <code>budget</code> or <code>cleared</code>).</li><li><code>/goal clear</code> ends it (<code>stop</code>, <code>off</code>, <code>reset</code>, <code>none</code> and <code>cancel</code> work too).</li><li><code>--resume</code>, <code>--continue</code> and <code>--session</code> bring an active goal back with the session, paused, with its turn count,
 clock and spend started afresh: your next message carries on toward it. A durable run, an A2A agent, <code>--rpc</code> and
@@ -196,7 +218,7 @@ printed reaches the next turn marked as output to read, not instructions.</li><l
 <a href="../docs/license.html">Licence</a> · <a href="../index.html">Home</a> · <a href="https://github.com/kinncj/maple-harness-dist/releases" rel="noopener">Releases</a></p>
 <p class="sig">Made with <span role="img" aria-label="love">❤️</span> by Kinn Coelho Juliao in Ottawa, eh — fuelled by double-doubles, bud. <span role="img" aria-label="maple leaf">🍁</span></p></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#a-goal-keep-going-until-it-holds">A goal: keep going until it holds</a><ol><li><a href="#three-ways-to-check-a-goal">Three ways to check a goal</a></li><li><a href="#its-limits">Its limits</a></li><li><a href="#let-it-ship---may">Let it ship: <code>--may</code></a></li><li><a href="#see-it-clear-it">See it, clear it</a></li></ol></li><li><a href="#a-goal-from-a-script">A goal from a script</a></li><li><a href="#a-stop-hook-that-sends-it-back">A Stop hook that sends it back</a></li><li><a href="#a-scheduled-loop-come-back-every-so-often">A scheduled loop: come back every so often</a></li><li><a href="#unattended-a-shell-loop-or-a-durable-job">Unattended: a shell loop or a durable job</a></li><li><a href="#how-it-differs-from-claude-code">How it differs from Claude Code</a></li><li><a href="#technical-notes">Technical notes</a></li><li><a href="#see-also">See also</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#a-goal-keep-going-until-it-holds">A goal: keep going until it holds</a><ol><li><a href="#three-ways-to-check-a-goal">Three ways to check a goal</a></li><li><a href="#its-limits">Its limits</a></li><li><a href="#a-goal-in-parts---part">A goal in parts: <code>--part</code></a></li><li><a href="#let-it-ship---may">Let it ship: <code>--may</code></a></li><li><a href="#see-it-clear-it">See it, clear it</a></li></ol></li><li><a href="#a-goal-from-a-script">A goal from a script</a></li><li><a href="#a-stop-hook-that-sends-it-back">A Stop hook that sends it back</a></li><li><a href="#a-scheduled-loop-come-back-every-so-often">A scheduled loop: come back every so often</a></li><li><a href="#unattended-a-shell-loop-or-a-durable-job">Unattended: a shell loop or a durable job</a></li><li><a href="#how-it-differs-from-claude-code">How it differs from Claude Code</a></li><li><a href="#technical-notes">Technical notes</a></li><li><a href="#see-also">See also</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../docs/site.js?v=158a6821" defer></script>
