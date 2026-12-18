@@ -495,7 +495,8 @@ device, and neither was a real iPad's hardware keyboard.</p>
 <h3 id="steer-or-queue-from-the-phone">Steer or queue from the phone <a class="anchor" href="#steer-or-queue-from-the-phone" aria-label="Link to this heading">#</a></h3>
 <p>A message you send while the session works does what it would do typed in the terminal: a correction or an addition
 ("also handle the empty list") <strong>steers</strong> the work in progress, and a next task ("then update the changelog")
-<strong>queues</strong> for after it. To decide yourself, pick <strong>Steer</strong> or <strong>Queue</strong> above the composer while the session works
+<strong>queues</strong> for after it, and a question about the work ("how's it going?") is <strong>answered beside it</strong>, on your devices
+watching, without stopping or changing the work (a shared link's messages steer or queue). To decide yourself, pick <strong>Steer</strong> or <strong>Queue</strong> above the composer while the session works
 (<strong>Auto</strong> lets the words decide; the choice resets when the turn ends), use the keys above, or start the message
 with <code>/steer</code> or <code>/queue</code>. The page says briefly whether a message was steered in or queued. A steer shows as a note
 when it is taken, and as your message, marked <em>steered in</em>, once the model has it. Steering is covered in
@@ -504,7 +505,8 @@ when it is taken, and as your message, marked <em>steered in</em>, once the mode
 <img class="shot shot-light phone" src="../img/docs/remote-phone-steered-light.webp" alt="A phone showing a session: Bash allowed by work phone, the note steering the running turn (from work phone), the model&#x27;s reply and a Read of cmd/api/main.go allowed by work phone, then the message keep it short, I only need the routes marked steered in, and the answer listing the three routes" width="780" height="1688" loading="lazy" decoding="async"><img class="shot shot-dark phone" src="../img/docs/remote-phone-steered-dark.webp" alt="A phone showing a session: Bash allowed by work phone, the note steering the running turn (from work phone), the model&#x27;s reply and a Read of cmd/api/main.go allowed by work phone, then the message keep it short, I only need the routes marked steered in, and the answer listing the three routes" width="780" height="1688" loading="lazy" decoding="async">
 <figcaption>A message sent from the phone while the model worked, marked <em>steered in</em> once the model had it.</figcaption>
 </figure>
-<p>Technically, <code>POST /api/messages</code> takes an optional <code>mode</code> (<code>auto</code>, the default, <code>steer</code> or <code>queue</code>) and answers
+<p>Technically, <code>POST /api/messages</code> takes an optional <code>mode</code> (<code>auto</code>, the default, <code>steer</code>, <code>queue</code> or <code>chat</code>: answer it
+beside the work, in a session running in a terminal) and answers
 <code>"steered": true</code> when the message went into the running turn (it then has no turn of its own). The same holds for a
 session started with <code>maple-harness serve</code> and for one shared from the terminal. A terminal attached with
 <code>maple-harness attach</code> still queues what is typed in it while a turn runs.</p>

@@ -28,7 +28,7 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/commands.html">Reference</a></li><li aria-current="page">Commands and keys</li></ol></div><div class="mset m-teams"><ol><li><a href="../docs/teams-and-hubs.html">Docs</a></li><li><a href="../docs/commands.html">Reference</a></li><li aria-current="page">Commands and keys</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Reference</span><span class="rt" title="Estimated at about 220 words a minute">59 min read</span></p>
+<p class="eyebrow"><span class="eb">Reference</span><span class="rt" title="Estimated at about 220 words a minute">60 min read</span></p>
 <h1 id="commands-and-keys">Commands and keys <a class="anchor" href="#commands-and-keys" aria-label="Link to this heading">#</a></h1>
 <details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#modes-and-keys">Modes and keys</a></li><li><a href="#reading-the-conversation">Reading the conversation</a></li><li><a href="#how-the-interface-looks">How the interface looks</a></li><li><a href="#slash-commands">Slash commands</a></li><li><a href="#agents-and-the-agents-tray">Agents and the agents tray</a></li><li><a href="#your-own-commands-and-skills">Your own commands and skills</a></li><li><a href="#commands-you-run-from-a-shell">Commands you run from a shell</a></li><li><a href="#command-line-flags">Command-line flags</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#see-also">See also</a></li></ol></details>
 
@@ -155,15 +155,21 @@ the mouse off, set <code>mouse: false</code> (<a href="configuration.html#housek
 <figcaption>In the message box too: drag to select (and copy); typing replaces the selection.</figcaption>
 </figure>
 <h3 id="steer-or-queue-while-it-works">Steer or queue while it works <a class="anchor" href="#steer-or-queue-while-it-works" aria-label="Link to this heading">#</a></h3>
-<p>The message box is never disabled: type while the model works. What you type then either <strong>steers</strong> the work in
-progress or <strong>queues</strong> for after it:</p>
+<p>The message box is never disabled: type while the model works. What you type then <strong>steers</strong> the work in progress,
+<strong>queues</strong> for after it, or, when it is a question about the work, is <strong>answered beside it</strong>:</p>
 <ul><li><strong>Steers</strong> (<code>↳ steering</code>): a correction or an addition, such as "also handle the empty list", "use the existing
 helper instead", "don't touch the migrations", or any short message without a "then". It reaches the model as
 soon as the tools it is running finish, inside the same turn.</li><li><strong>Queues</strong> (<code>⏎ queued</code>): a next task, such as "then update the changelog", "after that, write the release notes",
-or a long message of several sentences. It runs as its own turn once this one ends, in order.</li><li><code>/steer &lt;message&gt;</code> and <code>/queue &lt;message&gt;</code> decide it yourself, and so does <code>Ctrl+G</code>: pressed instead of <code>Enter</code>, it
+or a long message of several sentences. It runs as its own turn once this one ends, in order.</li><li><strong>Asks</strong> (<code>⁇ aside</code>): a question about the work, such as "how's it going?", "what did you change in main.go?" or
+"did the tests pass?". It is answered at once, from what the work has done so far (Maple may read the project to
+answer exactly), while the work carries on untouched: the question never enters the work's conversation. A
+request worded as a question ("can you also add a README?", "what about SQLite?") steers instead.</li><li>When the words do not say (a short instruction with no "also" or "then"), a light model decides in a few seconds at
+most, and the words decide if it does not answer; the box's title then reads <code>Enter decides (likely steer)</code>.
+<a href="configuration.html"><code>steer.router: words</code></a> leaves it to the words alone.</li><li><code>/steer &lt;message&gt;</code> and <code>/queue &lt;message&gt;</code> decide it yourself, and so does <code>Ctrl+G</code>: pressed instead of <code>Enter</code>, it
 sends the message the other way (queued instead of steering, or steering instead of queued). While you type, the
-box's title says which <code>Enter</code> will do (<code>Enter steers · Ctrl+G queue</code>).</li><li><code>Ctrl+G</code> on an empty box switches the last message you sent, while that still changes something: a steer the
-model has not read yet goes to the queue, and otherwise your newest queued message steers instead. A steer the
+box's title says which <code>Enter</code> will do (<code>Enter steers · Ctrl+G queue</code>, <code>Enter asks beside the work · Ctrl+G steer</code>).</li><li><code>Ctrl+G</code> on an empty box switches the last message you sent, while that still changes something: a question
+answered beside the work goes to the work as an instruction, a steer the model has not read yet goes to the queue,
+and otherwise your newest queued message steers instead. A steer the
 model already read stays where it is, and the line under the box says so.</li><li><code>/queue</code> on its own lists what is waiting, numbered. <code>/queue edit N</code> puts message N back in the box to change it and
 send it again, <code>/queue rm N</code> drops it, and <code>/queue clear</code> drops all of yours. Messages from other agents are marked
 and stay when you clear.</li><li>A steer that arrives as the model is already finishing its answer is sent next, as its own message, never lost.</li><li>Messages from the <a href="remote-control.html#steer-or-queue-from-the-phone">phone app</a>, from
@@ -180,6 +186,12 @@ steer or queue by the same rules.</li></ul>
 <p>Technically, a steer is added at the end of the conversation, as a message of its own, right before the model's next
 request in the same turn, after the tool calls already running finish (none is cut off). Nothing earlier in the
 conversation changes, so the provider's prompt cache keeps matching what it has seen.</p>
+<p>A question answered beside the work is a separate, short request: it gets a summary of the work (what you asked, each
+step and how it ended, the files changed, the cost so far) and only the tools that read, never one that writes, runs
+a command or asks you anything; your hooks and file rules apply to it as to the work. Two are answered at once and a
+few more wait their turn; <code>Esc</code> stops them with the work. The work's own conversation is not touched, so its prompt cache keeps hitting too.
+What these side questions cost (with <code>/btw</code> and the light model's choices) is listed in <code>/cost</code> and counted in the
+status bar.</p>
 <p>Built-in commands still run immediately. <strong>Efficient</strong>: you can correct course early without waiting for a turn to
 finish.</p>
 <h2 id="reading-the-conversation">Reading the conversation <a class="anchor" href="#reading-the-conversation" aria-label="Link to this heading">#</a></h2>

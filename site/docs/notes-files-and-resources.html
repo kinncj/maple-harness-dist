@@ -48,7 +48,10 @@ as a card in the phone's transcript, with its name, size and the agent's note. N
 <strong>Save</strong>, and nothing is ever opened by itself.</li><li><strong>Pictures and recordings, right in the conversation.</strong> A screenshot, a picture or a screen recording the agent
 sends shows in its card: a picture (PNG, JPEG, GIF, WebP, SVG) at once, a recording (MP4, WebM) when you tap
 <strong>Play here</strong>. Tap a picture to see it full size. A picture the agent looks at while it works (with <code>read_file</code>)
-shows up the same way, so you see what it saw. Ask for it in plain words: "send me a screenshot of the login page".</li><li><strong>Only your own devices.</strong> A file goes only to a device that may drive the session: one paired with this machine,
+shows up the same way, so you see what it saw. Ask for it in plain words: "send me a screenshot of the login page".</li><li><strong>Pictures in your terminal too.</strong> In Kitty or Ghostty, a picture the agent looks at or sends (PNG, JPEG, GIF,
+WebP) is drawn right in the conversation, under its tool call, with a line saying what it is. It scrolls and folds
+with the rest. Inside tmux, screen, zellij or herdr, or over SSH, the conversation stays as it was. Turn it off with
+<code>harness.pictures: off</code>, or in <code>/settings</code> under <strong>Look &amp; feel</strong>.</li><li><strong>Only your own devices.</strong> A file goes only to a device that may drive the session: one paired with this machine,
 or one of your own devices limited to this session. A watch-only device and a shared link (either kind) see the
 card's name and size, never the file. With no such device paired, or the session not shared (<code>/remote</code>), the agent
 is told so and nothing is read.</li><li><strong>Files it may read, and not too big.</strong> <code>send_file</code> reads under the same <a href="sandbox.html">file rules</a> as <code>read_file</code>:
