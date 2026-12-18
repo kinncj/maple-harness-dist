@@ -28,7 +28,7 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/plan-mode.html">Using the harness</a></li><li>Day to day</li><li aria-current="page">Notes, files, MCP resources and loading tools</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Using the harness</span><span class="eb">Day to day</span><span class="rt" title="Estimated at about 220 words a minute">10 min read</span></p>
+<p class="eyebrow"><span class="eb">Using the harness</span><span class="eb">Day to day</span><span class="rt" title="Estimated at about 220 words a minute">11 min read</span></p>
 <h1 id="notes-files-mcp-resources-and-loading-tools">Notes, files, MCP resources and loading tools <a class="anchor" href="#notes-files-mcp-resources-and-loading-tools" aria-label="Link to this heading">#</a></h1>
 <details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#a-note-to-you-notify_person">A note to you: notify_person</a></li><li><a href="#a-file-for-your-phone-send_file">A file for your phone: send_file</a></li><li><a href="#mcp-resources-mcp_resources">MCP resources: mcp_resources</a></li><li><a href="#loading-tools-tool_search">Loading tools: tool_search</a></li><li><a href="#which-tools-are-offered">Which tools are offered</a></li><li><a href="#a-tool-call-written-as-text">A tool call written as text</a></li><li><a href="#settings">Settings</a></li><li><a href="#technical-notes">Technical notes</a></li></ol></details>
 
@@ -45,7 +45,10 @@ terminal and in the phone's app, as a <strong>Note</strong> line in the transcri
 lock screen.</li><li><strong>Notes never wait.</strong> A note is not a question (that is <a href="questions.html"><code>ask_person</code></a>): the agent sends it and carries
 on. It never asks for approval, never blocks a run nobody is watching, and is limited to a few an hour.</li><li><strong>A file for your phone.</strong> Ask for "the report on my phone" and the agent can offer it with <code>send_file</code>. It shows up
 as a card in the phone's transcript, with its name, size and the agent's note. Nothing is saved until you tap
-<strong>Save</strong>, and nothing is ever opened by itself.</li><li><strong>Only your own devices.</strong> A file goes only to a device that may drive the session: one paired with this machine,
+<strong>Save</strong>, and nothing is ever opened by itself.</li><li><strong>Pictures and recordings, right in the conversation.</strong> A screenshot, a picture or a screen recording the agent
+sends shows in its card: a picture (PNG, JPEG, GIF, WebP, SVG) at once, a recording (MP4, WebM) when you tap
+<strong>Play here</strong>. Tap a picture to see it full size. A picture the agent looks at while it works (with <code>read_file</code>)
+shows up the same way, so you see what it saw. Ask for it in plain words: "send me a screenshot of the login page".</li><li><strong>Only your own devices.</strong> A file goes only to a device that may drive the session: one paired with this machine,
 or one of your own devices limited to this session. A watch-only device and a shared link (either kind) see the
 card's name and size, never the file. With no such device paired, or the session not shared (<code>/remote</code>), the agent
 is told so and nothing is read.</li><li><strong>Files it may read, and not too big.</strong> <code>send_file</code> reads under the same <a href="sandbox.html">file rules</a> as <code>read_file</code>:
@@ -80,8 +83,10 @@ agent is told when the next one can go. The notice also counts against <code>not
 (<code>this session is not shared with a phone or browser (/remote shares it)</code>, or <code>no device that may drive this
 session is paired with this machine</code>) and reads nothing.</li><li>The file is read once, under the file rules, at most <code>remote.send_file_max_mb</code> (10 MB by default). A folder, a
 device, a hidden place or a file over the limit is refused. What your phone saves is what was read then, whatever
-happens to the file afterwards.</li><li>The phone's transcript shows a <strong>File from the agent</strong> card. Tapping <strong>Save</strong> downloads it to the phone as a file;
-the page never opens it or shows its content. Offers are kept in memory for two hours (the twenty newest).</li></ol>
+happens to the file afterwards.</li><li>The phone's transcript shows a <strong>File from the agent</strong> card. Tapping <strong>Save</strong> downloads it to the phone as a file.
+A picture or a recording is also shown in the card (<strong>Picture from the agent</strong>, <strong>Recording from the agent</strong>), but
+only when the file really is one: a file whose content does not match its name is a plain card. Any other file is
+never opened or shown. Offers are kept in memory for two hours (the twenty newest).</li></ol>
 <figure>
 <img class="shot shot-light phone" src="../img/docs/remote-phone-send-file-light.webp" alt="A phone showing the message send the readme to my phone, the Send file call done and allowed at the terminal, then a card File from the agent: README.md, 118 bytes, the agent&#x27;s note, a Save button and the line Saved to this device as a file; never opened by itself" width="780" height="1688" loading="lazy" decoding="async"><img class="shot shot-dark phone" src="../img/docs/remote-phone-send-file-dark.webp" alt="A phone showing the message send the readme to my phone, the Send file call done and allowed at the terminal, then a card File from the agent: README.md, 118 bytes, the agent&#x27;s note, a Save button and the line Saved to this device as a file; never opened by itself" width="780" height="1688" loading="lazy" decoding="async">
 <figcaption>The <strong>File from the agent</strong> card on a paired phone; nothing is saved until you tap <strong>Save</strong>. A demo setup, in a phone-sized browser.</figcaption>

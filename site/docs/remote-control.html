@@ -28,7 +28,7 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/remote-control.html">Remote control</a></li><li aria-current="page">Control it from your phone</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Remote control</span><span class="rt" title="Estimated at about 220 words a minute">39 min read</span></p>
+<p class="eyebrow"><span class="eb">Remote control</span><span class="rt" title="Estimated at about 220 words a minute">40 min read</span></p>
 <h1 id="control-it-from-your-phone">Control it from your phone <a class="anchor" href="#control-it-from-your-phone" aria-label="Link to this heading">#</a></h1>
 <details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#recommended-setup-tailscale">Recommended setup: Tailscale</a></li><li><a href="#sharing-a-session">Sharing a session</a></li><li><a href="#pairing">Pairing</a><ol><li><a href="#sign-in-with-a-name-and-password">Sign in with a name and password</a></li><li><a href="#sign-in-with-your-company-account">Sign in with your company account</a></li></ol></li><li><a href="#sharing-one-session">Sharing one session</a></li><li><a href="#a-device-for-one-session">A device for one session</a></li><li><a href="#starting-sessions-from-the-phone">Starting sessions from the phone</a><ol><li><a href="#starting-in-yolo-mode">Starting in yolo mode</a></li></ol></li><li><a href="#when-nobody-is-at-the-terminal">When nobody is at the terminal</a></li><li><a href="#notifications">Notifications</a></li><li><a href="#using-the-page">Using the page</a><ol><li><a href="#phones-tablets-and-foldables">Phones, tablets and foldables</a></li><li><a href="#steer-or-queue-from-the-phone">Steer or queue from the phone</a></li><li><a href="#commands-agents-and-stop">Commands, @agents and Stop</a></li></ol></li><li><a href="#attach-from-another-computer">Attach from another computer</a></li><li><a href="#if-it-does-not-work">If it does not work</a></li><li><a href="#see-also">See also</a></li></ol></details>
 
@@ -111,9 +111,10 @@ folder stays out of its reach even if it asks to run it in an allowed folder, an
 conversation that was saved in another folder. It cannot list your saved conversations with <code>/sessions</code>, since that
 list covers every folder. Devices that are not limited to folders (the default) see and drive every session, as
 before.</p>
-<p><strong>Files and notes from the agent.</strong> The agent can offer a file to your phone (<code>send_file</code>): it shows as a <strong>File
-from the agent</strong> card in the transcript, saved only when you tap <strong>Save</strong>, and only on a device that drives the
-session. A note from the agent (<code>notify_person</code>) is a push that says <code>&lt;project&gt;: note from the agent</code>, never the note,
+<p><strong>Files, pictures and notes from the agent.</strong> The agent can offer a file to your phone (<code>send_file</code>): it shows as a
+<strong>File from the agent</strong> card in the transcript, saved only when you tap <strong>Save</strong>, and only on a device that drives
+the session. A screenshot or a screen recording shows right in its card, and so does a picture the agent looks at
+while it works. A note from the agent (<code>notify_person</code>) is a push that says <code>&lt;project&gt;: note from the agent</code>, never the note,
 which is in the transcript. See <a href="notes-files-and-resources.html">Notes, files, MCP resources and loading tools</a>.</p>
 <p><strong>Watch-only devices.</strong> A device paired with <code>--watch-only</code> can follow sessions and get notifications, but it
 cannot send messages, answer approvals, change the mode or model, run commands, or start and stop sessions (nor save a file the agent offered):</p>
@@ -391,7 +392,9 @@ is sent as the <code>refused</code> event (<code>Refused without you</code>), on
 <code>harness.notifications.events</code> to stop them.</li></ul>
 <h2 id="using-the-page">Using the page <a class="anchor" href="#using-the-page" aria-label="Link to this heading">#</a></h2>
 <ul><li>Replies render as Markdown as they stream: headings, lists, tables and code blocks. Code blocks and tables
-have <strong>Copy</strong> buttons, and each reply has <strong>Copy Markdown</strong>.</li><li><strong>Send with</strong> in the session sheet chooses the key that sends: Ctrl/Cmd+Enter (the default), Enter, Shift+Enter or a
+have <strong>Copy</strong> buttons, and each reply has <strong>Copy Markdown</strong>.</li><li>A diagram the agent writes as code (steps and arrows, a sequence diagram, a timeline and the like) is drawn as a picture
+once its block is complete: tap it to see it full size, or <strong>Source</strong> for its text. One with a mistake in it shows
+its text and says where the mistake is.</li><li><strong>Send with</strong> in the session sheet chooses the key that sends: Ctrl/Cmd+Enter (the default), Enter, Shift+Enter or a
 combination you record. The Send button always works.</li><li>Approvals show the exact command or a diff of the file change before you allow it. Under the buttons the card
 says what each answer covers: <strong>Allow</strong> runs this one call; <strong>Always</strong> allows that tool for the rest of the session
 without asking again. A call that can only be allowed once (a command outside the sandbox, a message estimated
