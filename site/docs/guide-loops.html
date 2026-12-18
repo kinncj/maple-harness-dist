@@ -28,7 +28,7 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/guides.html">Guides</a></li><li>Everyday work</li><li aria-current="page">Repeat, wait and schedule</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Guides</span><span class="eb">Everyday work</span><span class="rt" title="Estimated at about 220 words a minute">8 min read</span></p>
+<p class="eyebrow"><span class="eb">Guides</span><span class="eb">Everyday work</span><span class="rt" title="Estimated at about 220 words a minute">9 min read</span></p>
 <h1 id="repeat-wait-and-schedule">Repeat, wait and schedule <a class="anchor" href="#repeat-wait-and-schedule" aria-label="Link to this heading">#</a></h1>
 <details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#step-by-step">Step by step</a><ol><li><a href="#1-keep-going-until-a-check-passes-goal">1. Keep going until a check passes: /goal</a></li><li><a href="#2-come-back-every-so-often-loop">2. Come back every so often: /loop</a></li><li><a href="#3-schedule-it-in-your-own-words-and-schedule">3. Schedule it: in your own words, and /schedule</a></li><li><a href="#4-wait-for-something-slow-with-nobody-watching">4. Wait for something slow, with nobody watching</a></li><li><a href="#5-leave-it-alone-what-happens-when-nobody-answers">5. Leave it alone: what happens when nobody answers</a></li><li><a href="#6-run-it-while-maple-harness-is-closed">6. Run it while Maple Harness is closed</a></li></ol></li><li><a href="#recipes-to-copy">Recipes to copy</a></li><li><a href="#what-you-get">What you get</a></li><li><a href="#learn-more">Learn more</a></li></ol></details>
 
@@ -87,7 +87,15 @@ push, tag, watch). A profile shows exactly what it allows and waits for <code>/g
 </figure>
 <p>The permission covers those plain commands on your branch and <code>origin</code>, only while the goal runs: never a force
 push, a delete or a skipped check, and your own deny rules still win. Everything else asks as usual.
-<a href="loops.html#let-it-ship---may">Let it ship</a> has every detail.</p></li></ol>
+<a href="loops.html#let-it-ship---may">Let it ship</a> has every detail.</p></li><li><p>Let it wait for CI too. Add <code>watch</code> to what it may do and a part that is a wait:
+<code>--may commit,push,watch … --part "CI is green" --wait ci</code>. Once the agent has pushed, Maple Harness itself
+checks CI on GitHub every so often, spending no turns. If a run fails, the agent gets a turn to fix it; when CI is
+green, the part is done:</p>
+<figure>
+<img class="shot shot-light" src="../img/docs/tui-goal-wait-met-light.webp" alt="Part 2 of 2 did not pass yet, so the agent takes a turn: CI failed, lint failure (run 4101); the agent runs gh run view 4101 --log-failed, allowed by the goal&#x27;s grant, which lists the cart&#x27;s source file as not formatted with gofmt; gofmt -w, git commit -am and git push origin main; the harness waits for CI again: 0 of 2 runs done, then 2 of 2 runs done; part 2 of 2 done, CI passed; goal met after 2 turns" width="1000" height="725" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/tui-goal-wait-met-dark.webp" alt="Part 2 of 2 did not pass yet, so the agent takes a turn: CI failed, lint failure (run 4101); the agent runs gh run view 4101 --log-failed, allowed by the goal&#x27;s grant, which lists the cart&#x27;s source file as not formatted with gofmt; gofmt -w, git commit -am and git push origin main; the harness waits for CI again: 0 of 2 runs done, then 2 of 2 runs done; part 2 of 2 done, CI passed; goal met after 2 turns" width="1000" height="725" loading="lazy" decoding="async">
+<figcaption>CI failed once, the agent fixed it, CI went green, and the goal is met. A demo setup with a scripted model and a stand-in for GitHub's CI.</figcaption>
+</figure>
+<p><a href="loops.html#wait-for-ci---wait">Wait for CI</a> has every detail.</p></li></ol>
 <h3 id="2-come-back-every-so-often-loop">2. Come back every so often: /loop <a class="anchor" href="#2-come-back-every-so-often-loop" aria-label="Link to this heading">#</a></h3>
 <ol class="steps"><li><p>Give an interval and a prompt. It runs now, then every interval, for up to seven days:</p>
 <div class="codeblock"><pre><code class="language-text">/loop 10m check the deploy and tell me when it is green</code></pre></div></li><li><p>Tell it when to stop, so it removes itself:</p>
