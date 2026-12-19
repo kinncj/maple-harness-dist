@@ -211,7 +211,14 @@ breaks in the code the tests cover) check that the tests notice when the code is
 Timbit, a suite that catches fewer than 6 in 10 of them goes back to the tester once to be strengthened, then the
 score stands as measured and the final review judges the tests; with All-dressed, weak
 tests go back to the tester to be strengthened, every fix round, before the score stands. Mutants are
-made for Go, Python, JavaScript and TypeScript, and the scripts inside a web page; for other code the report says "mutants not run".</li><li><strong>Your quality bar, every time.</strong> The commands the spec says must pass (a type check, a lint) run before the tests
+made for Go, Python, JavaScript and TypeScript, and the scripts inside a web page; for other code the report says "mutants not run".</li><li><strong>Checks run where yours would.</strong> Maple's checks run on a fresh copy of your project, made only from what is
+committed, like a new teammate's clone on their first day. The run's first step says what such a copy needs before
+its tests can run (installing what your committed files list, generating code). Maple does exactly that on a fresh
+checkout of each version it checks, with the same tools and network the run's steps have, and hands the result to
+its checks, which stay as strict as ever. It keeps only what your project's <code>.gitignore</code> leaves out of commits (an
+install folder, generated output), never replaces a file your project has, and the report shows the command, what
+it added and the last lines it printed. If the tests cannot even start on a fresh copy, the run says so before any
+coder starts, with what the copy printed.</li><li><strong>Your quality bar, every time.</strong> The commands the spec says must pass (a type check, a lint) run before the tests
 at every check of the code. A command that must pass may only check: one that changes files fails the check, and
 what it changed is put back. Each coder is told up front what must pass, and a change that weakens them (turning
 strictness off, swapping the command) counts against it in review.</li><li><strong>What was already broken stays yours.</strong> In an existing project, a command that must pass (a lint, a type check)
