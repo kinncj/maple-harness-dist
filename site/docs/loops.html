@@ -134,7 +134,8 @@ push and tag on its own (a patch release overnight, a docs fix), say so when you
 widens it;</li><li>covers those commands written plainly, and nothing else: never a force, a delete, <code>--no-verify</code>, a moved tag,
 another branch or remote, or a command chained to another;</li><li>runs a push, a tag's push and <code>gh</code> itself, with the <code>git</code> and <code>gh</code> it found when the goal started, to the address
 <code>origin</code> had then; it tags only what the branch already has on the remote, and never pushes a commit that adds a
-file that looks like a key or a password (<code>.env</code>, <code>*.pem</code>, <code>id_rsa</code> and the like): it asks you instead;</li><li>turns a question into a yes, never a no into a yes: your own deny rules still win;</li><li>holds only for the goal's own turns, not for a message from another agent or a scheduled job (a turn the goal's
+file that looks like a key or a password (<code>.env</code>, <code>*.pem</code>, <code>id_rsa</code> and the like): it asks you instead;</li><li>in auto mode, refuses a push or a <code>gh</code> command it does not allow (a force, another branch, a release it was not
+given), saying what it does allow, instead of letting the agent try it;</li><li>turns a question into a yes, never a no into a yes: your own deny rules still win;</li><li>holds only for the goal's own turns, not for a message from another agent or a scheduled job (a turn the goal's
 own background work wakes, such as its tests finishing or its own subagent reporting, is still the goal's own,
 until it reads news of work another agent started);</li><li>ends with the goal, and does not come back with <code>--resume</code>: set the goal again to grant it again.</li></ul>
 <p><strong>Profiles.</strong> <code>--profile patch-release</code> (commit, push, tag, watch) and <code>--profile docs-only</code> (commit, push) are ready
