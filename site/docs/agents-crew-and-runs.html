@@ -370,7 +370,7 @@ affected before you start. <code>local_only</code> is about where models answer:
 pair it with the <a href="sandbox.html">sandbox's network setting</a> if that matters to you.</p>
 <h2 id="safety-briefly">Safety, briefly <a class="anchor" href="#safety-briefly" aria-label="Link to this heading">#</a></h2>
 <ul><li><strong>Steps run contained.</strong> Every step works in the run's own copy of the project. Every check runs in the
-<a href="sandbox.html">sandbox</a> with no network, in a throwaway home folder, and a run will not start where commands cannot
+<a href="sandbox.html">sandbox</a> with no network, and nothing it writes in your home folder stays; a run will not start where commands cannot
 be contained. A step's question is decided at once by its rules, inside its sandbox: steps never wait on you.</li><li><strong>The checks the coders never see stay hidden.</strong> Coders cannot edit the acceptance tests, the agent files or the
 project's instructions, and with All-dressed the tester's held-out checks are never shown to them, so the code is
 built to the spec, not to the test.</li><li><strong>Yolo versus auto.</strong> In ask and auto mode, a turn your session starts by itself (an agent's report, a run that

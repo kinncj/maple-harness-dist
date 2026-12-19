@@ -28,7 +28,7 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/agents-crew-and-runs.html">Agents &amp; automation</a></li><li>Crew and runs</li><li aria-current="page">Get shit done</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Agents &amp; automation</span><span class="eb">Crew and runs</span><span class="rt" title="Estimated at about 220 words a minute">36 min read</span></p>
+<p class="eyebrow"><span class="eb">Agents &amp; automation</span><span class="eb">Crew and runs</span><span class="rt" title="Estimated at about 220 words a minute">38 min read</span></p>
 <h1 id="get-shit-done">Get shit done <a class="anchor" href="#get-shit-done" aria-label="Link to this heading">#</a></h1>
 <details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#what-it-is-good-for">What it is good for</a></li><li><a href="#which-way-in">Which way in?</a></li><li><a href="#the-grill-from-an-idea-to-a-spec">The grill: from an idea to a spec</a><ol><li><a href="#what-the-grill-writes-down">What the grill writes down</a></li><li><a href="#with-nobody-at-the-keyboard">With nobody at the keyboard</a></li></ol></li><li><a href="#start-from-a-spec-you-wrote">Start from a spec you wrote</a></li><li><a href="#sized-to-the-job">Sized to the job</a></li><li><a href="#on-a-project-you-already-have">On a project you already have</a></li><li><a href="#giving-a-run-the-network">Giving a run the network</a></li><li><a href="#what-a-run-does">What a run does</a><ol><li><a href="#reviews-inside-a-run">Reviews inside a run</a></li></ol></li><li><a href="#follow-stop-and-resume-runs">Follow, stop and resume runs</a></li><li><a href="#when-it-ends">When it ends</a><ol><li><a href="#asking-for-a-branch">Asking for a branch</a></li></ol></li><li><a href="#maple-harness-gsd">maple-harness gsd</a></li><li><a href="#what-a-run-needs">What a run needs</a></li><li><a href="#who-plays-the-roles">Who plays the roles</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#see-also">See also</a></li></ol></details>
 
@@ -184,13 +184,25 @@ before the run</strong>, so you can tell what was there from what the run did.</
 <h2 id="giving-a-run-the-network">Giving a run the network <a class="anchor" href="#giving-a-run-the-network" aria-label="Link to this heading">#</a></h2>
 <p><strong>In plain words.</strong> A run's steps work offline by default, like a cabin up north: what they need is installed before
 they start. When the work itself needs a download (bumping your dependencies, installing a package the change
-needs), say <code>--network</code> and the steps get the network. The checks that judge the work stay offline either way.</p>
+needs), say <code>--network</code> and the steps get the network. The checks that judge the work stay offline either way. The
+setup that gets each fresh copy of your project ready can always reach the package registries and toolchain hosts,
+so the toolchain or the packages your project's files name are installed as they would be in your terminal, and Maple
+tells you when it used the network.</p>
 <div class="tablewrap"><table><thead><tr><th>You want</th><th>In a session</th><th>From a shell</th></tr></thead><tbody><tr><td>The steps offline (the default)</td><td><code>/get-shit-done &lt;what&gt;</code></td><td><code>maple-harness gsd --spec &lt;file&gt;</code></td></tr><tr><td>The steps with the network</td><td><code>/get-shit-done --network &lt;what&gt;</code></td><td><code>maple-harness gsd --network --spec &lt;file&gt;</code>, or <code>maple-harness --grill "--network &lt;what&gt;"</code></td></tr></tbody></table></div>
 <ul><li><code>--network</code> goes in front of what you want, and combines with <code>quick</code> or <code>full</code> in any order
 (<code>/get-shit-done --network quick bump the deps</code>). Only the flag counts: a request that merely starts with the word
 "network" ("network retry for the API client") stays offline.</li><li>The spec writer says in its first reply that the run's steps will have the network, and the run's log says so when
 it starts.</li><li>Every check of the work (its tests, the commands that must pass) runs with no network, with or without
-<code>--network</code>.</li><li>When the work updates an npm lockfile (<code>package-lock.json</code>), Maple installs exactly what that lockfile names,
+<code>--network</code>.</li><li>The run's setup (the command that prepares a fresh copy of each commit: installing the toolchain your project names,
+or the packages its lockfile pins) can reach the common package registries and toolchain hosts either way, and on
+Linux nothing else: not your machine's own services, not your local network, not any other site. Your company's
+registry or mirror goes in <code>harness.crew.setup_hosts</code>; a setup that tried a host it may not reach says which. Without
+<code>--network</code>, nothing in the run sees your registry sign-ins (such as <code>~/.cargo/credentials.toml</code> or
+<code>~/.yarnrc.yml</code>) or the usual places your shell keeps its start-up files and history (they read as empty), so a
+private registry that needs a sign-in is installed from with <code>--network</code>. With
+<code>--network</code>, the setup has the network as the steps do. When it used the network, Maple tells you: in the run's
+status, its report, what your session hears when the run ends, and a <code>network</code>
+<a href="configuration.html">notification</a> if you have notifications on.</li><li>When the work updates an npm lockfile (<code>package-lock.json</code>), Maple installs exactly what that lockfile names,
 checked against its hashes, and the checks test the work against those packages. Tests never install anything
 themselves: the spec writer is told so.</li></ul>
 <h2 id="what-a-run-does">What a run does <a class="anchor" href="#what-a-run-does" aria-label="Link to this heading">#</a></h2>
@@ -204,7 +216,9 @@ itself, against the whole suite, and reads the result; a failure goes back with 
 debugger. A task that would not fit in what the coder's model can hold (once <a href="crew-and-agents.html#measure-the-crews-models-crew-check"><code>/crew check</code></a>
 has measured it) is split before it is handed out.</li><li><strong>Long work keeps its place.</strong> On a big project, a long conversation (the spec writer's, a step's) is compressed as
 it grows. The task it was given is kept word for word, and the files it was reading come back with it, so it can carry
-on where it was without reading them all again.</li><li><strong>Checks that cannot be gamed.</strong> Every check runs in the sandbox with no network, in a throwaway home folder.
+on where it was without reading them all again.</li><li><strong>Checks that cannot be gamed.</strong> Every check runs in the sandbox with no network, and nothing it writes in your
+home folder stays. On Linux it sees your home folder as it is, so the tools and toolchains you installed are found,
+in any language, through a layer that is thrown away when the check ends.
 Coders cannot edit the acceptance tests, the agent files, or the project's instructions; with All-dressed, some of
 the tester's checks are also kept from the coders altogether. Once the tests pass, <strong>mutants</strong> (small deliberate
 breaks in the code the tests cover) check that the tests notice when the code is wrong. With Double-double and
