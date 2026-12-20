@@ -30,12 +30,27 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deploy_first.outputs.page_url || steps.deploy_again.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/configure-pages@v5
+      # One artifact name per attempt: a re-run then finds exactly one (a re-run with the shared name found two).
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
-      - id: deployment
+          name: github-pages-${{ github.run_attempt }}
+      # GitHub's artifact list sometimes lags the upload ("No artifacts named github-pages were found"): the deploy is
+      # tried again once after a short wait instead of failing the run.
+      - id: deploy_first
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      - name: Wait before trying the deploy again
+        if: steps.deploy_first.outcome == 'failure'
+        run: sleep 30
+      - id: deploy_again
+        if: steps.deploy_first.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
