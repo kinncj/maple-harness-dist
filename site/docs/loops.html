@@ -28,7 +28,7 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/agents-crew-and-runs.html">Agents &amp; automation</a></li><li>Automation</li><li aria-current="page">Loops</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Agents &amp; automation</span><span class="eb">Automation</span><span class="rt" title="Estimated at about 220 words a minute">21 min read</span></p>
+<p class="eyebrow"><span class="eb">Agents &amp; automation</span><span class="eb">Automation</span><span class="rt" title="Estimated at about 220 words a minute">22 min read</span></p>
 <h1 id="loops">Loops <a class="anchor" href="#loops" aria-label="Link to this heading">#</a></h1>
 <details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#a-goal-keep-going-until-it-holds">A goal: keep going until it holds</a><ol><li><a href="#three-ways-to-check-a-goal">Three ways to check a goal</a></li><li><a href="#its-limits">Its limits</a></li><li><a href="#a-goal-in-parts---part">A goal in parts: <code>--part</code></a></li><li><a href="#let-it-ship---may">Let it ship: <code>--may</code></a></li><li><a href="#wait-for-ci---wait">Wait for CI: <code>--wait</code></a></li><li><a href="#see-it-clear-it">See it, clear it</a></li><li><a href="#the-goals-report">The goal's report</a></li></ol></li><li><a href="#a-goal-from-a-script">A goal from a script</a></li><li><a href="#a-stop-hook-that-sends-it-back">A Stop hook that sends it back</a></li><li><a href="#a-scheduled-loop-come-back-every-so-often">A scheduled loop: come back every so often</a></li><li><a href="#unattended-a-shell-loop-or-a-durable-job">Unattended: a shell loop or a durable job</a></li><li><a href="#how-it-differs-from-claude-code">How it differs from Claude Code</a></li><li><a href="#technical-notes">Technical notes</a></li><li><a href="#see-also">See also</a></li></ol></details>
 
@@ -181,7 +181,10 @@ commits your copy does not, it is told to bring them in first. CI is waited on f
 a commit only you have.</li><li><strong>You say something:</strong> a question about the work is answered on the side while it keeps waiting. A message that
 steers the work stops the wait, so the agent can act on it, and the wait starts again when that turn ends. A
 message queued for later waits its turn.</li><li><strong>Out of time:</strong> the goal pauses and says what it saw last. Your next message waits again.</li><li><strong>A turn you did not start</strong> (another agent's message, a scheduled job) does not wait on CI: the goal pauses
-until you say something, because the wait reads CI with your login.</li><li>A wait is something to watch, never a step: <code>--wait "git push …"</code> is refused. Let the agent push (<code>--may push</code>).</li></ul>
+until you say something, because the wait reads CI with your login.</li><li>A wait is something to watch, never a step: <code>--wait "git push …"</code> is refused. Let the agent push (<code>--may push</code>).</li><li>A wait, a <code>--check</code> and a <code>/loop --until</code> are written as you would type them in a terminal. A quoted value is
+taken as it is, with no backslash escapes, so write <code>$(…)</code>, not <code>\$(…)</code>, and put a value that needs both kinds
+of quotes in the other kind: <code>--wait 'gh run list -q ".[0].conclusion" | grep -qx success'</code>. A command no shell
+can read is refused when the goal is set, with what is wrong in it, instead of failing every look.</li></ul>
 <p>The agent fixed the test, and the commit and the push ran on the goal's grant. Part 1 is done, and the harness
 looks at CI on the pushed commit, with no turn running:</p>
 <figure>
@@ -257,9 +260,9 @@ it. For a longer loop, use a goal, whose limits you set.</p>
 <div class="codeblock"><pre><code class="language-text">/loop 10m --until "gh pr checks 123" check PR 123, answer new review comments and fix what fails</code></pre></div>
 <p>It runs now, then every ten minutes. After each of its turns the check runs, and once it passes the loop is removed on
 its own:</p>
-<div class="codeblock"><pre><code class="language-text">◷ Loop s1a2b3c: now, then every 10m until `gh pr checks 123` passes (next 15:10) for up to 7 days.
+<div class="codeblock"><pre><code class="language-text">◷ Loop s1a2b3c: now, then every 10m until `gh pr checks 123` passes · its gh read uses your login where it can (next 15:10) for up to 7 days.
 ◷ Loop s1a2b3c is done after 4 runs: `gh pr checks 123` passed. Beauty, eh.</code></pre></div>
-<div class="tablewrap"><table><thead><tr><th>Option</th><th>The loop ends when</th></tr></thead><tbody><tr><td><code>--until "&lt;command&gt;"</code></td><td>The command exits 0 after one of its turns</td></tr><tr><td><code>--says "&lt;phrase&gt;"</code></td><td>One of its turns' answers says the phrase (in quotes or after a "not", it is only a mention)</td></tr><tr><td><code>--max N</code></td><td>It has run N times (1 to 1000)</td></tr><tr><td><code>--budget AIU</code></td><td>Its turns have spent this many AI units</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>The loop ends when</th></tr></thead><tbody><tr><td><code>--until "&lt;command&gt;"</code></td><td>The command exits 0 after one of its turns. A <code>gh</code> read at its start (<code>gh pr checks</code>, <code>gh run list</code>, <code>gh release view</code> on this repository) runs with your login, as a goal's <code>watch</code> does; the rest of the line runs in the sandbox, reading what <code>gh</code> printed</td></tr><tr><td><code>--says "&lt;phrase&gt;"</code></td><td>One of its turns' answers says the phrase (in quotes or after a "not", it is only a mention)</td></tr><tr><td><code>--max N</code></td><td>It has run N times (1 to 1000)</td></tr><tr><td><code>--budget AIU</code></td><td>Its turns have spent this many AI units</td></tr></tbody></table></div>
 <p><code>/schedule</code> and the lineup show where it stands (<code>until </code>gh pr checks 123<code> passes · 2/10 runs</code>), and the last check's
 result. Without <code>--until</code>, a <code>/loop</code> runs until you delete it or its seven days are up. A loop's later turns are
 <a href="scheduling.html#when-a-job-fires">held turns</a>: you are not asking for that work right now, so its tools ask even in
@@ -276,10 +279,10 @@ to running); the same call with the same answer twice in a row is a stuck loop, 
 and a missed fire is not caught up.</p>
 <p><strong>From a script.</strong> Given to <code>--prompt</code>, a loop runs right there until it ends, so it needs an interval and at least
 one of <code>--until</code>, <code>--says</code>, <code>--max</code> or <code>--budget</code>:</p>
-<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">maple-harness</span> <span class="t-f">--prompt</span> <span class="t-s">'/loop 5m --until "gh run list --workflow pages --limit 1 | grep -q success" --max 24 watch the pages deploy and tell me how it went'</span></code></pre></div>
-<div class="codeblock"><pre><code class="language-text">↻ Loop: now, then every 5m, until `gh run list --workflow pages --limit 1 | grep -q success` passes · 0/24 runs.
-↻ Loop, not yet: `gh run list --workflow pages --limit 1 | grep -q success` failed (exit status 1). Next run at 15:10 (until `gh run list --workflow pages --limit 1 | grep -q success` passes · 1/24 runs).
-↻ Loop done after 3 runs: `gh run list --workflow pages --limit 1 | grep -q success` passed. Beauty, eh.</code></pre></div>
+<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">maple-harness</span> <span class="t-f">--prompt</span> <span class="t-s">'/loop 5m --until "gh release view v1.4.2" --max 24 see whether v1.4.2 is out and tell me how its release went'</span></code></pre></div>
+<div class="codeblock"><pre><code class="language-text">↻ Loop: now, then every 5m, until `gh release view v1.4.2` passes · 0/24 runs · its gh read uses your login where it can.
+↻ Loop, not yet: `gh release view v1.4.2` failed (exit status 1). Next run at 15:10 (until `gh release view v1.4.2` passes · 1/24 runs).
+↻ Loop done after 3 runs: `gh release view v1.4.2` passed. Beauty, eh.</code></pre></div>
 <p>It exits 0 once its <code>--until</code> or <code>--says</code> holds (or, with only <code>--max</code> or <code>--budget</code>, once it has run them out), and
 5 when its limits end it first.</p>
 <h2 id="unattended-a-shell-loop-or-a-durable-job">Unattended: a shell loop or a durable job <a class="anchor" href="#unattended-a-shell-loop-or-a-durable-job" aria-label="Link to this heading">#</a></h2>
@@ -312,7 +315,13 @@ cache keeps matching. The model's judgement of a goal is a separate request with
 the agent's commands are when nobody approves them (<code>harness.sandbox.when_unattended</code> applies, see
 <a href="sandbox.html">Sandbox</a>), under the per-user process cap and the <a href="memory-limits.html">memory cap</a> for one command, for at
 most ten minutes (then everything they started is stopped), with the last 16 KB of their output kept. What a check
-printed reaches the next turn marked as output to read, not instructions.</li><li>The goal is saved with the session (its condition and checks only) and restored, paused, by <code>--resume</code>,
+printed reaches the next turn marked as output to read, not instructions.</li><li>A loop's <code>--until</code> that starts with a <code>gh</code> read of this repository's CI runs, releases or pull requests (written
+plainly, with any filter quoted: <code>gh run list --workflow pages --limit 1 --json conclusion -q '.[0].conclusion' | grep -qx success</code>)
+runs that read itself, with your login and the <code>gh</code> found outside the folders a command can write, from a folder of
+its own (never the project), and hands what it printed to the rest of the line in the sandbox. As in a shell, the
+line passes when its last command does. Anything else in the check, and any other command, never sees your login.
+That read runs outside the memory cap, for at most the check's ten minutes, and hands on at most 8 MB. With the
+sandbox off, the whole check runs as it always has.</li><li>The goal is saved with the session (its condition and checks only) and restored, paused, by <code>--resume</code>,
 <code>--continue</code> and <code>--session</code>, in the full-screen interface and <code>--prompt</code> runs.</li><li><code>--prompt</code> exit statuses: 0 finished (with <code>/goal</code>: the goal met; with <code>/loop</code>: its condition held), 3 stopped on
 the same failure, 4 a refusal (with <code>--refusal-exit-code</code>), 5 the goal not met (or the loop's limits ended it
 first). See <a href="commands.html#command-line-flags">Command-line flags</a>.</li></ul></section>
