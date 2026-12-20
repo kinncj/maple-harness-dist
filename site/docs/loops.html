@@ -28,7 +28,7 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/agents-crew-and-runs.html">Agents &amp; automation</a></li><li>Automation</li><li aria-current="page">Loops</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Agents &amp; automation</span><span class="eb">Automation</span><span class="rt" title="Estimated at about 220 words a minute">20 min read</span></p>
+<p class="eyebrow"><span class="eb">Agents &amp; automation</span><span class="eb">Automation</span><span class="rt" title="Estimated at about 220 words a minute">21 min read</span></p>
 <h1 id="loops">Loops <a class="anchor" href="#loops" aria-label="Link to this heading">#</a></h1>
 <details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#a-goal-keep-going-until-it-holds">A goal: keep going until it holds</a><ol><li><a href="#three-ways-to-check-a-goal">Three ways to check a goal</a></li><li><a href="#its-limits">Its limits</a></li><li><a href="#a-goal-in-parts---part">A goal in parts: <code>--part</code></a></li><li><a href="#let-it-ship---may">Let it ship: <code>--may</code></a></li><li><a href="#wait-for-ci---wait">Wait for CI: <code>--wait</code></a></li><li><a href="#see-it-clear-it">See it, clear it</a></li><li><a href="#the-goals-report">The goal's report</a></li></ol></li><li><a href="#a-goal-from-a-script">A goal from a script</a></li><li><a href="#a-stop-hook-that-sends-it-back">A Stop hook that sends it back</a></li><li><a href="#a-scheduled-loop-come-back-every-so-often">A scheduled loop: come back every so often</a></li><li><a href="#unattended-a-shell-loop-or-a-durable-job">Unattended: a shell loop or a durable job</a></li><li><a href="#how-it-differs-from-claude-code">How it differs from Claude Code</a></li><li><a href="#technical-notes">Technical notes</a></li><li><a href="#see-also">See also</a></li></ol></details>
 
@@ -131,7 +131,14 @@ push and tag on its own (a patch release overnight, a docs fix), say so when you
 <div class="tablewrap"><table><thead><tr><th>Word</th><th>What it may do without asking</th></tr></thead><tbody><tr><td><code>commit</code></td><td><code>git add</code> and <code>git commit -m …</code> on the branch you are on</td></tr><tr><td><code>push</code></td><td><code>git push origin &lt;that branch&gt;</code></td></tr><tr><td><code>tag</code></td><td><code>git tag -a vX.Y.Z -m …</code> (a version tag, new) and <code>git push origin vX.Y.Z</code>; also <code>git tag -d vX.Y.Z</code> for a plain local tag made by mistake, so the right one can be made (never a tag with a message, never on the remote)</td></tr><tr><td><code>watch</code></td><td>read CI and releases: <code>gh run list</code>, <code>view</code> and <code>watch</code>, <code>gh release view</code>, <code>gh pr view</code> and <code>checks</code></td></tr><tr><td><code>release</code></td><td>the same as <code>tag,watch</code></td></tr></tbody></table></div>
 <p>Maple shows exactly what that grants when the goal starts, in <code>/goal</code> while it runs, and in its journal. The grant:</p>
 <ul><li>is fixed when you set the goal: the branch and <code>origin</code> are read then, and nothing the agent reads or writes later
-widens it;</li><li>covers those commands written plainly, and nothing else: never a force, a delete, <code>--no-verify</code>, a moved tag,
+widens it;</li><li>when it pushes, tags or watches CI, runs the agent's commands, your hooks and language servers in the
+<a href="sandbox.html">sandbox</a> until the goal ends, whatever the sandbox was set to (Maple says so when the goal starts).
+Given with <code>--prompt</code>, that holds from the very start of the run. In the full-screen interface, if something ran
+outside the sandbox earlier in the session (with the sandbox off, any command), its pushes ask you instead, and
+Maple says what ran; giving the goal with <code>--prompt</code> skips that. A watcher or server another session left running
+in the project does the same until it stops.
+In the sandbox <code>gh</code> has no login, so a check or a wait that needs it gives <code>gh</code> on its own
+(<code>--wait "gh release view v1.4.2"</code>), which the grant runs itself with yours, or uses <code>--wait ci</code>;</li><li>covers those commands written plainly, and nothing else: never a force, a delete, <code>--no-verify</code>, a moved tag,
 another branch or remote, or a command chained to another;</li><li>runs a push, a tag's push and <code>gh</code> itself, with the <code>git</code> and <code>gh</code> it found when the goal started, to the address
 <code>origin</code> had then; it tags only what the branch already has on the remote, and never pushes a commit that adds a
 file that looks like a key or a password (<code>.env</code>, <code>*.pem</code>, <code>id_rsa</code> and the like): it asks you instead;</li><li>in auto mode, refuses a push or a <code>gh</code> command it does not allow (a force, another branch, a release it was not
@@ -267,6 +274,14 @@ turn, checking the same thing again is fine for a while as long as its answer ke
 to running); the same call with the same answer twice in a row is a stuck loop, and the turn stops.</p>
 <p>All of <a href="scheduling.html">Scheduled work</a> applies: a session-only loop fires only while the session is open and idle,
 and a missed fire is not caught up.</p>
+<p><strong>From a script.</strong> Given to <code>--prompt</code>, a loop runs right there until it ends, so it needs an interval and at least
+one of <code>--until</code>, <code>--says</code>, <code>--max</code> or <code>--budget</code>:</p>
+<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">maple-harness</span> <span class="t-f">--prompt</span> <span class="t-s">'/loop 5m --until "gh run list --workflow pages --limit 1 | grep -q success" --max 24 watch the pages deploy and tell me how it went'</span></code></pre></div>
+<div class="codeblock"><pre><code class="language-text">↻ Loop: now, then every 5m, until `gh run list --workflow pages --limit 1 | grep -q success` passes · 0/24 runs.
+↻ Loop, not yet: `gh run list --workflow pages --limit 1 | grep -q success` failed (exit status 1). Next run at 15:10 (until `gh run list --workflow pages --limit 1 | grep -q success` passes · 1/24 runs).
+↻ Loop done after 3 runs: `gh run list --workflow pages --limit 1 | grep -q success` passed. Beauty, eh.</code></pre></div>
+<p>It exits 0 once its <code>--until</code> or <code>--says</code> holds (or, with only <code>--max</code> or <code>--budget</code>, once it has run them out), and
+5 when its limits end it first.</p>
 <h2 id="unattended-a-shell-loop-or-a-durable-job">Unattended: a shell loop or a durable job <a class="anchor" href="#unattended-a-shell-loop-or-a-durable-job" aria-label="Link to this heading">#</a></h2>
 <p><strong>A shell loop</strong> keeps its state in a named session, so each run carries on from the last one's conversation:</p>
 <div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">until</span> go test ./... &gt;/dev/null 2&gt;&amp;1; <span class="t-k">do</span>
@@ -298,8 +313,9 @@ the agent's commands are when nobody approves them (<code>harness.sandbox.when_u
 <a href="sandbox.html">Sandbox</a>), under the per-user process cap and the <a href="memory-limits.html">memory cap</a> for one command, for at
 most ten minutes (then everything they started is stopped), with the last 16 KB of their output kept. What a check
 printed reaches the next turn marked as output to read, not instructions.</li><li>The goal is saved with the session (its condition and checks only) and restored, paused, by <code>--resume</code>,
-<code>--continue</code> and <code>--session</code>, in the full-screen interface and <code>--prompt</code> runs.</li><li><code>--prompt</code> exit statuses: 0 finished (with <code>/goal</code>: the goal met), 3 stopped on the same failure, 4 a refusal
-(with <code>--refusal-exit-code</code>), 5 the goal not met. See <a href="commands.html#command-line-flags">Command-line flags</a>.</li></ul></section>
+<code>--continue</code> and <code>--session</code>, in the full-screen interface and <code>--prompt</code> runs.</li><li><code>--prompt</code> exit statuses: 0 finished (with <code>/goal</code>: the goal met; with <code>/loop</code>: its condition held), 3 stopped on
+the same failure, 4 a refusal (with <code>--refusal-exit-code</code>), 5 the goal not met (or the loop's limits ended it
+first). See <a href="commands.html#command-line-flags">Command-line flags</a>.</li></ul></section>
 <h2 id="see-also">See also <a class="anchor" href="#see-also" aria-label="Link to this heading">#</a></h2>
 <ul class="cards-grid"><li><a href="scheduling.html">Scheduled work</a> <code>/loop</code>, <code>/schedule</code>, wake-ups and durable jobs.</li><li><a href="background-commands.html">Background commands and monitors</a> Wait for slow things without polling.</li><li><a href="approvals.html">Approvals when nobody answers</a> What an unattended loop does with a question.</li><li><a href="commands.html">Commands and keys</a> <code>/goal</code>, <code>/loop</code> and the <code>--prompt</code> exit statuses.</li><li><a href="configuration.html#hook-files">Harness settings</a> Hook files, and what a hook can answer.</li></ul>
 </article>
