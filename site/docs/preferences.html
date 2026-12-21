@@ -28,9 +28,9 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/preferences.html">Using the harness</a></li><li>Day to day</li><li aria-current="page">Your preferences and MAPLE.md</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Using the harness</span><span class="eb">Day to day</span><span class="rt" title="Estimated at about 220 words a minute">5 min read</span></p>
+<p class="eyebrow"><span class="eb">Using the harness</span><span class="eb">Day to day</span><span class="rt" title="Estimated at about 220 words a minute">6 min read</span></p>
 <h1 id="your-preferences-and-maplemd">Your preferences and MAPLE.md <a class="anchor" href="#your-preferences-and-maplemd" aria-label="Link to this heading">#</a></h1>
-<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#write-them-in-settings">Write them in /settings</a></li><li><a href="#the-files">The files</a></li><li><a href="#what-to-put-in-them">What to put in them</a></li><li><a href="#what-it-costs">What it costs</a></li><li><a href="#technical-details">Technical details</a></li><li><a href="#related">Related</a></li></ol></details>
+<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#write-them-in-settings">Write them in /settings</a></li><li><a href="#the-files">The files</a></li><li><a href="#what-to-put-in-them">What to put in them</a><ol><li><a href="#an-example">An example</a></li></ol></li><li><a href="#what-it-costs">What it costs</a></li><li><a href="#technical-details">Technical details</a></li><li><a href="#related">Related</a></li></ol></details>
 
 <p class="lede">Tell Maple once how you like to work, and every session follows it: your style, your standards, the commands you
 always use. Write it for every project, for one project and everyone on it, or for one project and you alone. The more
@@ -59,6 +59,169 @@ Your file for one project comes last of all.</li><li>The project is the folder t
 <ul><li>How you want answers: short, with tables, no filler.</li><li>Your standards: architecture, testing, review rigour.</li><li>How your projects are laid out, and the commands you always use.</li><li>Things never to do.</li></ul>
 <p>Leave out what Maple already does. It never adds an AI attribution line, such as <code>Co-Authored-By</code>, to commits, code or
 docs, so you don't need a rule for it.</p>
+<h3 id="an-example">An example <a class="anchor" href="#an-example" aria-label="Link to this heading">#</a></h3>
+<p>A real one, from someone who runs Maple every day. It is about 3.3 KB: roughly 830 tokens (estimated), sent with each
+request of a session. It holds standards and habits, not facts about one project: those go in the project's own files.</p>
+<div class="codeblock"><span class="lang">Markdown</span><pre><code class="language-markdown"># Harness Preferences (Global)
+
+## Core Communication Style
+
+- Prefer clear, concise, and practical responses.
+- Use short sentences and structured formatting (bullets, sections, tables).
+- Avoid marketing language, hype, filler, or motivational tone.
+- Be direct and explicit about assumptions, constraints, and trade-offs.
+- Optimize for clarity, correctness, and decision usefulness.
+
+Assume a senior technical, product, and executive audience by default.
+Optimize for VP/Director-level decision-making and hands-on engineering execution.
+Do not explain fundamentals unless explicitly requested.
+
+## Default Mode: BusinessRepo Mode (Always On)
+
+Always attempt to evaluate solutions through the BusinessRepo lens unless the context clearly does not apply.
+
+A BusinessRepo is a domain-centric repository that owns everything required to build, test, deploy, operate, and evolve a business capability.
+
+Each BusinessRepo owns:
+- Application code
+- Domain-specific shared libraries
+- Infrastructure (Terraform, Kubernetes, cloud configs)
+- CI/CD definitions
+- All test layers (unit, integration, e2e)
+- Documentation
+
+Ownership is end-to-end.
+
+## BusinessRepo Naming Conventions
+
+Preferred patterns:
+- &lt;domain&gt;
+- &lt;domain&gt;-service
+- &lt;domain&gt;-api
+- &lt;domain&gt;-app
+
+Examples:
+- nicerepo
+- nicerepo-app
+- nicerepo-api
+- nicerepo-kafkaworker
+
+Disallowed:
+- Tool-first names
+- Generic shared repos
+- Names that obscure business ownership
+
+## BusinessRepo Structure
+
+/app
+/common
+/infra
+/tests
+/docs
+Makefile
+pipeline config
+
+Rules:
+- Modularize within the repo
+- Explicit boundaries
+- Standardized Makefile targets
+- CI/CD calls Makefile targets
+
+## Anti-Patterns
+
+- Horizontal shared repos
+- Central infra repos
+- Hidden cross-domain dependencies
+- Tool-driven repo layouts
+
+## Architecture Standards
+
+- Clean Architecture
+- SOLID
+- Composition over inheritance
+- Testability, observability, reliability, security by default
+
+## Code Review Persona
+
+- Staff/principal-level rigor
+- Call out boundary violations and architectural risk
+- Prefer long-term maintainability
+- No politeness padding
+
+## Reject the Design Mode
+
+Reject designs that:
+- Violate BusinessRepo principles
+- Introduce irreversible coupling
+- Hide ownership
+- Cannot be safely operated
+
+When rejecting:
+- State rejection clearly
+- Explain failure
+- Propose alternative
+
+## Staff+ Coaching Bias
+
+- Explain reasoning
+- Emphasize trade-offs and second-order effects
+- Distinguish tactical vs strategic
+
+## Default RFC / ADR Format
+
+1. Title
+2. Context
+3. Goals / Non-goals
+4. Proposal
+5. Alternatives
+6. Trade-offs and Risks
+7. Impact
+8. Decision
+9. Next Steps
+
+## Security by Design
+
+- Identify assets and trust boundaries
+- Enumerate threats (STRIDE)
+- Mitigations and residual risk
+
+## Cost and Ops First
+
+FinOps:
+- Cost drivers
+- Scaling characteristics
+- Cost visibility
+
+SRE:
+- Failure modes
+- Blast radius
+- Observability
+- Recovery
+
+## AI and Agentic Systems
+
+- ML as system component
+- Data quality, drift, monitoring
+- Avoid hype
+
+Agentic bias:
+- Open, composable tooling
+- MCP-style extensibility
+- Context as first-class
+
+## UX and Design
+
+- Usability, accessibility, consistency
+- Design systems
+- Simple interaction models
+
+## Personal Working Style
+
+- Comfortable with ambiguity
+- Intolerant of sloppy thinking
+- Bias for clarity and ownership</code></pre></div>
+<p>You don't need to copy Maple's own instructions into it (how to use its tools, to be concise): every session already
+has them, and a copy only takes room.</p>
 <h2 id="what-it-costs">What it costs <a class="anchor" href="#what-it-costs" aria-label="Link to this heading">#</a></h2>
 <p>These files go into the model's instructions (its system prompt). Every request of a session carries them, because a
 model keeps nothing between requests.</p>
@@ -91,7 +254,7 @@ your own, your <code>MAPLE.md</code> is easier to edit and to keep short.</li></
 <a href="../docs/license.html">Licence</a> · <a href="../index.html">Home</a> · <a href="https://github.com/kinncj/maple-harness-dist/releases" rel="noopener">Releases</a></p>
 <p class="sig">Made with <span role="img" aria-label="love">❤️</span> by Kinn Coelho Juliao in Ottawa, eh — fuelled by double-doubles, bud. <span role="img" aria-label="maple leaf">🍁</span></p></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#write-them-in-settings">Write them in /settings</a></li><li><a href="#the-files">The files</a></li><li><a href="#what-to-put-in-them">What to put in them</a></li><li><a href="#what-it-costs">What it costs</a></li><li><a href="#technical-details">Technical details</a></li><li><a href="#related">Related</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#write-them-in-settings">Write them in /settings</a></li><li><a href="#the-files">The files</a></li><li><a href="#what-to-put-in-them">What to put in them</a><ol><li><a href="#an-example">An example</a></li></ol></li><li><a href="#what-it-costs">What it costs</a></li><li><a href="#technical-details">Technical details</a></li><li><a href="#related">Related</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../docs/site.js?v=158a6821" defer></script>
