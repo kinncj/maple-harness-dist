@@ -116,7 +116,8 @@ Mutants are the only step that asks the tests themselves a question, and they an
 opinion.</p>
 <p><strong>Technically.</strong></p>
 <ul><li>Mutants are made in the code the run changed: never in the tests, the tester's own files, or installed packages.
-They are made for Go, Python, JavaScript and TypeScript, and the scripts inside a web page.</li><li>Each mutant runs in a fresh copy of the final commit, one at a time, so one never hides another. Maple first runs
+They are made in any language's code: Go, Python, JavaScript and TypeScript (and a web page's scripts) are read by
+their own parsers, and every other language by the way it writes comments, strings and operators.</li><li>Each mutant runs in a fresh copy of the final commit, one at a time, so one never hides another. Maple first runs
 the suite on an unmutated copy: if that does not pass reliably, no mutant can be judged, and the scenarios go back
 to the build as flaky.</li><li>A mutant that no longer compiles judges nothing and is not counted. One that makes the code hang is cut off and
 counted as killed: the tests noticed something was wrong.</li><li>A mutant is killed for a scenario when that scenario's own tests stop passing.</li><li>The same code gets the same mutants every time, so a run that is resumed judges the same ones again.</li><li>How many: up to 15 with Timbit, 30 with Double-double, 60 with All-dressed (<code>--mutants N</code> sets your own,
