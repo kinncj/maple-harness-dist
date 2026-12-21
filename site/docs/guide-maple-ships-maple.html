@@ -28,14 +28,15 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/guides.html">Guides</a></li><li>Agents and runs</li><li aria-current="page">Maple ships Maple</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Guides</span><span class="eb">Agents and runs</span><span class="rt" title="Estimated at about 220 words a minute">4 min read</span></p>
+<p class="eyebrow"><span class="eb">Guides</span><span class="eb">Agents and runs</span><span class="rt" title="Estimated at about 220 words a minute">6 min read</span></p>
 <h1 id="maple-ships-maple">Maple ships Maple <a class="anchor" href="#maple-ships-maple" aria-label="Link to this heading">#</a></h1>
-<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#the-five-steps">The five steps</a></li><li><a href="#what-the-run-found">What the run found</a></li><li><a href="#how-long-it-took">How long it took</a></li><li><a href="#do-it-on-your-project">Do it on your project</a></li><li><a href="#related">Related</a></li></ol></details>
+<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#the-five-steps">The five steps</a></li><li><a href="#what-the-run-found">What the run found</a></li><li><a href="#how-long-it-took">How long it took</a></li><li><a href="#the-other-way-one-prompt">The other way: one prompt</a></li><li><a href="#do-it-on-your-project">Do it on your project</a></li><li><a href="#related">Related</a></li></ol></details>
 
 <p class="lede">One real change to Maple Harness, made and released by Maple itself on a local model, with nobody steering: a spec
 written from a bug report, the fix built and proven with <code>/get-shit-done</code>, the release cut with <code>/goal</code>, and the
-release watched with <code>/loop</code>. This page shows the commands and prompts, in order, so you can do the same with your
-own project.</p>
+release watched with <code>/loop</code>. It has been done two ways: one command at a time, and from a single prompt that has
+the agent run every command itself. This page shows both, with the commands and prompts in order, so you can do the
+same with your own project.</p>
 <section class="panel panel-plain" aria-labelledby="in-plain-words"><p class="panel-tag" aria-hidden="true">The short version</p>
 <h2 id="in-plain-words">In plain words <a class="anchor" href="#in-plain-words" aria-label="Link to this heading">#</a></h2>
 <ul><li><strong>What happened.</strong> Eight of Maple's subcommands answered <code>--help</code> with Go's raw flag text and an error. Maple wrote
@@ -106,10 +107,52 @@ random access token as "not random enough". That was a real bug, older than this
 <p>Measured, one run, on 2026-12-20, with a local Qwen 4 model:</p>
 <div class="tablewrap"><table><thead><tr><th>Step</th><th>Time</th><th>What came out</th></tr></thead><tbody><tr><td>Spec and kept tags</td><td>under a minute each</td><td>13 scenarios, 3 kept</td></tr><tr><td>Build (<code>/get-shit-done</code>)</td><td>3 h 28 min</td><td>13 of 13 green on a clean copy, 2 review findings fixed, merged into <code>main</code></td></tr><tr><td>Release (<code>/goal</code>)</td><td>29 min</td><td>CHANGELOG, commit, push, CI green, tag, release with 26 files, installer checked</td></tr><tr><td>Watching the checks (<code>/loop</code>)</td><td>about 15 min, 3 looks</td><td>pages green; install-check's container job failed, and the loop read its log and named the cause</td></tr></tbody></table></div>
 <p>One run is one run: your project, your model and your machine will take their own time.</p>
+<h2 id="the-other-way-one-prompt">The other way: one prompt <a class="anchor" href="#the-other-way-one-prompt" aria-label="Link to this heading">#</a></h2>
+<p>The second time, Maple shipped 4.0.24 from one message. The prompt describes the bug and lists the commands; the
+agent runs each with its <code>slash_command</code> tool (<a href="loops.html#one-prompt-does-it-all">One prompt does it all</a>), and
+<code>--prompt</code> keeps going until the last one ends:</p>
+<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-bash"><span class="t-k">maple-harness</span> <span class="t-f">--yolo</span> <span class="t-f">--prompt</span> <span class="t-s">"$(cat ship-4.0.24.md)"</span></code></pre></div>
+<p>The prompt, <code>ship-4.0.24.md</code> (the release parts shortened a little):</p>
+<div class="codeblock"><pre><code class="language-text">Ship a fix for this bug as Maple 4.0.24, end to end, without me. Do it by running Maple's own commands yourself, in
+this order, each with your slash_command tool, exactly as written below; then end your turn and let them run.
+
+The bug: `maple-harness remote --help` (or -h) starts an interactive session with "remote --help" as its first
+message, instead of printing the usage and exiting 0; `maple-harness fix the bug --yolo` sends "--yolo" to the model
+as text instead of saying that flags go before the message; and a mistyped command followed by a flag
+(`maple-harness sesions --help`) is not caught either.
+
+1. /goal --max 8 Write a Gherkin spec at spec/help-after-words.feature for the bug above, and change nothing else
+   (no code, no commit). One scenario per case, each with an id tag (@S1, @S2, ...).
+2. /get-shit-done --spec spec/help-after-words.feature --name help-after-words
+   --check "go test -json -count=1 ./app/harness/cmd/harness" --format go-json
+   --must-pass "go vet ./app/harness/cmd/harness" --mutants 8 --merge
+3. /goal --profile patch-release --max 80
+   --part "the help-after-words run ended green, reviewed and merged" --wait run:help-after-words --wait-max 6h
+   --part "CHANGELOG.md has a section for 4.0.24, for users" --check "make release-notes TAG=v4.0.24"
+   --part "the CHANGELOG change is committed and main is pushed" --says "PUSHED"
+   --part "CI is green on what origin's main has" --wait ci
+   --part "an annotated tag v4.0.24 is on that commit and pushed" --says "TAGGED"
+   --part "the v4.0.24 release is published" --wait "gh release view v4.0.24"
+   --part "the one-line installer installs 4.0.24" --wait "&lt;install into a temporary folder and check the version&gt;"
+   Maple 4.0.24 is released and installs
+4. /loop 5m --until "gh run list --workflow install-check --commit $(git rev-parse HEAD) --limit 1
+   --json conclusion -q '.[0].conclusion' | grep -qx success" --max 24 watch the install-check run for the
+   release; if it failed, read its log and say what failed and why</code></pre></div>
+<p><strong>In plain words:</strong> the agent reads the plan, queues the four commands, and ends its turn. The spec goal writes the
+spec, the build starts, the release goal waits for the build to end green and merged and then ships, and the loop
+watches the installer checks. Nobody typed anything after the first message.</p>
+<p>What happened along the way:</p>
+<ul><li>The build's coder said two scenarios could not both pass. The orchestrator sent that to the tester, who corrected
+the test, and the coder finished.</li><li>The first mutation score was low, so the tester strengthened the tests. The final review's findings were fixed
+before the merge.</li><li>CI's docs check failed after the CHANGELOG push: the command reference did not list the two commands the fix had
+added. The release goal read the failure, documented both commands, pushed, and CI went green before the tag.</li></ul>
+<p>Measured, one run, on 2026-12-20 and 21, with a local Qwen 4 model:</p>
+<div class="tablewrap"><table><thead><tr><th>Step</th><th>Time</th><th>What came out</th></tr></thead><tbody><tr><td>Spec (<code>/goal</code>)</td><td>one turn</td><td>5 scenarios</td></tr><tr><td>Build (<code>/get-shit-done</code>)</td><td>3 h 58 min</td><td>5 of 5 green on a clean copy, review findings fixed, merged into <code>main</code></td></tr><tr><td>Release and watch (<code>/goal</code>, <code>/loop</code>)</td><td>19 min</td><td>CHANGELOG, docs fix, push, CI green, tag, release with 26 files, installer checked, install-check green</td></tr><tr><td>The whole prompt</td><td>4 h 17 min</td><td>Maple 4.0.24, released and installing</td></tr></tbody></table></div>
 <h2 id="do-it-on-your-project">Do it on your project <a class="anchor" href="#do-it-on-your-project" aria-label="Link to this heading">#</a></h2>
 <ol class="steps"><li>Commit what you have.</li><li>Write the spec with a <code>/goal</code>, or with <code>/get-shit-done</code> itself, which asks you a few questions first
 (<a href="guide-gsd-existing-project.html">Add a feature to a project you already have</a>).</li><li>Run <code>maple-harness gsd</code> with your own test command as <code>--check</code>, and <code>--merge</code> when you want the result in your
 branch.</li><li>Release with <code>/goal --profile patch-release</code> and parts that match how your project releases.</li><li>Watch what the release starts with <code>/loop --until</code>.</li></ol>
+<p>Or put the same commands in one prompt, in order, and run it with <code>maple-harness --yolo --prompt "$(cat plan.md)"</code>.</p>
 <h2 id="related">Related <a class="anchor" href="#related" aria-label="Link to this heading">#</a></h2>
 <ul><li><a href="get-shit-done.html">Get shit done</a>: the run, its roles and its options.</li><li><a href="loops.html">Loops</a>: <code>/goal</code> parts, waits and profiles, <code>/loop --until</code>, and what each may do on its own.</li><li><a href="guide-loops.html">Repeat, wait and schedule</a>: the same, as a guide.</li><li><a href="guide-gsd-existing-project.html">Add a feature to a project you already have</a>: a run that keeps what already works.</li></ul>
 </article>
@@ -118,7 +161,7 @@ branch.</li><li>Release with <code>/goal --profile patch-release</code> and part
 <a href="../docs/license.html">Licence</a> · <a href="../index.html">Home</a> · <a href="https://github.com/kinncj/maple-harness-dist/releases" rel="noopener">Releases</a></p>
 <p class="sig">Made with <span role="img" aria-label="love">❤️</span> by Kinn Coelho Juliao in Ottawa, eh — fuelled by double-doubles, bud. <span role="img" aria-label="maple leaf">🍁</span></p></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#the-five-steps">The five steps</a></li><li><a href="#what-the-run-found">What the run found</a></li><li><a href="#how-long-it-took">How long it took</a></li><li><a href="#do-it-on-your-project">Do it on your project</a></li><li><a href="#related">Related</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#the-five-steps">The five steps</a></li><li><a href="#what-the-run-found">What the run found</a></li><li><a href="#how-long-it-took">How long it took</a></li><li><a href="#the-other-way-one-prompt">The other way: one prompt</a></li><li><a href="#do-it-on-your-project">Do it on your project</a></li><li><a href="#related">Related</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../docs/site.js?v=158a6821" defer></script>

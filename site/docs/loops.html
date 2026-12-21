@@ -28,7 +28,7 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/agents-crew-and-runs.html">Agents &amp; automation</a></li><li>Automation</li><li aria-current="page">Loops</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Agents &amp; automation</span><span class="eb">Automation</span><span class="rt" title="Estimated at about 220 words a minute">25 min read</span></p>
+<p class="eyebrow"><span class="eb">Agents &amp; automation</span><span class="eb">Automation</span><span class="rt" title="Estimated at about 220 words a minute">26 min read</span></p>
 <h1 id="loops">Loops <a class="anchor" href="#loops" aria-label="Link to this heading">#</a></h1>
 <details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#a-goal-keep-going-until-it-holds">A goal: keep going until it holds</a><ol><li><a href="#three-ways-to-check-a-goal">Three ways to check a goal</a></li><li><a href="#its-limits">Its limits</a></li><li><a href="#a-goal-in-parts---part">A goal in parts: <code>--part</code></a></li><li><a href="#let-it-ship---may">Let it ship: <code>--may</code></a></li><li><a href="#wait-for-ci---wait">Wait for CI: <code>--wait</code></a></li><li><a href="#see-it-clear-it">See it, clear it</a></li><li><a href="#the-goals-report">The goal's report</a></li></ol></li><li><a href="#one-prompt-does-it-all">One prompt does it all</a></li><li><a href="#a-goal-from-a-script">A goal from a script</a></li><li><a href="#a-stop-hook-that-sends-it-back">A Stop hook that sends it back</a></li><li><a href="#a-scheduled-loop-come-back-every-so-often">A scheduled loop: come back every so often</a></li><li><a href="#unattended-a-shell-loop-or-a-durable-job">Unattended: a shell loop or a durable job</a></li><li><a href="#how-it-differs-from-claude-code">How it differs from Claude Code</a></li><li><a href="#technical-notes">Technical notes</a></li><li><a href="#see-also">See also</a></li></ol></details>
 
@@ -174,7 +174,12 @@ wait, and the harness waits on it itself, between turns, spending no turns and n
 </figure>
 <p>How the wait goes:</p>
 <ul><li>It looks after 10 seconds, then less and less often, at most once a minute, for up to 30 minutes.
-<code>--wait-max 2h</code> gives it longer (at most 6 hours).</li><li><strong>Green:</strong> for CI, it reads the same green twice, so a workflow that starts a moment after the others is not missed.
+<code>--wait-max 2h</code> gives it longer (at most 6 hours). Given once, it is every wait's limit. Given after several
+parts' <code>--wait</code>, each is that part's own: <code>--part built --wait run:checkout --wait-max 6h --part green --wait ci
+--wait-max 1h</code>.</li><li><strong>Green:</strong> for CI, it reads the same green twice, so a workflow that starts a moment after the others is not missed.
+A workflow that did not run on your newest commit (a docs-only change can skip the tests) counts by its newest run
+on the commits just before it, so it waits for that run too. When a commit since that run asked GitHub to skip CI
+(<code>[skip ci]</code>), nothing checked its code, and the goal says so rather than call it green.
 The part is done, with what passed as its proof, and the goal moves on with no turn in between.</li><li><strong>Red:</strong> the agent gets a turn with what failed (which workflow, which run). When that turn ends, the harness waits
 again, on whatever the branch then has on the remote.</li><li><strong>Not pushed:</strong> when your branch here is ahead of the remote, the agent is told to push. When the remote has
 commits your copy does not, it is told to bring them in first. CI is waited on for what the remote has, never for
@@ -250,7 +255,8 @@ your own commands and skills.</li><li>Any other command asks you, even in auto m
 session they go ahead, and a goal's profile starts with the grant it shows. If the session stops being yolo before
 one runs, it is dropped, and the conversation says so.</li><li>Your deny rules for commands reach the ones inside a <code>/goal</code> or a <code>/loop</code>: a <code>--check</code> your rules deny is refused,
 yolo or not.</li><li>What you type while the agent works goes first; its commands run when that turn ends. It runs at most 20 between
-two messages of yours.</li><li>Only your own turns run commands. One that came from your phone, a shared link, another agent, a schedule or
+two messages of yours.</li><li>While a goal is being worked, the agent does each step itself in the goal's turns: a command it asks for then is
+refused with that advice, since it would run only once the whole goal ended.</li><li>Only your own turns run commands. One that came from your phone, a shared link, another agent, a schedule or
 <a href="a2a.html">A2A</a> gets "not run", with why.</li><li>Your <a href="approvals.html">permission rules</a> decide first: <code>slash_command(/goal*)</code> allows or denies them by name.</li></ul>
 <p>In the interface the agent can run any command. With <code>--prompt</code> it runs <code>/get-shit-done</code>, <code>/goal</code>, <code>/loop</code> and your
 own commands and skills, and the run exits on how the last goal or loop ended, as when you typed it:</p>
