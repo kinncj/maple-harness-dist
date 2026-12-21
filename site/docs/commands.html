@@ -382,6 +382,13 @@ Harness config folder under <code>notes/&lt;project&gt;/</code>, never inside th
 are moved there the next time a session starts. <code>recall</code> shows both kinds. The harness does not read or write project
 notes through a symbolic link: if <code>.mapleharness</code> or <code>.mapleharness/memory</code> is a link, the model's project notes are
 not used, and a note file that is a link is replaced when written, never written through.</p>
+<p><strong>Notes for every project, and notes for one.</strong> A <code>user</code> note is kept for every project: how you like to work, a
+command you always use. A note that names a path inside a project (a file in it, a folder beside it, or a project's
+dependency folder such as <code>node_modules</code>, <code>vendor</code> or <code>.venv</code>) is about that project, so Maple keeps it with the project
+even when the model asks for every project, and tells the model where it went. When a session starts, notes about the
+project and notes for every project are shown under their own headings, so earlier work elsewhere reads as advice, not
+as a fact about this project; a note for every project that points into another project is left out, and <code>recall</code>
+still reads it by name.</p>
 <p><strong>Session journal.</strong> After every turn the harness itself, not the model, records what the turn did: the files read and
 changed, the commands run and whether they passed, failed tool calls, and the model used. It is kept per session in
 your Maple Harness config folder, in a folder for each project (never inside the project itself), stays small (older
