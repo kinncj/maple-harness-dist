@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-EKzCB4GemBKPDSn7fvll1R6XHbSHinl8FbLl/cR2XmQ='; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://img.shields.io; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-EKzCB4GemBKPDSn7fvll1R6XHbSHinl8FbLl/cR2XmQ='; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Maple Harness · a coding agent for Copilot's models and your own machine</title>
 <meta name="description" content="Maple Harness is a terminal coding agent for GitHub Copilot's models, Claude and models on your own machine. It keeps going when an account runs out, shows where your tokens go, and can be driven from your phone.">
 <meta name="theme-color" content="#E4572E">
@@ -123,6 +123,8 @@ html:not(.js) #copy{display:none}
 .small{font-size:.9rem;color:var(--muted)}
 .hero .small{margin:14px auto 0;max-width:820px}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:30px 0 26px}
+.dl-badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:-14px 0 22px}
+.dl-badges img{display:block;height:20px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;text-decoration:none;border-radius:14px;padding:0 24px;border:2px solid var(--accent);min-height:50px;transition:transform .15s,box-shadow .2s,background-color .15s}
 .btn.primary{background:linear-gradient(135deg,#CC4620,#B83C1C 60%,#A23418);color:#fff;border-color:transparent;box-shadow:0 8px 22px rgba(228,87,46,.32)}
 :root[data-theme=dark] .btn.primary{background:linear-gradient(135deg,#F06A42,#E4572E 55%,#D24E28);color:#140E0B}
@@ -341,6 +343,10 @@ html:not(.js) .relx,.rel-off .relbar{display:none}
     <a class="btn primary" href="docs/getting-started.html">Get started <span class="arr" aria-hidden="true">→</span></a>
     <a class="btn ghost" href="docs/index.html">Read the docs</a>
   </div>
+  <p class="dl-badges">
+    <a href="https://github.com/kinncj/maple-harness-dist/releases" rel="noopener"><img alt="Total downloads" src="https://img.shields.io/github/downloads/kinncj/maple-harness-dist/total?label=downloads" height="20"></a>
+    <a href="https://github.com/kinncj/maple-harness-dist/releases/latest" rel="noopener"><img alt="Downloads of the latest release" src="https://img.shields.io/github/downloads/kinncj/maple-harness-dist/latest/total?label=latest%20release" height="20"></a>
+  </p>
   <ul class="badges" aria-label="Works with">
     <li>GitHub Copilot</li><li>Anthropic (Claude)</li><li>Ollama</li><li>LM Studio</li><li>oMLX</li><li>Lemonade</li><li>Unsloth</li><li>Apple on-device</li>
   </ul>
