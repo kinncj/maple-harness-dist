@@ -1,14 +1,20 @@
 # Maple Harness — binaries
 
+<p>
+  <a href="https://github.com/kinncj/maple-harness-dist/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/kinncj/maple-harness-dist?color=c8102e"></a>
+  <a href="https://github.com/kinncj/maple-harness-dist/releases"><img alt="downloads" src="https://img.shields.io/github/downloads/kinncj/maple-harness-dist/total"></a>
+  <a href="https://github.com/kinncj/maple-harness-dist/releases/latest"><img alt="downloads@latest" src="https://img.shields.io/github/downloads/kinncj/maple-harness-dist/latest/total"></a>
+</p>
+
 <!-- This file is the template for the README of the public binaries repository,
-     kinncj/maple-harness-dist. The release workflow renders v4.0.28 and pushes it. -->
+     kinncj/maple-harness-dist. The release workflow renders v4.0.29 and pushes it. -->
 
 Pre-built binaries of **Maple Harness**: a coding agent that works with GitHub Copilot's models, Claude and
 models running on your own machine, a proxy that holds your sign-ins, and a web page for driving a session
 from your phone.
 
 This repository holds **binaries and installers only**, plus the built website. It has no source code, no issue
-tracker and no build; releases are published to it automatically. The latest is **v4.0.28**.
+tracker and no build; releases are published to it automatically. The latest is **v4.0.29**.
 
 **Website and documentation: <https://kinncj.github.io/maple-harness-dist/>**  ·  **Downloads: [latest release](https://github.com/kinncj/maple-harness-dist/releases/latest)**
 
