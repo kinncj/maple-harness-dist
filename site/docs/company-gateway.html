@@ -28,9 +28,9 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/proxy.html">The proxy</a></li><li>Models and providers</li><li aria-current="page">Your company gave you a URL, a key and model IDs</li></ol></div><div class="mset m-teams"><ol><li><a href="../docs/teams-and-hubs.html">Docs</a></li><li><a href="../docs/proxy.html">The proxy</a></li><li>Models and providers</li><li aria-current="page">Your company gave you a URL, a key and model IDs</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">The proxy</span><span class="eb">Models and providers</span><span class="rt" title="Estimated at about 220 words a minute">3 min read</span></p>
+<p class="eyebrow"><span class="eb">The proxy</span><span class="eb">Models and providers</span><span class="rt" title="Estimated at about 220 words a minute">7 min read</span></p>
 <h1 id="your-company-gave-you-a-url-a-key-and-model-ids">Your company gave you a URL, a key and model IDs <a class="anchor" href="#your-company-gave-you-a-url-a-key-and-model-ids" aria-label="Link to this heading">#</a></h1>
-<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#on-the-setup-page">On the setup page</a></li><li><a href="#use-its-models">Use its models</a></li><li><a href="#in-configyaml">In config.yaml</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ol></details>
+<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#on-the-setup-page">On the setup page</a></li><li><a href="#use-its-models">Use its models</a></li><li><a href="#in-configyaml">In config.yaml</a></li><li><a href="#gateway-on-aws-lambda-or-api-gateway">Gateway on AWS Lambda or API Gateway</a><ol><li><a href="#in-plain-words-1">In plain words</a></li><li><a href="#which-one-do-you-have">Which one do you have?</a></li><li><a href="#sign-in-with-your-aws-identity">Sign in with your AWS identity</a></li><li><a href="#in-configyaml-by-hand">In config.yaml, by hand</a></li></ol></li><li><a href="#troubleshooting">Troubleshooting</a></li></ol></details>
 
 <p class="lede">Your company runs its own AI gateway and handed you three things: an address such as
 <code>https://ai-gateway.acme.example/v1/chat/completions</code>, a key, and a list of model IDs, the same ones you would paste
@@ -45,7 +45,9 @@ secret store instead of in each tool's settings.</li><li><strong>The clicks.</st
 <strong>Detect models</strong> (or type the model IDs you were given), <strong>Save provider</strong>. Paste the address exactly as you got
 it: an address ending in <code>/chat/completions</code> is saved as its base (<code>.../v1</code>), and the page says so.</li></ul>
 <p>Not sure it is a gateway? If what you have is an AWS sign-in, an AWS profile, a Bedrock API key or an IAM role, it
-is <a href="bedrock.html#which-one-do-you-have">Amazon Bedrock</a> instead.</p></section>
+is <a href="bedrock.html#which-one-do-you-have">Amazon Bedrock</a> instead. If your gateway's address ends in <code>.on.aws</code> or
+<code>.amazonaws.com</code> and it asks for your AWS login, see
+<a href="#gateway-on-aws-lambda-or-api-gateway">Gateway on AWS Lambda or API Gateway</a>.</p></section>
 <h2 id="on-the-setup-page">On the setup page <a class="anchor" href="#on-the-setup-page" aria-label="Link to this heading">#</a></h2>
 <ol class="steps"><li>Open the setup page (<code>http://127.0.0.1:11539</code>), go to <strong>Providers</strong> and choose <strong>+ Add provider</strong>.</li><li>Give it a name in <strong>ID</strong>, such as <code>acme-gateway</code>, and choose the type <strong>OpenAI-compatible</strong>.</li><li>Paste the address into <strong>Base URL</strong>, as you were given it: with or without <code>/chat/completions</code> at the end.</li><li>Paste the key into <strong>API key</strong>.</li><li>Press <strong>Detect models</strong>. If the gateway lists its models, they are added to the table. If it lists none, type
 the model IDs you were given with <strong>+ Add model</strong>. A gateway rarely says how much context each model takes: type
@@ -85,10 +87,68 @@ the file alike, for the OpenAI-shaped types (<code>openai-compatible</code>, <co
 the key can come from, and <a href="proxy-settings.html#providers-and-models">Proxy settings</a> for every provider key.</p>
 <p>If your company says its gateway is LiteLLM, the <strong>LiteLLM</strong> type works the same way: see
 <a href="litellm.html">Use it with LiteLLM</a>.</p>
+<h2 id="gateway-on-aws-lambda-or-api-gateway">Gateway on AWS Lambda or API Gateway <a class="anchor" href="#gateway-on-aws-lambda-or-api-gateway" aria-label="Link to this heading">#</a></h2>
+<h3 id="in-plain-words-1">In plain words <a class="anchor" href="#in-plain-words-1" aria-label="Link to this heading">#</a></h3>
+<ul><li><strong>What it is.</strong> Some companies run their OpenAI-compatible gateway on AWS: on a <strong>Lambda function URL</strong>, an address
+such as <code>https://abc123example.lambda-url.us-east-1.on.aws/v1/chat/completions</code>, or behind <strong>Amazon API Gateway</strong>,
+such as <code>https://a1b2c3example.execute-api.us-east-1.amazonaws.com/prod/v1/chat/completions</code>. The model IDs are
+often Bedrock-style names, such as <code>global.example.model-1</code>. It is still an <strong>OpenAI-compatible</strong> provider.</li><li><strong>Two ways in.</strong> Such a gateway either takes a key (or nothing at all), which works exactly as above, or asks for
+<strong>your AWS login</strong>: every request must then be signed with your AWS identity. Maple does that for you with <strong>Sign in
+with: My AWS identity (IAM)</strong>, using the same AWS sign-in as <a href="bedrock.html">Amazon Bedrock</a>: a profile,
+<code>aws sso login</code>, an IAM role, or a fixed access key kept in the secret store.</li><li><strong>The clicks.</strong> <strong>Providers</strong>, <strong>+ Add provider</strong>, type <strong>OpenAI-compatible</strong>, paste the address, choose <strong>Sign in
+with: My AWS identity (IAM)</strong>, pick your AWS profile, <strong>Check sign-in</strong>, <strong>Add these models</strong>, <strong>Save provider</strong>.</li></ul>
+<h3 id="which-one-do-you-have">Which one do you have? <a class="anchor" href="#which-one-do-you-have" aria-label="Link to this heading">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>What your company told you</th><th>Choose</th><th>Where to go</th></tr></thead><tbody><tr><td>No key at all (the function URL's auth is <code>NONE</code>)</td><td><strong>Gateway key</strong>, with the key left empty</td><td><a href="#on-the-setup-page">On the setup page</a></td></tr><tr><td>A key of the gateway's own</td><td><strong>Gateway key</strong></td><td><a href="#on-the-setup-page">On the setup page</a></td></tr><tr><td>"Use your AWS login", "it uses IAM", "auth type <code>AWS_IAM</code>", or an AWS profile or role to use</td><td><strong>My AWS identity (IAM)</strong></td><td><a href="#sign-in-with-your-aws-identity">Sign in with your AWS identity</a></td></tr><tr><td>An AWS login <strong>and</strong> a key</td><td><strong>My AWS identity (IAM)</strong>, with the key in <strong>API key</strong></td><td><a href="#sign-in-with-your-aws-identity">Sign in with your AWS identity</a></td></tr></tbody></table></div>
+<p>When you paste an address that ends in <code>.lambda-url.&lt;region&gt;.on.aws</code> or <code>.execute-api.&lt;region&gt;.amazonaws.com</code>, the
+form says so under the address and suggests <strong>My AWS identity (IAM)</strong>, without choosing it for you: the same
+address can take either.</p>
+<figure>
+<img class="shot shot-light" src="../img/docs/setup-gateway-aws-notice-light.webp" alt="The provider form for acme-gateway, type OpenAI-compatible, with a Lambda function URL pasted as the Base URL and Sign in with set to Gateway key. Under the fields: This is an AWS Lambda function URL. If it asks for your AWS login (auth AWS_IAM), choose Sign in with: My AWS identity (IAM). If it takes a key or no key at all, keep Gateway key." width="1000" height="537" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/setup-gateway-aws-notice-dark.webp" alt="The provider form for acme-gateway, type OpenAI-compatible, with a Lambda function URL pasted as the Base URL and Sign in with set to Gateway key. Under the fields: This is an AWS Lambda function URL. If it asks for your AWS login (auth AWS_IAM), choose Sign in with: My AWS identity (IAM). If it takes a key or no key at all, keep Gateway key." width="1000" height="537" loading="lazy" decoding="async">
+<figcaption>A function URL pasted: the form suggests My AWS identity, and leaves the choice to you (a demo setup, with a stand-in for the company gateway).</figcaption>
+</figure>
+<h3 id="sign-in-with-your-aws-identity">Sign in with your AWS identity <a class="anchor" href="#sign-in-with-your-aws-identity" aria-label="Link to this heading">#</a></h3>
+<ol class="steps"><li>Open the setup page (<code>http://127.0.0.1:11539</code>), go to <strong>Providers</strong> and choose <strong>+ Add provider</strong>.</li><li>Give it a name in <strong>ID</strong>, such as <code>acme-gateway</code>, and choose the type <strong>OpenAI-compatible</strong>.</li><li>Paste the address into <strong>Base URL</strong>, as you were given it.</li><li>In <strong>Sign in with</strong>, choose <strong>My AWS identity (IAM)</strong>. The <strong>AWS sign-in</strong> block appears.</li><li>In <strong>AWS credentials</strong>, choose <strong>This machine's AWS sign-in</strong> with your <strong>AWS profile</strong> (an SSO profile works:
+run <code>aws sso login --profile NAME</code> first), or <strong>A fixed access key</strong>. Add a <strong>Role to assume</strong> if your company
+gave you one.</li><li>Leave <strong>Region</strong> and <strong>AWS service</strong> empty: both come from the address. Set them only when the gateway sits behind
+your company's own domain, which says neither.</li><li>If the gateway also checks a key of its own, paste it in <strong>API key</strong>: it is sent as <code>x-api-key</code>, because the AWS
+signature takes the usual place of a key.</li><li>Press <strong>Check sign-in</strong>: it says which AWS sign-in the proxy would use, for which service and region, and lists the
+models the gateway offers. Press <strong>Add these models</strong>, or type the model IDs you were given.</li><li>Press <strong>Save provider</strong>. It applies at once; no restart is needed.</li></ol>
+<figure>
+<img class="shot shot-light" src="../img/docs/setup-gateway-aws-iam-light.webp" alt="The provider form for acme-gateway, type OpenAI-compatible, with Sign in with set to My AWS identity (IAM). The AWS sign-in block below shows AWS credentials set to This machine&#x27;s AWS sign-in, the AWS profile work, AWS service from the address, and the result of Check sign-in: Signed in with an access key in the AWS credentials file, profile work, signed for lambda, region us-east-1. 2 models you can use." width="1000" height="1187" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/setup-gateway-aws-iam-dark.webp" alt="The provider form for acme-gateway, type OpenAI-compatible, with Sign in with set to My AWS identity (IAM). The AWS sign-in block below shows AWS credentials set to This machine&#x27;s AWS sign-in, the AWS profile work, AWS service from the address, and the result of Check sign-in: Signed in with an access key in the AWS credentials file, profile work, signed for lambda, region us-east-1. 2 models you can use." width="1000" height="1187" loading="lazy" decoding="async">
+<figcaption>My AWS identity chosen, and Check sign-in listing the gateway's models (a demo setup, with a stand-in for the company gateway).</figcaption>
+</figure>
+<h3 id="in-configyaml-by-hand">In config.yaml, by hand <a class="anchor" href="#in-configyaml-by-hand" aria-label="Link to this heading">#</a></h3>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">providers:</span>
+<span class="t-k">  - id:</span> acme-gateway
+<span class="t-k">    type:</span> openai-compatible
+<span class="t-k">    base_url:</span> https://abc123example.lambda-url.us-east-1.on.aws/v1
+<span class="t-k">    aws_sign:</span>
+<span class="t-k">      profile:</span> work            <span class="t-c"># or role_arn, or a fixed key; empty is the default AWS chain</span>
+      <span class="t-c"># service: lambda        # from the address: lambda for .lambda-url., execute-api for .execute-api.</span>
+      <span class="t-c"># region: us-east-1      # from the address</span>
+    <span class="t-c"># api_key: ${secret:provider/acme-gateway/api_key}   # only if the gateway also checks a key: sent as x-api-key</span>
+<span class="t-k">    models:</span>
+<span class="t-k">      - id:</span> global.example.model-1
+<span class="t-k">        supports_tools:</span> <span class="t-n">true</span></code></pre></div>
+<ul><li><code>aws_sign</code> signs every request of the provider with SigV4 for its <code>service</code> (<code>lambda</code> for a function URL,
+<code>execute-api</code> for API Gateway) in its <code>region</code>. Both come from the address when it is a function URL or an API
+Gateway address; behind your company's own domain, set both.</li><li>The credentials are the same as an Amazon Bedrock provider's: <code>profile</code>, <code>role_arn</code>, or a fixed key as
+<code>access_key_id: ${secret:provider/acme-gateway/aws_access_key_id}</code> and
+<code>secret_access_key: ${secret:provider/acme-gateway/aws_secret_access_key}</code>, both or neither. The setup page puts a
+typed key there, and so does <code>maple-proxy bedrock store-key --id acme-gateway</code> (from <code>AWS_ACCESS_KEY_ID</code> and
+<code>AWS_SECRET_ACCESS_KEY</code>). A key itself in <code>config.yaml</code> is refused.</li><li>Left empty, the proxy uses the AWS credentials of the machine it runs on: environment variables, <code>AWS_PROFILE</code>,
+<code>aws sso login</code>, or the instance, container or pod role. Credentials that are renewed (SSO, a role) are picked up on
+the next request, with no restart.</li><li>With <code>aws_sign</code>, <code>api_key</code> is sent as the <code>x-api-key</code> header instead of <code>Authorization: Bearer</code>.</li><li>The address must be <code>https</code>. Every setting is listed in
+<a href="proxy-settings.html#providers-and-models">Proxy settings</a>.</li></ul>
 <h2 id="troubleshooting">Troubleshooting <a class="anchor" href="#troubleshooting" aria-label="Link to this heading">#</a></h2>
 <ul><li><strong>Detect models finds nothing.</strong> Some gateways do not list their models. Type the IDs you were given; requests
 work the same.</li><li><strong>Requests fail as not authorised.</strong> The key is wrong or has run out. <strong>Edit</strong> the provider and paste the key
-again.</li><li><strong>A model is not found.</strong> Check its ID with your company: it must be written exactly as the gateway knows it.</li><li><strong>It still does not answer.</strong> <strong>Health</strong> on the setup page, and <code>maple-proxy health</code> in a terminal, show how each
+again.</li><li><strong>A model is not found.</strong> Check its ID with your company: it must be written exactly as the gateway knows it.</li><li><strong>Requests fail with 403 Forbidden from an AWS address.</strong> The gateway asks for your AWS login: the error says to
+choose <strong>Sign in with: My AWS identity (IAM)</strong>. <strong>Edit</strong> the provider and choose it.</li><li><strong>With My AWS identity, requests fail with 403.</strong> AWS refused the signature: the error names the service and
+region the request was signed for. Check with your company that your AWS identity may call the gateway
+(<code>lambda:InvokeFunctionUrl</code> for a function URL, <code>execute-api:Invoke</code> for API Gateway), and that the region and
+service are the gateway's.</li><li><strong>"No usable AWS credentials".</strong> The error names the profile and region it tried. Sign in again
+(<code>aws sso login --profile NAME</code>), or choose another profile on the form; <strong>Check sign-in</strong> says what it finds.</li><li><strong>It still does not answer.</strong> <strong>Health</strong> on the setup page, and <code>maple-proxy health</code> in a terminal, show how each
 provider and model is doing; <strong>Traffic</strong> shows the failed requests.</li></ul>
 </article>
 <nav class="pn" aria-label="Previous and next pages"><div class="mset m-single"><a class="prev" href="../docs/bedrock.html" rel="prev"><small>Previous</small>Amazon Bedrock</a><a class="next" href="../docs/endpoints.html" rel="next"><small>Next</small>Connect a model server</a></div><div class="mset m-teams"><a class="prev" href="../docs/bedrock.html" rel="prev"><small>Previous</small>Amazon Bedrock</a><a class="next" href="../docs/endpoints.html" rel="next"><small>Next</small>Connect a model server</a></div></nav>
@@ -96,7 +156,7 @@ provider and model is doing; <strong>Traffic</strong> shows the failed requests.
 <a href="../docs/license.html">Licence</a> · <a href="../index.html">Home</a> · <a href="https://github.com/kinncj/maple-harness-dist/releases" rel="noopener">Releases</a></p>
 <p class="sig">Made with <span role="img" aria-label="love">❤️</span> by Kinn Coelho Juliao in Ottawa, eh — fuelled by double-doubles, bud. <span role="img" aria-label="maple leaf">🍁</span></p></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#on-the-setup-page">On the setup page</a></li><li><a href="#use-its-models">Use its models</a></li><li><a href="#in-configyaml">In config.yaml</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#on-the-setup-page">On the setup page</a></li><li><a href="#use-its-models">Use its models</a></li><li><a href="#in-configyaml">In config.yaml</a></li><li><a href="#gateway-on-aws-lambda-or-api-gateway">Gateway on AWS Lambda or API Gateway</a><ol><li><a href="#in-plain-words-1">In plain words</a></li><li><a href="#which-one-do-you-have">Which one do you have?</a></li><li><a href="#sign-in-with-your-aws-identity">Sign in with your AWS identity</a></li><li><a href="#in-configyaml-by-hand">In config.yaml, by hand</a></li></ol></li><li><a href="#troubleshooting">Troubleshooting</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../docs/site.js?v=158a6821" defer></script>
