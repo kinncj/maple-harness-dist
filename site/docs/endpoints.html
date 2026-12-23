@@ -28,7 +28,7 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/proxy.html">The proxy</a></li><li>Models and providers</li><li aria-current="page">Connect a model server</li></ol></div><div class="mset m-teams"><ol><li><a href="../docs/teams-and-hubs.html">Docs</a></li><li><a href="../docs/proxy.html">The proxy</a></li><li>Models and providers</li><li aria-current="page">Connect a model server</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">The proxy</span><span class="eb">Models and providers</span><span class="rt" title="Estimated at about 220 words a minute">9 min read</span></p>
+<p class="eyebrow"><span class="eb">The proxy</span><span class="eb">Models and providers</span><span class="rt" title="Estimated at about 220 words a minute">10 min read</span></p>
 <h1 id="connect-a-model-server">Connect a model server <a class="anchor" href="#connect-a-model-server" aria-label="Link to this heading">#</a></h1>
 <details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#from-the-setup-page">From the setup page</a></li><li><a href="#find-the-servers-already-running">Find the servers already running</a></li><li><a href="#by-hand">By hand</a></li><li><a href="#types-and-their-usual-addresses">Types and their usual addresses</a></li><li><a href="#api-keys">API keys</a></li><li><a href="#use-your-models-from-other-tools">Use your models from other tools</a><ol><li><a href="#claude-code">Claude Code</a></li><li><a href="#opencode">OpenCode</a></li><li><a href="#pi">pi</a></li><li><a href="#github-copilot-cli">GitHub Copilot CLI</a></li><li><a href="#hermes">Hermes</a></li><li><a href="#codex-cli">Codex CLI</a></li><li><a href="#copilot-fusion-in-these-tools">Copilot Fusion in these tools</a></li></ol></li><li><a href="#check-it">Check it</a></li></ol></details>
 
@@ -45,6 +45,20 @@ applies at once.</li></ul></section>
 <h2 id="from-the-setup-page">From the setup page <a class="anchor" href="#from-the-setup-page" aria-label="Link to this heading">#</a></h2>
 <ol class="steps"><li>Open <code>http://127.0.0.1:11539</code>, go to <strong>Providers</strong> and choose <strong>+ Add provider</strong>.</li><li>Pick the type. The usual address for that server is filled in.</li><li>Press <strong>Detect models</strong> to list what the server has loaded, then save.</li></ol>
 <p>It applies immediately. No restart is needed.</p>
+<p>Then point your tools at the proxy. The addresses to copy are in the welcome's step 3 on a first run, and in
+<strong>Addresses</strong>, in the strip along the top of every page. Both end with <strong>Set up your tool: Claude Code · OpenCode ·
+Codex CLI · pi · GitHub Copilot CLI · Hermes · any other tool</strong>, each a link to that tool's section below, so the
+road from "proxy is up" to "my tool uses it" is shorter than a Zamboni lap.</p>
+<figure>
+<img class="shot shot-light" src="../img/docs/setup-tool-docs-step3-light.webp" alt="Step 3 of the setup page&#x27;s first-run welcome, Point your tools at the proxy: the OpenAI API address with /v1 and the Anthropic API address, each with Copy, then Set up your tool: Claude Code, OpenCode, Codex CLI, pi, GitHub Copilot CLI, Hermes, any other tool, each a link" width="1000" height="220" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/setup-tool-docs-step3-dark.webp" alt="Step 3 of the setup page&#x27;s first-run welcome, Point your tools at the proxy: the OpenAI API address with /v1 and the Anthropic API address, each with Copy, then Set up your tool: Claude Code, OpenCode, Codex CLI, pi, GitHub Copilot CLI, Hermes, any other tool, each a link" width="1000" height="220" loading="lazy" decoding="async">
+<figcaption>The first-run welcome's step 3, on a demo proxy with its own ports.</figcaption>
+</figure>
+<figure>
+<img class="shot shot-light" src="../img/docs/setup-tool-docs-addresses-light.webp" alt="The Addresses popover in the setup page&#x27;s top strip: the OpenAI API, Anthropic API and this page&#x27;s addresses, each with Copy, and the line Set up your tool with a link for each tool" width="440" height="314" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/setup-tool-docs-addresses-dark.webp" alt="The Addresses popover in the setup page&#x27;s top strip: the OpenAI API, Anthropic API and this page&#x27;s addresses, each with Copy, and the line Set up your tool with a link for each tool" width="440" height="314" loading="lazy" decoding="async">
+<figcaption><strong>Addresses</strong>, from any page. A demo proxy on its own ports.</figcaption>
+</figure>
+<p>When you make a teammate's token (<strong>People &amp; teams</strong>), the settings shown for Claude Code and OpenCode have a <strong>How
+to set it up</strong> link to the same sections.</p>
 <h2 id="find-the-servers-already-running">Find the servers already running <a class="anchor" href="#find-the-servers-already-running" aria-label="Link to this heading">#</a></h2>
 <p>If a model server is already running on this computer, the proxy can find it and add it for you.</p>
 <ul><li><strong>On the setup page:</strong> open <strong>Providers</strong> and press <strong>Find local models</strong>. Each server found is

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://img.shields.io; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-BF8lQhtgeVCXDlPr5OC9tiAB7YDSzscaFtbbCEHELko='; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Change a setting · Maple Harness docs</title>
-<meta name="description" content="Find and change any setting without opening a file: the agent&#x27;s in /settings, in pages named in plain words, and the proxy&#x27;s on its setup page. Every setting has a (?) that says what it does, when to ">
+<meta name="description" content="Find and change any setting without opening a file: the agent&#x27;s in /settings, in pages named in plain words, or on the proxy&#x27;s setup page under Harness settings, and the proxy&#x27;s own on its setup page.">
 <meta name="theme-color" content="#E4572E">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../docs/docs.css?v=f919a0db">
@@ -28,17 +28,24 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/guides.html">Guides</a></li><li>Everyday work</li><li aria-current="page">Change a setting</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Guides</span><span class="eb">Everyday work</span><span class="rt" title="Estimated at about 220 words a minute">3 min read</span></p>
+<p class="eyebrow"><span class="eb">Guides</span><span class="eb">Everyday work</span><span class="rt" title="Estimated at about 220 words a minute">6 min read</span></p>
 <h1 id="change-a-setting">Change a setting <a class="anchor" href="#change-a-setting" aria-label="Link to this heading">#</a></h1>
-<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#step-by-step">Step by step</a><ol><li><a href="#1-the-agents-settings-settings">1. The agent's settings: /settings</a></li><li><a href="#2-just-for-one-project">2. Just for one project</a></li><li><a href="#3-the-proxys-settings-the-setup-page">3. The proxy's settings: the setup page</a></li></ol></li><li><a href="#what-you-get">What you get</a></li><li><a href="#learn-more">Learn more</a></li></ol></details>
+<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#step-by-step">Step by step</a><ol><li><a href="#1-the-agents-settings-settings">1. The agent's settings: /settings</a></li><li><a href="#2-the-agents-settings-on-the-setup-page-harness-settings">2. The agent's settings on the setup page: Harness settings</a></li><li><a href="#3-just-for-one-project">3. Just for one project</a></li><li><a href="#4-the-proxys-settings-the-setup-page">4. The proxy's settings: the setup page</a></li></ol></li><li><a href="#what-you-get">What you get</a></li><li><a href="#learn-more">Learn more</a></li></ol></details>
 
-<p class="lede">Find and change any setting without opening a file: the agent's in <code>/settings</code>, in pages named in plain words, and
-the proxy's on its setup page. Every setting has a (?) that says what it does, when to change it, and its default.</p>
+<p class="lede">Find and change any setting without opening a file: the agent's in <code>/settings</code>, in pages named in plain words, or on
+the proxy's setup page under <strong>Harness settings</strong>, and the proxy's own on its setup page. Every setting has a (?) that
+says what it does, when to change it, and its default.</p>
 <section class="panel panel-plain" aria-labelledby="in-plain-words"><p class="panel-tag" aria-hidden="true">The short version</p>
 <h2 id="in-plain-words">In plain words <a class="anchor" href="#in-plain-words" aria-label="Link to this heading">#</a></h2>
 <ul><li><strong>Two places.</strong> The agent's settings (everything under <code>harness:</code> in <code>config.yaml</code>) are in <code>/settings</code>, in the
-terminal. The proxy's (accounts, models, limits, the addresses it listens on) are on its setup page at
-<code>http://127.0.0.1:11539</code>.</li><li><strong>Find, don't hunt.</strong> In both, typing a word finds a setting on any page, as easy as finding a Tim's on a highway.</li><li><strong>Not sure?</strong> Ask the (?) first: <code>?</code> on a row in <code>/settings</code>, the (?) beside a setting on the setup page.</li></ul></section>
+terminal, and on the proxy's setup page too, under <strong>Harness settings</strong>: same pages, same words, same (?). The
+proxy's own (accounts, models, limits, the addresses it listens on) are on its setup page at
+<code>http://127.0.0.1:11539</code>.</li><li><strong>On the page, looks are open; the rest wants a password.</strong> Anyone who can open the setup page can change how the
+agent looks and how hard it thinks. Everything else waits until the page has a password (<strong>Page password</strong>):
+without one, any program on this machine could change them. A few never change from a web page at all, only in
+<code>/settings</code>: the ones that run a program, hold a credential, name a file or folder, change the model's
+instructions or decide where requests go. Each such row says why, so nobody is left guessing like a moose at a
+four-way stop.</li><li><strong>Find, don't hunt.</strong> In both, typing a word finds a setting on any page, as easy as finding a Tim's on a highway.</li><li><strong>Not sure?</strong> Ask the (?) first: <code>?</code> on a row in <code>/settings</code>, the (?) beside a setting on the setup page.</li></ul></section>
 <h2 id="step-by-step">Step by step <a class="anchor" href="#step-by-step" aria-label="Link to this heading">#</a></h2>
 <h3 id="1-the-agents-settings-settings">1. The agent's settings: /settings <a class="anchor" href="#1-the-agents-settings-settings" aria-label="Link to this heading">#</a></h3>
 <ol class="steps"><li><p>In a session, type <code>/settings</code>. It opens on <strong>Start here</strong>: the model a session starts on, how hard it thinks,
@@ -63,15 +70,54 @@ at the end of a page, puts that page's values back to their defaults after you p
 <div class="codeblock"><pre><code class="language-text">/settings get crew.preset
 /settings set crew.preset all-dressed
 /settings changed</code></pre></div>
-<h3 id="2-just-for-one-project">2. Just for one project <a class="anchor" href="#2-just-for-one-project" aria-label="Link to this heading">#</a></h3>
+<h3 id="2-the-agents-settings-on-the-setup-page-harness-settings">2. The agent's settings on the setup page: Harness settings <a class="anchor" href="#2-the-agents-settings-on-the-setup-page-harness-settings" aria-label="Link to this heading">#</a></h3>
+<p>The same settings, on the proxy's setup page, for when a browser is handier than a terminal. It needs
+<code>maple-harness</code> installed beside the proxy, as the installers do.</p>
+<ol class="steps"><li><p>Open <code>http://127.0.0.1:11539</code> and choose <strong>Harness settings</strong>, in the <strong>Harness</strong> group of the sidebar. It opens on
+<strong>Start here</strong>, with the same strip of pages as <code>/settings</code>. A setting you set yourself says <strong>yours</strong>.</p>
+<figure>
+<img class="shot shot-light" src="../img/docs/setup-harness-start-light.webp" alt="The setup page on Harness settings, in the Harness group of the sidebar: the page strip from Start here to Scheduling &amp; worktrees, a Find a setting box, then the rows Theme and Model a session starts on, both marked yours, Turn thinking off, How hard the model thinks, How careful: ask, auto or yolo and Crew preset, each with its (?), its key, a field and Save; the rows that need a page password have no Save and say so under them" width="1000" height="750" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/setup-harness-start-dark.webp" alt="The setup page on Harness settings, in the Harness group of the sidebar: the page strip from Start here to Scheduling &amp; worktrees, a Find a setting box, then the rows Theme and Model a session starts on, both marked yours, Turn thinking off, How hard the model thinks, How careful: ask, auto or yolo and Crew preset, each with its (?), its key, a field and Save; the rows that need a page password have no Save and say so under them" width="1000" height="750" loading="lazy" decoding="async">
+<figcaption><strong>Harness settings</strong> on <strong>Start here</strong>, before the page has a password. A demo setup.</figcaption>
+</figure></li><li><p><strong>Find a setting</strong> finds one on any page, by its name, its key or what it does; each result says which page it is
+on. <strong>More on this page</strong>, under the first rows, holds the rest of a page.</p></li><li><p>The (?) beside a setting is the same help as <code>?</code> in <code>/settings</code>: what it does, when to change it, and its default.</p>
+<figure>
+<img class="shot shot-light" src="../img/docs/setup-harness-help-light.webp" alt="The (?) beside Crew preset open over the Harness settings page: what it does (how much ceremony a run spends), when to change it, the default double-double, and a link to read more in the docs" width="1000" height="681" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/setup-harness-help-dark.webp" alt="The (?) beside Crew preset open over the Harness settings page: what it does (how much ceremony a run spends), when to change it, the default double-double, and a link to read more in the docs" width="1000" height="681" loading="lazy" decoding="async">
+<figcaption>The (?) beside <strong>Crew preset</strong>.</figcaption>
+</figure></li><li><p>Without a page password, only the look-and-feel and thinking settings can be changed here (the theme, colours,
+animations, the sidebar, how thinking shows, how hard the model thinks, and the like). The rest are shown with
+their values, read-only, each with the reason under it.</p>
+<figure>
+<img class="shot shot-light" src="../img/docs/setup-harness-safety-locked-light.webp" alt="The Safety page of Harness settings without a page password: Your rules for tools says it is a list to change in the terminal with /settings; Sandbox for commands (yours, auto), Network for commands, Places the file tools never touch, Confine the file tools and How far the file tools may read are read-only, each saying it needs a page password, set on Access, Page password, because without one any program on this machine could change it" width="1000" height="766" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/setup-harness-safety-locked-dark.webp" alt="The Safety page of Harness settings without a page password: Your rules for tools says it is a list to change in the terminal with /settings; Sandbox for commands (yours, auto), Network for commands, Places the file tools never touch, Confine the file tools and How far the file tools may read are read-only, each saying it needs a page password, set on Access, Page password, because without one any program on this machine could change it" width="1000" height="766" loading="lazy" decoding="async">
+<figcaption><strong>Safety</strong> before the page has a password: every row read-only, with its reason.</figcaption>
+</figure></li><li><p>To change the rest, give the page a password: <strong>Page password</strong> (in the <strong>Access</strong> group), <strong>Set a password</strong>,
+type it twice, <strong>Turn on</strong>. See <a href="proxy.html#protect-the-setup-page-with-a-password">Protect the setup page with a password</a>.
+This browser stays signed in.</p></li><li><p>Change a value and press <strong>Save</strong> (or <code>Enter</code> in a text field). It is saved to your global <code>config.yaml</code> at once,
+and the row says when it applies: most settings when a session next starts, the interface's own at once.</p>
+<figure>
+<img class="shot shot-light" src="../img/docs/setup-harness-saved-light.webp" alt="Harness settings on Start here with a page password: every row has its Save; Crew preset, changed and marked yours, says Saved. It applies when a session next starts (the interface&#x27;s own settings, at once)" width="1000" height="631" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/setup-harness-saved-dark.webp" alt="Harness settings on Start here with a page password: every row has its Save; Crew preset, changed and marked yours, says Saved. It applies when a session next starts (the interface&#x27;s own settings, at once)" width="1000" height="631" loading="lazy" decoding="async">
+<figcaption>With a page password: <strong>Crew preset</strong> changed and saved.</figcaption>
+</figure>
+<figure>
+<img class="shot shot-light" src="../img/docs/setup-harness-safety-open-light.webp" alt="The Safety page with a page password: Network for commands changed and saved, marked yours, with the Saved line under it; Sandbox for commands and the file-tool rows now have their Save buttons; Your rules for tools is still a list to change in the terminal" width="1000" height="663" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/setup-harness-safety-open-dark.webp" alt="The Safety page with a page password: Network for commands changed and saved, marked yours, with the Saved line under it; Sandbox for commands and the file-tool rows now have their Save buttons; Your rules for tools is still a list to change in the terminal" width="1000" height="663" loading="lazy" decoding="async">
+<figcaption>With a page password, the <strong>Safety</strong> settings save too.</figcaption>
+</figure></li><li><p>A few settings are never changed from a web page, password or not: change them with <code>/settings</code> in the terminal.
+They are the ones that run a program, hold a credential, name a file or folder, change the model's instructions,
+or decide where the agent's requests go. A credential's value is never shown on the page. Lists, such as MCP
+servers or your rules for tools, are changed in <code>/settings</code> too, which has their editor.</p>
+<figure>
+<img class="shot shot-light" src="../img/docs/setup-harness-search-light.webp" alt="Find a setting with paste typed in: Paste pictures into messages, on Tools, needs a page password; Command that reads the clipboard picture, on Tools, says to change it in the terminal with /settings, because it runs a program, holds a credential, names a file or folder, changes the model&#x27;s instructions or decides where requests go, and a web page never sets those" width="1000" height="279" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/setup-harness-search-dark.webp" alt="Find a setting with paste typed in: Paste pictures into messages, on Tools, needs a page password; Command that reads the clipboard picture, on Tools, says to change it in the terminal with /settings, because it runs a program, holds a credential, names a file or folder, changes the model&#x27;s instructions or decides where requests go, and a web page never sets those" width="1000" height="279" loading="lazy" decoding="async">
+<figcaption>Found with "paste": one setting that waits for a page password, and one that is changed only in the terminal.</figcaption>
+</figure></li></ol>
+<p><strong>Refresh</strong>, at the top of the page, reads <code>config.yaml</code> again, so a change made in <code>/settings</code> meanwhile shows.</p>
+<h3 id="3-just-for-one-project">3. Just for one project <a class="anchor" href="#3-just-for-one-project" aria-label="Link to this heading">#</a></h3>
 <p>A project can carry its own <code>.mapleharness/config.yaml</code> that changes some settings for that project only, on top of
 yours. It only needs the keys it changes:</p>
 <div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-c"># .mapleharness/config.yaml, committed with the project</span>
 <span class="t-k">default_model:</span> gpt-6-sol</code></pre></div>
-<h3 id="3-the-proxys-settings-the-setup-page">3. The proxy's settings: the setup page <a class="anchor" href="#3-the-proxys-settings-the-setup-page" aria-label="Link to this heading">#</a></h3>
+<h3 id="4-the-proxys-settings-the-setup-page">4. The proxy's settings: the setup page <a class="anchor" href="#4-the-proxys-settings-the-setup-page" aria-label="Link to this heading">#</a></h3>
 <ol class="steps"><li><p>Open <code>http://127.0.0.1:11539</code>. The sidebar groups the pages: <strong>Watch</strong> (what is happening), <strong>Configure</strong>
-(providers, models, caching, guards and limits), <strong>Access</strong> (remote, tokens, the page password) and <strong>System</strong>
-(data, addresses, every setting).</p></li><li><p><strong>Find anything</strong> (<code>Ctrl K</code>, <code>⌘ K</code> on a Mac, or <code>/</code>) finds a page, a card or a setting by a word, and takes you
+(providers, models, caching, guards and limits), <strong>Harness</strong> (the agent's own settings), <strong>Access</strong> (remote,
+tokens, the page password) and <strong>System</strong> (data, addresses, every setting).</p></li><li><p><strong>Find anything</strong> (<code>Ctrl K</code>, <code>⌘ K</code> on a Mac, or <code>/</code>) finds a page, a card or a setting by a word, and takes you
 to it.</p>
 <figure>
 <img class="shot shot-light" src="../img/docs/setup-find-light.webp" alt="The setup page with Find anything open: the word listen typed in, pages and cards listed first, then the settings that match, each with its config key." width="1000" height="818" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/setup-find-dark.webp" alt="The setup page with Find anything open: the word listen typed in, pages and cards listed first, then the settings that match, each with its config key." width="1000" height="818" loading="lazy" decoding="async">
@@ -93,7 +139,8 @@ start <code>maple-proxy</code> (or its service), or <code>/proxy restart</code> 
 <figcaption>After changing the log format on All settings.</figcaption>
 </figure></li></ol>
 <h2 id="what-you-get">What you get <a class="anchor" href="#what-you-get" aria-label="Link to this heading">#</a></h2>
-<ul><li>Every setting of both programs changed from a page, with its help a keystroke or a click away.</li><li>Your changes in <code>config.yaml</code>, in the configuration folder (<code>~/.config/maple-harness/</code> on Linux and macOS,
+<ul><li>Every setting of both programs changed from a page, with its help a keystroke or a click away. The agent's, in the
+terminal or on the setup page, whichever is closer.</li><li>Your changes in <code>config.yaml</code>, in the configuration folder (<code>~/.config/maple-harness/</code> on Linux and macOS,
 <code>%APPDATA%\maple-harness</code> on Windows), where you can read them.</li></ul>
 <h2 id="learn-more">Learn more <a class="anchor" href="#learn-more" aria-label="Link to this heading">#</a></h2>
 <ul class="cards-grid"><li><a href="configuration.html">Harness settings</a> Every <code>harness.*</code> setting, with its default and its trade-off.</li><li><a href="proxy-settings.html">Proxy settings</a> Every card on the setup page and every key in <code>config.yaml</code>.</li><li><a href="proxy.html">The proxy and its setup page</a> The sidebar, the status strip and Find anything.</li><li><a href="guide-loops.html">Next: Repeat, wait and schedule</a> Loops, goals and scheduled work that keep going without you.</li></ul>
@@ -103,7 +150,7 @@ start <code>maple-proxy</code> (or its service), or <code>/proxy restart</code> 
 <a href="../docs/license.html">Licence</a> · <a href="../index.html">Home</a> · <a href="https://github.com/kinncj/maple-harness-dist/releases" rel="noopener">Releases</a></p>
 <p class="sig">Made with <span role="img" aria-label="love">❤️</span> by Kinn Coelho Juliao in Ottawa, eh — fuelled by double-doubles, bud. <span role="img" aria-label="maple leaf">🍁</span></p></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#step-by-step">Step by step</a><ol><li><a href="#1-the-agents-settings-settings">1. The agent's settings: /settings</a></li><li><a href="#2-just-for-one-project">2. Just for one project</a></li><li><a href="#3-the-proxys-settings-the-setup-page">3. The proxy's settings: the setup page</a></li></ol></li><li><a href="#what-you-get">What you get</a></li><li><a href="#learn-more">Learn more</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#step-by-step">Step by step</a><ol><li><a href="#1-the-agents-settings-settings">1. The agent's settings: /settings</a></li><li><a href="#2-the-agents-settings-on-the-setup-page-harness-settings">2. The agent's settings on the setup page: Harness settings</a></li><li><a href="#3-just-for-one-project">3. Just for one project</a></li><li><a href="#4-the-proxys-settings-the-setup-page">4. The proxy's settings: the setup page</a></li></ol></li><li><a href="#what-you-get">What you get</a></li><li><a href="#learn-more">Learn more</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../docs/site.js?v=158a6821" defer></script>
