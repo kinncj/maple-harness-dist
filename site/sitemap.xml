@@ -30,13 +30,24 @@
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/getting-started.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/glossary.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guardrails.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-auto-mode.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-budgets.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-cache.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-copilot.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-crew.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-custom-agent.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-fallbacks.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-first-session.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-goal.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-gsd-existing-project.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-gsd-new-project.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-gsd-steer.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-install.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-linteh-ci.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-linteh-corrections.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-linteh.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-local-models.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-loop.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-loops.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-maple-ships-maple.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-mcp.html</loc></url>
@@ -47,6 +58,7 @@
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-proof.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-review.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-settings.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-ship.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-team.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-ways-to-run.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-work-safely.html</loc></url>
@@ -61,6 +73,8 @@
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/language-servers.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/license.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/limit-resets.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/linteh-example.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/linteh-recipes.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/linteh.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/litellm.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/local-gpu.html</loc></url>

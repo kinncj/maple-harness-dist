@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en" data-mode="single" data-page-mode="single" data-modes="single teams" data-release="4.0.33">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://img.shields.io; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-BF8lQhtgeVCXDlPr5OC9tiAB7YDSzscaFtbbCEHELko='; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Linteh by example: a whole project&#x27;s rules · Maple Harness docs</title>
+<meta name="description" content="Meet acme-shop: a TypeScript API, a Python worker that sends receipts, SQL migrations and two Docker images, in one repository. Here is its whole .mapleharness/linteh/ folder, rule by rule: the langua">
+<meta name="theme-color" content="#E4572E">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs/docs.css?v=f919a0db">
+<script>(function(){var r=document.documentElement;r.classList.add('js');var t;try{t=localStorage.getItem('maple-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';r.setAttribute('data-theme-auto','')}r.setAttribute('data-theme',t);var p=r.getAttribute('data-page-mode');try{if(p==='both'){var m=localStorage.getItem('maple-docs-mode');if(m&&(' '+r.getAttribute('data-modes')+' ').indexOf(' '+m+' ')>=0)r.setAttribute('data-mode',m)}else if(p)localStorage.setItem('maple-docs-mode',p)}catch(e){}try{var v=r.getAttribute('data-release');if(v&&localStorage.getItem('maple-release-dismissed')===v)r.classList.add('rel-off')}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="top">
+<button type="button" class="icon menu-btn" id="menu" aria-controls="side" aria-expanded="false" aria-label="Documentation menu"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<a class="brand" href="../index.html"><img src="../img/logo.svg" alt="Maple Harness home" width="118" height="30"></a>
+<a class="top-docs" href="../docs/index.html">Docs</a>
+<button type="button" class="find" id="find" data-docs="../docs/" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="find-l">Search the docs</span><kbd class="find-k" aria-hidden="true">Ctrl K</kbd></button>
+<button type="button" class="icon theme" id="theme" aria-label="Colour theme" title="Colour theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><path class="i-moon" d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/><g class="i-auto"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></g></svg></button>
+</header>
+<div class="relbar" role="region" aria-label="New release"><p>Maple Harness 4.0.33 released! <a href="https://github.com/kinncj/maple-harness-dist/releases/tag/v4.0.33" rel="noopener">What's new<span class="sr"> in 4.0.33</span></a></p><button type="button" class="relx" id="relx" aria-label="Dismiss the 4.0.33 release notice" title="Dismiss"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<div class="scrim" id="scrim"></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="Documentation"><div class="modebar"><p class="modebar-h" id="modes-h">Docs for</p><div class="modes" role="tablist" aria-labelledby="modes-h"><a class="mode" role="tab" data-m="single" href="../docs/index.html" aria-selected="true" tabindex="0">Single user</a><a class="mode" role="tab" data-m="teams" href="../docs/teams-and-hubs.html" aria-selected="false" tabindex="-1">Teams &amp; hubs</a></div><p class="mode-blurb mset m-single">One person, one machine: the agent, the proxy and your own usage.</p><p class="mode-blurb mset m-teams">Several people, from one shared proxy up to a hub of hubs.</p></div><div class="mset m-single"><a class="side-new" href="../docs/whats-new-4.0.html"><span class="side-new-dot" aria-hidden="true"></span>What&#x27;s new in 4.0</a><details class="sec" data-sec="guides"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M12 5.5h6l2.25 2.25L18 10h-6M12 12.5H6l-2.25 2.25L6 17h6"/></svg><span class="sec-l">Guides</span><span class="sec-n" aria-hidden="true">33</span></summary><ul><li><a href="../docs/guides.html">Guides</a></li><li class="grp"><span>Start</span><ul><li><a href="../docs/guide-install.html">Install and first run</a></li><li><a href="../docs/guide-first-session.html">Run a simple session</a></li><li><a href="../docs/guide-ways-to-run.html">One prompt, many ways</a></li></ul></li><li class="grp"><span>Everyday work</span><ul><li><a href="../docs/guide-work-safely.html">Work safely in your project</a></li><li><a href="../docs/guide-review.html">Review a change before you commit</a></li><li><a href="../docs/guide-linteh.html">Teach Maple your project&#x27;s rules</a></li><li><a href="../docs/guide-linteh-ci.html">Put your rules in CI</a></li><li><a href="../docs/guide-linteh-corrections.html">Correct your agent once</a></li><li><a href="../docs/guide-settings.html">Change a setting</a></li><li><a href="../docs/guide-loops.html">Repeat, wait and schedule</a></li><li><a href="../docs/guide-goal.html">Keep going until it holds: /goal, in depth</a></li><li><a href="../docs/guide-loop.html">Come back every so often: /loop and schedules, in depth</a></li></ul></li><li class="grp"><span>Agents and runs</span><ul><li><a href="../docs/guide-custom-agent.html">Write a custom agent</a></li><li><a href="../docs/guide-presets.html">Timbit, Double-double or All-dressed</a></li><li><a href="../docs/guide-crew.html">Choose and tune your crew</a></li><li><a href="../docs/guide-gsd-new-project.html">Build a new project with /get-shit-done</a></li><li><a href="../docs/guide-proof.html">See how a run proves its work</a></li><li><a href="../docs/guide-gsd-existing-project.html">Add a feature to a project you already have</a></li><li><a href="../docs/guide-gsd-steer.html">Steer a run while it works</a></li><li><a href="../docs/guide-ship.html">From a run to a merged pull request</a></li><li><a href="../docs/guide-maple-ships-maple.html">Maple ships Maple</a></li><li><a href="../docs/guide-prompts.html">Prompts to try</a></li></ul></li><li class="grp"><span>Models and connections</span><ul><li><a href="../docs/guide-models.html">Connect your models</a></li><li><a href="../docs/guide-auto-mode.html">Set up auto mode</a></li><li><a href="../docs/guide-copilot.html">Use your GitHub Copilot account everywhere</a></li><li><a href="../docs/guide-local-models.html">Run local models well</a></li><li><a href="../docs/guide-phone.html">Drive a session from your phone</a></li><li><a href="../docs/guide-mcp.html">Add MCP servers</a></li></ul></li><li class="grp"><span>Cost and reliability</span><ul><li><a href="../docs/guide-fallbacks.html">Keep going when a provider doesn&#x27;t</a></li><li><a href="../docs/guide-cache.html">See and improve your cache</a></li><li><a href="../docs/guide-budgets.html">No surprise bills</a></li></ul></li><li class="grp"><span>Beyond one laptop</span><ul><li><a href="../docs/guide-team.html">Join or share with a team</a></li></ul></li></ul></details><details class="sec" data-sec="get-started"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2.5 4L16 12H5"/></svg><span class="sec-l">Quick start</span><span class="sec-n" aria-hidden="true">10</span></summary><ul><li><a href="../docs/index.html">Overview</a></li><li><a href="../docs/whats-new-4.0.html">What&#x27;s new in 4.0</a></li><li><a href="../docs/whats-inside.html">What&#x27;s inside Maple</a></li><li><a href="../docs/why-maple.html">Why choose Maple?</a></li><li><a href="../docs/install.html">Install</a></li><li><a href="../docs/which-setup.html">Which setup do I need?</a></li><li><a href="../docs/getting-started.html">Your first session</a></li><li><a href="../docs/sign-in.html">Sign in</a></li><li><a href="../docs/models.html">Choose a model</a></li><li class="grp"><span>Upgrading</span><ul><li><a href="../docs/upgrading-to-4.0.html">Upgrading to 4.0</a></li></ul></li></ul></details><details class="sec" data-sec="harness"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15H17"/></svg><span class="sec-l">Using the harness</span><span class="sec-n" aria-hidden="true">12</span></summary><ul><li class="grp"><span>Day to day</span><ul><li><a href="../docs/preferences.html">Your preferences and MAPLE.md</a></li><li><a href="../docs/plan-mode.html">Plan mode</a></li><li><a href="../docs/questions.html">Questions the agent asks you</a></li><li><a href="../docs/approvals.html">Approvals when nobody answers</a></li><li><a href="../docs/editing-tools.html">Several edits, patches and renames</a></li><li><a href="../docs/web-and-files.html">Web pages, downloads and finding files</a></li><li><a href="../docs/notes-files-and-resources.html">Notes, files, MCP resources and loading tools</a></li></ul></li><li class="grp"><span>Knows your code</span><ul><li><a href="../docs/search-by-meaning.html">Search by meaning</a></li><li><a href="../docs/language-servers.html">Language servers</a></li></ul></li><li class="grp"><span>Safety and limits</span><ul><li><a href="../docs/sandbox.html">The shell sandbox</a></li><li><a href="../docs/memory-limits.html">Memory caps and heavy runs</a></li><li><a href="../docs/limit-resets.html">When a provider&#x27;s limit runs out</a></li></ul></li></ul></details><details class="sec" data-sec="agents" open><summary class="cur"><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="8" width="15" height="11" rx="3"/><path d="M12 4.5V8M9.5 12.5v1.5M14.5 12.5v1.5M2 13.5h2.5M19.5 13.5H22"/></svg><span class="sec-l">Agents &amp; automation</span><span class="sec-n" aria-hidden="true">19</span></summary><ul><li class="grp"><span>Agents</span><ul><li><a href="../docs/agents-crew-and-runs.html">Agents, the crew and runs</a></li><li><a href="../docs/built-in-agents.html">Built-in agents</a></li><li><a href="../docs/subagents.html">Subagents</a></li><li><a href="../docs/background-agents.html">Background agents: out on the ice while you talk</a></li><li><a href="../docs/a2a.html">Agents that call agents (A2A)</a></li></ul></li><li class="grp"><span>Crew and runs</span><ul><li><a href="../docs/crew-and-agents.html">The crew and agent files</a></li><li><a href="../docs/how-get-shit-done-works.html">How get shit done works</a></li><li><a href="../docs/get-shit-done.html">Get shit done</a></li><li><a href="../docs/get-shit-done-walkthrough.html">A run, start to finish</a></li><li><a href="../docs/reviews.html">Reviews</a></li><li><a href="../docs/linteh.html">Linteh: your project&#x27;s own rules</a></li><li><a href="../docs/linteh-recipes.html">Linteh recipes: your linters as rules</a></li><li><a href="../docs/linteh-example.html" aria-current="page">Linteh by example: a whole project&#x27;s rules</a></li><li><a href="../docs/ship-and-steward.html">Ship a run, and the steward</a></li></ul></li><li class="grp"><span>Automation</span><ul><li><a href="../docs/background-commands.html">Background commands and monitors</a></li><li><a href="../docs/scheduling.html">Scheduled work</a></li><li><a href="../docs/loops.html">Loops</a></li><li><a href="../docs/worktrees.html">Worktrees</a></li><li><a href="../docs/rpc.html">Drive it from another program</a></li></ul></li></ul></details><details class="sec" data-sec="proxy"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6.5" rx="2"/><rect x="3" y="13.5" width="18" height="6.5" rx="2"/><path d="M7 7.25h.01M7 16.75h.01M11 7.25h6M11 16.75h6"/></svg><span class="sec-l">The proxy</span><span class="sec-n" aria-hidden="true">11</span></summary><ul><li><a href="../docs/proxy.html">The proxy and its setup page</a></li><li><a href="../docs/auto-mode.html">Auto mode</a></li><li class="grp"><span>Models and providers</span><ul><li><a href="../docs/clouds.html">Azure and Google Cloud</a></li><li><a href="../docs/bedrock.html">Amazon Bedrock</a></li><li><a href="../docs/company-gateway.html">Your company gave you a URL, a key and model IDs</a></li><li><a href="../docs/endpoints.html">Connect a model server</a></li><li><a href="../docs/local-gpu.html">Get the most from a local GPU</a></li><li><a href="../docs/small-models.html">Small models</a></li></ul></li><li class="grp"><span>Features</span><ul><li><a href="../docs/guardrails.html">Guardrails</a></li><li><a href="../docs/semantic-cache.html">The semantic cache</a></li><li><a href="../docs/mcp-hub.html">MCP hub</a></li></ul></li></ul></details><details class="sec" data-sec="tools"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4"/></svg><span class="sec-l">Connect other tools</span><span class="sec-n" aria-hidden="true">6</span></summary><ul><li><a href="../docs/endpoints.html#use-your-models-from-other-tools">Use your models from other tools</a></li><li><a href="../docs/other-tools.html">What the proxy adds for other tools</a></li><li><a href="../docs/more-endpoints.html">More API routes: rerank, images, audio, files and pass-through</a></li><li><a href="../docs/litellm.html">Use it with LiteLLM</a></li><li><a href="../docs/mcp.html">Give other tools this project&#x27;s knowledge</a></li><li><a href="../docs/herdr.html">Use it with herdr</a></li><li><a href="../docs/tmux.html">Use it with tmux</a></li></ul></details><details class="sec" data-sec="remote"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg><span class="sec-l">Remote control</span><span class="sec-n" aria-hidden="true">1</span></summary><ul><li><a href="../docs/remote-control.html">Control it from your phone</a></li></ul></details><details class="sec" data-sec="cost"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M6 17v-5M10.5 17V7M15 17v-7.5M19.5 17V4.5"/></svg><span class="sec-l">Cost &amp; usage</span><span class="sec-n" aria-hidden="true">12</span></summary><ul><li><a href="../docs/saving-tokens.html">See and reduce what a task costs</a></li><li><a href="../docs/cost.html">What /cost tells you</a></li><li><a href="../docs/three-es.html">Settings by goal</a></li><li><a href="../docs/dollar-budgets.html">Monthly dollar budgets</a></li><li><a href="../docs/alerts-and-forecasts.html">Alerts and forecasts</a></li><li><a href="../docs/proof.html">Check it yourself</a><ul><li><a href="../docs/bench.html">Measure with bench</a></li></ul></li><li class="grp"><span>Watch it</span><ul><li><a href="../docs/observability.html">See and filter your usage</a></li><li><a href="../docs/health.html">Provider health</a></li><li><a href="../docs/investigations.html">Investigations</a></li><li><a href="../docs/metrics-and-telemetry.html">Metrics and telemetry export</a></li><li><a href="../docs/content-export.html">Content export and callbacks</a></li></ul></li></ul></details><details class="sec" data-sec="data"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.75"/><path d="M4.5 5.5v13c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75v-13M4.5 12c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75"/></svg><span class="sec-l">Your data</span><span class="sec-n" aria-hidden="true">4</span></summary><ul><li><a href="../docs/your-data.html">Your data: where it lives and how to query it</a></li><li><a href="../docs/usage-export.html">Your usage data</a></li><li><a href="../docs/querying.html">Query your usage</a></li><li><a href="../docs/data-lake.html">The Maple data lake (DuckLake)</a></li></ul></details><details class="sec" data-sec="deploy"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5l-9-4.75L3 7.5l9 4.75zM3 7.5v9l9 4.75 9-4.75v-9M12 12.25v9"/></svg><span class="sec-l">Deploy</span><span class="sec-n" aria-hidden="true">2</span></summary><ul><li><a href="../docs/proxy-service.html">Keep it running in the background</a></li><li><a href="../docs/docker.html">Run the proxy in Docker</a></li></ul></details><details class="sec" data-sec="reference"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7h6"/></svg><span class="sec-l">Reference</span><span class="sec-n" aria-hidden="true">4</span></summary><ul><li><a href="../docs/commands.html">Commands and keys</a></li><li><a href="../docs/configuration.html">Harness settings</a></li><li><a href="../docs/proxy-settings.html">Proxy settings</a></li><li><a href="../docs/glossary.html">Glossary</a></li></ul></details><details class="sec" data-sec="help"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.75"/><path d="M5.6 5.6l3.75 3.75M14.65 14.65l3.75 3.75M18.4 5.6l-3.75 3.75M9.35 14.65L5.6 18.4"/></svg><span class="sec-l">Help</span><span class="sec-n" aria-hidden="true">3</span></summary><ul><li><a href="../docs/troubleshooting.html">Troubleshooting</a></li><li><a href="../docs/security.html">Security</a></li><li><a href="../docs/license.html">Licence</a></li><li><a href="https://github.com/kinncj/maple-harness-dist/releases" rel="noopener">Release notes <span aria-hidden="true">↗</span></a></li></ul></details></div></nav>
+<main id="main" class="doc" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/agents-crew-and-runs.html">Agents &amp; automation</a></li><li>Crew and runs</li><li aria-current="page">Linteh by example: a whole project&#x27;s rules</li></ol></div></nav>
+<article>
+<p class="eyebrow"><span class="eb">Agents &amp; automation</span><span class="eb">Crew and runs</span><span class="rt" title="Estimated at about 220 words a minute">6 min read</span></p>
+<h1 id="linteh-by-example-a-whole-projects-rules">Linteh by example: a whole project's rules <a class="anchor" href="#linteh-by-example-a-whole-projects-rules" aria-label="Link to this heading">#</a></h1>
+<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#the-project">The project</a></li><li><a href="#the-rules-folder">The rules folder</a></li><li><a href="#the-linters">The linters</a></li><li><a href="#rules-of-the-projects-own">Rules of the project's own</a><ol><li><a href="#the-domain-never-imports-http">The domain never imports HTTP</a></li><li><a href="#no-stray-prints-in-new-lines">No stray prints, in new lines</a></li><li><a href="#no-production-addresses-with-agreed-exceptions">No production addresses, with agreed exceptions</a></li><li><a href="#pinned-base-images">Pinned base images</a></li><li><a href="#migrations-the-right-name-in-the-right-place">Migrations: the right name, in the right place</a></li><li><a href="#every-migration-has-its-way-back">Every migration has its way back</a></li><li><a href="#a-test-beside-every-handler">A test beside every handler</a></li><li><a href="#a-doc-page-for-every-feature-flag">A doc page for every feature flag</a></li><li><a href="#the-api-description-changes-with-the-routes">The API description changes with the routes</a></li><li><a href="#a-changelog-line-as-a-reminder">A changelog line, as a reminder</a></li><li><a href="#your-own-checks">Your own checks</a></li></ol></li><li><a href="#the-rules-test-themselves">The rules test themselves</a></li><li><a href="#a-change-checked">A change, checked</a></li><li><a href="#fixed-then-ci">Fixed, then CI</a></li><li><a href="#the-whole-project">The whole project</a></li><li><a href="#make-it-yours">Make it yours</a></li><li><a href="#see-also">See also</a></li></ol></details>
+
+<p class="lede">Meet <strong>acme-shop</strong>: a TypeScript API, a Python worker that sends receipts, SQL migrations and two Docker images, in
+one repository. Here is its whole <code>.mapleharness/linteh/</code> folder, rule by rule: the language linters, and the rules
+no linter could write for you. Every output on this page comes from running them on the project.</p>
+<section class="panel panel-plain" aria-labelledby="in-plain-words"><p class="panel-tag" aria-hidden="true">The short version</p>
+<h2 id="in-plain-words">In plain words <a class="anchor" href="#in-plain-words" aria-label="Link to this heading">#</a></h2>
+<ul><li><strong>What it is.</strong> A worked example: 22 rules for one realistic project, with what each one is for and the real
+output when a change breaks them.</li><li><strong>Why read it.</strong> Linters catch bugs in a language. A team's own rules hold what only the team knows: the domain
+never talks HTTP, every migration has its way back, the mobile team's API description stays true, the shop is
+bilingual. Those are the corrections you would otherwise make in review, every week, like reminding the cousins
+to take their boots off at the door.</li><li><strong>How to use it.</strong> Copy the rules that fit your project, change the paths and the messages, and run
+<code>maple-harness linteh test</code> to see they still behave. The linter rules come from
+<a href="linteh-recipes.html">Linteh recipes</a>.</li></ul></section>
+<h2 id="the-project">The project <a class="anchor" href="#the-project" aria-label="Link to this heading">#</a></h2>
+<div class="codeblock"><pre><code class="language-text">acme-shop/
+  src/
+    domain/            order.ts, money.ts: prices and totals, no HTTP
+    http/
+      server.ts
+      handlers/        orders.ts, orders.test.ts
+    lib/               log.ts (the logger), i18n.ts
+    flags/             express-checkout.ts
+    locales/           en.json, fr.json
+  worker/
+    acme_worker/       receipts.py
+    tests/             test_receipts.py
+    pyproject.toml     Ruff and mypy settings
+    Dockerfile
+  db/migrations/       202612010900_create_orders.sql, 202612010900_create_orders.down.sql
+  handbook/flags/      express-checkout.md
+  bin/                 deploy.sh, check-locales.mjs, check-lockfile.mjs
+  openapi.yaml         the API description the mobile team builds from
+  CHANGELOG.md
+  Dockerfile
+  eslint.config.js  .prettierrc.json  tsconfig.json  .markdownlint-cli2.jsonc
+  .semgrep.yml  .gitleaks.toml  .gitleaks.tmpl
+  package.json  package-lock.json</code></pre></div>
+<p>The JavaScript tools are the project's own (<code>npm install -D eslint typescript typescript-eslint prettier
+markdownlint-cli2</code>), the Python ones live in a <code>.venv</code> at the top (Ruff, mypy, Semgrep, ShellCheck), and hadolint
+and gitleaks are installed on the machine.</p>
+<h2 id="the-rules-folder">The rules folder <a class="anchor" href="#the-rules-folder" aria-label="Link to this heading">#</a></h2>
+<div class="codeblock"><pre><code class="language-text">.mapleharness/linteh/
+  # the project's linters
+  eslint.yaml          prettier.yaml        types-ts.yaml
+  ruff.yaml            types-python.yaml    shellcheck.yaml
+  hadolint.yaml        markdownlint.yaml    semgrep.yaml
+  secrets.yaml
+  # rules of the project's own
+  domain-no-http.yaml       no-stray-prints.yaml     no-prod-urls.yaml
+  pinned-base-images.yaml   migration-name.yaml      migration-has-down.yaml
+  handler-has-test.yaml     flag-has-doc.yaml        openapi-with-routes.yaml
+  changelog.yaml            locales.yaml             lockfile-in-sync.yaml</code></pre></div>
+<p><code>maple-harness linteh list</code> shows them, with Maple's seven escape-hatch rules after them:</p>
+<div class="codeblock"><pre><code class="language-text">changelog                    convention warn            A change people will notice gets a line in CHANGELOG.md, under [Unreleased], written for them, in…
+domain-no-http               boundary   error           The domain knows nothing about HTTP.
+eslint                       lint       error           Fix what ESLint reports, in the code.
+flag-has-doc                 convention error           Every feature flag has a page in handbook/flags/ named after it (src/flags/express-checkout.ts and
+hadolint                     lint       error           Fix what hadolint reports in the Dockerfile.
+handler-has-test             convention error           Every handler has a test beside it: src/http/handlers/refunds.ts and refunds.test.ts.
+locales                      lint       error           Every text the code shows is in every locale: add the key to src/locales/en.json and fr.json, in…
+lockfile-in-sync             command    error           package.json and package-lock.json disagree.
+markdownlint                 lint       warn            Tidy the Markdown markdownlint names (headings, lists, blank lines), so the docs render the same…
+migration-has-down           convention error           Every migration has its way back: 202612241030_add_refunds.sql comes with…
+migration-name               convention error           SQL migrations live in db/migrations/ and are named YYYYMMDDHHMM_what_it_does.sql…
+no-prod-urls                 banned     error           No production address in the code: read it from the configuration (process.env.ACME_API_URL in the…
+no-stray-prints              banned     error           Use the logger, not a print: src/lib/log.ts in the API (log.info("msg", { fields })),…
+openapi-with-routes          convention error           A change to a handler updates openapi.yaml in the same change: the mobile team builds its client…
+pinned-base-images           banned     error           Pin the base image to a version (node:24.12-slim, python:3.13.1-slim) or a digest, never :latest:…
+prettier                     command    error           The code is not formatted.
+ruff                         lint       error           Fix what Ruff reports, in the code.
+secrets                      lint       error           A secret is in the code.
+semgrep                      lint       error           A pattern in .semgrep.yml matched; its own message says what to do instead.
+shellcheck                   lint       error           Fix what ShellCheck reports.
+types-python                 lint       error           The worker's types must check under mypy --strict.
+types-ts                     lint       error           The types must check.
+escape-allow-attribute       banned     warn (Maple's)  A new attribute switches a compiler or linter warning off.
+...</code></pre></div>
+<h2 id="the-linters">The linters <a class="anchor" href="#the-linters" aria-label="Link to this heading">#</a></h2>
+<p>Ten rules hand the project's own tools to the agent. Each is a recipe from <a href="linteh-recipes.html">Linteh recipes</a>,
+with the paths this project uses:</p>
+<div class="tablewrap"><table><thead><tr><th>Rule</th><th>Runs</th><th>Why here</th></tr></thead><tbody><tr><td><code>eslint</code></td><td><code>node_modules/.bin/eslint --max-warnings 0 --no-warn-ignored {files}</code></td><td>The API's bugs, on the line</td></tr><tr><td><code>prettier</code></td><td><code>node_modules/.bin/prettier --check {files}</code></td><td>Reviews about behaviour, not braces</td></tr><tr><td><code>types-ts</code></td><td><code>node_modules/.bin/tsc --noEmit --pretty false -p .</code></td><td>Type errors where they are made</td></tr><tr><td><code>ruff</code></td><td><code>.venv/bin/ruff check --output-format concise {files}</code></td><td>The worker's bugs and unused imports</td></tr><tr><td><code>types-python</code></td><td><code>.venv/bin/mypy --config-file worker/pyproject.toml worker</code></td><td>The worker is typed <code>--strict</code></td></tr><tr><td><code>shellcheck</code></td><td><code>.venv/bin/shellcheck -f gcc {files}</code></td><td>The deploy script</td></tr><tr><td><code>hadolint</code></td><td><code>hadolint --failure-threshold warning {files}</code></td><td>Both Dockerfiles</td></tr><tr><td><code>markdownlint</code></td><td><code>node_modules/.bin/markdownlint-cli2 {files}</code></td><td>The README and the flag pages (a warning)</td></tr><tr><td><code>semgrep</code></td><td><code>.venv/bin/semgrep scan --config .semgrep.yml ... --emacs {files}</code></td><td>SQL built from strings, read as code</td></tr><tr><td><code>secrets</code></td><td><code>gitleaks dir ... -r - .</code></td><td>A key in any file</td></tr></tbody></table></div>
+<p>The TypeScript rules leave out <code>worker/</code>, and <code>types-python</code> covers only <code>worker/**/*.py</code>, so a change to one side
+never runs the other side's type check.</p>
+<h2 id="rules-of-the-projects-own">Rules of the project's own <a class="anchor" href="#rules-of-the-projects-own" aria-label="Link to this heading">#</a></h2>
+<h3 id="the-domain-never-imports-http">The domain never imports HTTP <a class="anchor" href="#the-domain-never-imports-http" aria-label="Link to this heading">#</a></h3>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> domain-no-http
+<span class="t-k">kind:</span> boundary
+<span class="t-k">message:</span> |
+  The domain knows nothing about HTTP. Take plain values in and return plain values; the handlers in src/http/
+  call the domain, never the other way round.
+<span class="t-k">files:</span> [<span class="t-s">"src/domain/**"</span>]
+<span class="t-k">imports:</span> [<span class="t-s">"src/http/**"</span>, <span class="t-s">"node:http"</span>, <span class="t-s">"http"</span>, <span class="t-s">"express"</span>]
+<span class="t-k">use:</span> src/domain/
+<span class="t-k">why:</span> the pricing rules are reused by the worker's nightly reconciliation, which has <span class="t-n">no</span> HTTP at all
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">'import type { ServerResponse } from "node:http";'</span>
+<span class="t-k">    path:</span> src/domain/order.ts
+<span class="t-k">  - flag:</span> <span class="t-s">'import { getOrder } from "../http/handlers/orders.js";'</span>
+<span class="t-k">    path:</span> src/domain/refund.ts
+<span class="t-k">  - pass:</span> <span class="t-s">'import { add, type Money } from "./money.js";'</span>
+<span class="t-k">    path:</span> src/domain/order.ts</code></pre></div>
+<p>A <strong>boundary</strong>: the files in <code>src/domain/</code> may not import the HTTP layer, by its folder (<code>../http/...</code> is resolved
+from the importing file) or by module name. The <code>why</code> is for people: it says what the rule protects, so nobody
+"simplifies" it away in a year.</p>
+<h3 id="no-stray-prints-in-new-lines">No stray prints, in new lines <a class="anchor" href="#no-stray-prints-in-new-lines" aria-label="Link to this heading">#</a></h3>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> no-stray-prints
+<span class="t-k">kind:</span> banned
+<span class="t-k">message:</span> |
+  Use the logger, not a print: src/lib/log.ts in the API (log.info(<span class="t-s">"msg"</span>, { fields })), logging.getLogger(__name__)
+  in the worker. Logs reach the log service as JSON with the request id; a print reaches nobody.
+<span class="t-k">files:</span> [<span class="t-s">"src/**"</span>, <span class="t-s">"worker/acme_worker/**"</span>]
+<span class="t-k">exclude:</span> [<span class="t-s">"*.test.ts"</span>]
+<span class="t-k">pattern:</span> <span class="t-s">'\bconsole\.(log|debug|info)\(|^\s*print\('</span>
+<span class="t-k">added_only:</span> <span class="t-n">true</span>
+<span class="t-k">why:</span> three debugging prints shipped in October; the old ones are being cleaned up file by file
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">'console.log("order", order);'</span>
+<span class="t-k">    path:</span> src/http/handlers/orders.ts
+<span class="t-k">  - flag:</span> <span class="t-s">'    print(f"sent {order_id}")'</span>
+<span class="t-k">    path:</span> worker/acme_worker/receipts.py
+<span class="t-k">  - pass:</span> <span class="t-s">'log.info("order created", { id: order.id });'</span>
+<span class="t-k">    path:</span> src/http/handlers/orders.ts
+<span class="t-k">  - pass:</span> <span class="t-s">'console.log("debugging a test is fine");'</span>
+<span class="t-k">    path:</span> src/http/handlers/orders.test.ts</code></pre></div>
+<p>One rule for both languages: a <strong>banned</strong> pattern is plain text matching, so it works the same in TypeScript and
+Python. <strong><code>added_only: true</code></strong> holds only the lines a change adds: the old prints are not today's problem, and no
+new one gets in while they are cleaned up.</p>
+<h3 id="no-production-addresses-with-agreed-exceptions">No production addresses, with agreed exceptions <a class="anchor" href="#no-production-addresses-with-agreed-exceptions" aria-label="Link to this heading">#</a></h3>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> no-prod-urls
+<span class="t-k">kind:</span> banned
+<span class="t-k">message:</span> |
+  No production address in the code: read it from the configuration (process.env.ACME_API_URL in the API,
+  os.environ[<span class="t-s">"ACME_API_URL"</span>] in the worker), so tests and staging never call production by accident.
+<span class="t-k">pattern:</span> <span class="t-s">'https?://([a-z0-9-]+\.)*shop\.example\.com'</span>
+<span class="t-k">allow:</span>
+<span class="t-k">  - path:</span> openapi.yaml
+<span class="t-k">    reason:</span> the API description names the public address <span class="t-n">on</span> purpose
+<span class="t-k">  - path:</span> README.md
+<span class="t-k">    reason:</span> the README tells people where the API lives
+<span class="t-k">  - path:</span> handbook/**
+<span class="t-k">    reason:</span> the team handbook explains the production setup
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">'const api = "https://api.shop.example.com/v1";'</span>
+<span class="t-k">    path:</span> src/lib/client.ts
+<span class="t-k">  - flag:</span> <span class="t-s">'    requests.post("https://shop.example.com/hooks/receipt", json=body)'</span>
+<span class="t-k">    path:</span> worker/acme_worker/receipts.py
+<span class="t-k">  - pass:</span> <span class="t-s">'const api = process.env.ACME_API_URL;'</span>
+<span class="t-k">    path:</span> src/lib/client.ts
+<span class="t-k">  - pass:</span> <span class="t-s">'  - url: https://api.shop.example.com'</span>
+<span class="t-k">    path:</span> openapi.yaml
+<span class="t-k">  - pass:</span> <span class="t-s">'const staging = "https://api.staging.example.net";'</span>
+<span class="t-k">    path:</span> src/lib/client.ts</code></pre></div>
+<p>No <code>files:</code>, so it covers every file. The <strong><code>allow</code></strong> list is the agreed exceptions, each with its reason: the
+next person reads why <code>openapi.yaml</code> may name the address, and changing the list is a reviewed change to this file,
+never a comment that switches the rule off. One example checks that an exception really is one.</p>
+<h3 id="pinned-base-images">Pinned base images <a class="anchor" href="#pinned-base-images" aria-label="Link to this heading">#</a></h3>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> pinned-base-images
+<span class="t-k">kind:</span> banned
+<span class="t-k">message:</span> |
+  Pin the base image to a version (node:24.12-slim, python:3.13.1-slim) or a digest, never :latest: the same
+  Dockerfile must build the same image next month.
+<span class="t-k">files:</span> [<span class="t-s">"Dockerfile"</span>, <span class="t-s">"*.Dockerfile"</span>]
+<span class="t-k">pattern:</span> <span class="t-s">'(?i)^\s*FROM\s+\S+:latest\b'</span>
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">'FROM node:latest'</span>
+<span class="t-k">    path:</span> Dockerfile
+<span class="t-k">  - flag:</span> <span class="t-s">'from python:latest AS build'</span>
+<span class="t-k">    path:</span> worker/Dockerfile
+<span class="t-k">  - pass:</span> <span class="t-s">'FROM node:24.12-slim'</span>
+<span class="t-k">    path:</span> Dockerfile</code></pre></div>
+<p>hadolint says this too (its <code>DL3007</code>). The banned rule says it in the team's words, with the versions the team uses,
+and needs no tool installed, so it holds on every laptop. Keep both, or only the one that suits you.</p>
+<h3 id="migrations-the-right-name-in-the-right-place">Migrations: the right name, in the right place <a class="anchor" href="#migrations-the-right-name-in-the-right-place" aria-label="Link to this heading">#</a></h3>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> migration-name
+<span class="t-k">kind:</span> convention
+<span class="t-k">message:</span> |
+  SQL migrations live in db/migrations/ and are named YYYYMMDDHHMM_what_it_does.sql (202612241030_add_refunds.sql),
+  so the migration tool runs them in order and two branches never pick the same number.
+<span class="t-k">files:</span> [<span class="t-s">"*.sql"</span>]
+<span class="t-k">exclude:</span> [<span class="t-s">"db/seeds/**"</span>]
+<span class="t-k">only_in:</span> [<span class="t-s">"db/migrations/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_*.sql"</span>]
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [src/add_refunds.sql]
+<span class="t-k">  - flag:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [db/migrations/0042_add_refunds.sql]
+<span class="t-k">  - pass:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [db/migrations/202612241030_add_refunds.sql]
+<span class="t-k">  - pass:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [db/seeds/demo.sql]</code></pre></div>
+<p>A <strong>convention</strong> with <strong><code>only_in</code></strong>: every <code>.sql</code> file (seeds aside) must match the place given, and the glob holds
+the name too: twelve digits, an underscore, a name. One rule says both "where" and "what it is called".</p>
+<h3 id="every-migration-has-its-way-back">Every migration has its way back <a class="anchor" href="#every-migration-has-its-way-back" aria-label="Link to this heading">#</a></h3>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> migration-has-down
+<span class="t-k">kind:</span> convention
+<span class="t-k">message:</span> |
+  Every migration has its way back: 202612241030_add_refunds.sql comes with 202612241030_add_refunds.down.sql,
+  which undoes it, so a bad deploy rolls back in one step.
+<span class="t-k">files:</span> [<span class="t-s">"db/migrations/*.sql"</span>]
+<span class="t-k">exclude:</span> [<span class="t-s">"*.down.sql"</span>]
+<span class="t-k">need:</span> [<span class="t-s">"{dir}/{stem}.down.sql"</span>]
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [db/migrations/202612241030_add_refunds.sql]
+<span class="t-k">  - pass:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [db/migrations/202612241030_add_refunds.sql, db/migrations/202612241030_add_refunds.down.sql]</code></pre></div>
+<p><strong><code>need</code></strong> names the file each covered file needs, from its folder (<code>{dir}</code>) and its name without the extension
+(<code>{stem}</code>). The down migrations are excluded, or each would need a <code>.down.down.sql</code>.</p>
+<h3 id="a-test-beside-every-handler">A test beside every handler <a class="anchor" href="#a-test-beside-every-handler" aria-label="Link to this heading">#</a></h3>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> handler-has-test
+<span class="t-k">kind:</span> convention
+<span class="t-k">message:</span> |
+  Every handler has a test beside it: src/http/handlers/refunds.ts and refunds.test.ts. Write the test with the
+  handler, not after.
+<span class="t-k">files:</span> [<span class="t-s">"src/http/handlers/*.ts"</span>]
+<span class="t-k">exclude:</span> [<span class="t-s">"*.test.ts"</span>]
+<span class="t-k">need:</span> [<span class="t-s">"{dir}/{stem}.test{ext}"</span>]
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [src/http/handlers/refunds.ts]
+<span class="t-k">  - pass:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [src/http/handlers/refunds.ts, src/http/handlers/refunds.test.ts]</code></pre></div>
+<h3 id="a-doc-page-for-every-feature-flag">A doc page for every feature flag <a class="anchor" href="#a-doc-page-for-every-feature-flag" aria-label="Link to this heading">#</a></h3>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> flag-has-doc
+<span class="t-k">kind:</span> convention
+<span class="t-k">message:</span> |
+  Every feature flag has a page in handbook/flags/ named after it (src/flags/express-checkout.ts and
+  handbook/flags/express-checkout.md): what it does, its default, and who can switch it.
+<span class="t-k">files:</span> [<span class="t-s">"src/flags/*.ts"</span>]
+<span class="t-k">exclude:</span> [<span class="t-s">"index.ts"</span>, <span class="t-s">"*.test.ts"</span>]
+<span class="t-k">need:</span> [<span class="t-s">"handbook/flags/{stem}.md"</span>]
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [src/flags/gift-cards.ts]
+<span class="t-k">  - pass:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [src/flags/gift-cards.ts, handbook/flags/gift-cards.md]</code></pre></div>
+<p>The needed file can live anywhere: here it is in another folder, named after the flag. Support can then find out
+what <code>instant-refunds</code> does without reading TypeScript.</p>
+<h3 id="the-api-description-changes-with-the-routes">The API description changes with the routes <a class="anchor" href="#the-api-description-changes-with-the-routes" aria-label="Link to this heading">#</a></h3>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> openapi-with-routes
+<span class="t-k">kind:</span> convention
+<span class="t-k">message:</span> |
+  A change to a handler updates openapi.yaml in the same change: the mobile team builds its client from it, and an
+  API that does something the file does not say breaks them <span class="t-n">on</span> release day.
+<span class="t-k">files:</span> [<span class="t-s">"src/http/handlers/**"</span>]
+<span class="t-k">exclude:</span> [<span class="t-s">"*.test.ts"</span>]
+<span class="t-k">changes_with:</span> openapi.yaml
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [src/http/handlers/refunds.ts, openapi.yaml]
+<span class="t-k">    changed:</span> [src/http/handlers/refunds.ts]
+<span class="t-k">  - pass:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [src/http/handlers/refunds.ts, openapi.yaml]
+<span class="t-k">    changed:</span> [src/http/handlers/refunds.ts, openapi.yaml]
+<span class="t-k">  - pass:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [src/lib/log.ts, openapi.yaml]
+<span class="t-k">    changed:</span> [src/lib/log.ts]</code></pre></div>
+<p><strong><code>changes_with</code></strong> looks at a change: a change that touches a handler and not <code>openapi.yaml</code> is flagged. A handler's
+test is excluded, so adding a test needs no API change.</p>
+<h3 id="a-changelog-line-as-a-reminder">A changelog line, as a reminder <a class="anchor" href="#a-changelog-line-as-a-reminder" aria-label="Link to this heading">#</a></h3>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> changelog
+<span class="t-k">kind:</span> convention
+<span class="t-k">severity:</span> warn
+<span class="t-k">message:</span> |
+  A change people will notice gets a line in CHANGELOG.md, under [Unreleased], written for them, in the same
+  change. A refactor nobody can see needs none: then this warning is yours to ignore.
+<span class="t-k">files:</span> [<span class="t-s">"src/**"</span>, <span class="t-s">"worker/acme_worker/**"</span>]
+<span class="t-k">exclude:</span> [<span class="t-s">"*.test.ts"</span>]
+<span class="t-k">changes_with:</span> CHANGELOG.md
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [src/http/handlers/orders.ts, CHANGELOG.md]
+<span class="t-k">    changed:</span> [src/http/handlers/orders.ts]
+<span class="t-k">  - pass:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [src/http/handlers/orders.ts, CHANGELOG.md]
+<span class="t-k">    changed:</span> [src/http/handlers/orders.ts, CHANGELOG.md]</code></pre></div>
+<p>The same kind of rule, as a <strong>warning</strong>: not every change deserves a line, so the agent and the review are told,
+and nothing fails. The message says when it is fine to ignore.</p>
+<h3 id="your-own-checks">Your own checks <a class="anchor" href="#your-own-checks" aria-label="Link to this heading">#</a></h3>
+<p>Two rules run the project's own scripts, kept in <code>bin/</code> and reviewed like any code.</p>
+<p><strong>Every text in every locale</strong> is a <code>lint</code> rule: the script prints <code>path:line: message</code> for each problem, so each
+finding lands on its line.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> locales
+<span class="t-k">kind:</span> lint
+<span class="t-k">message:</span> |
+  Every text the code shows is in every locale: add the key to src/locales/en.json and fr.json, in the same change.
+  The shop is bilingual, eh.
+<span class="t-k">files:</span> [<span class="t-s">"src/**/*.ts"</span>, <span class="t-s">"src/locales/*.json"</span>]
+<span class="t-k">run:</span> node bin/check-locales.mjs</code></pre></div>
+<div class="codeblock"><span class="lang">JavaScript</span><pre><code class="language-js">// bin/check-locales.mjs
+// Every key the code asks for with t("...") is in every locale, and every locale has the same keys as en.json.
+// Prints one line per problem as path:line: message, so Linteh places each one, and exits 1 when there is any.
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+
+const dir = "src/locales";
+const locales = Object.fromEntries(
+  readdirSync(dir)
+    .filter((f) =&gt; f.endsWith(".json"))
+    .map((f) =&gt; [f, JSON.parse(readFileSync(join(dir, f), "utf8"))]),
+);
+const problems = [];
+
+function walk(folder) {
+  for (const entry of readdirSync(folder, { withFileTypes: true })) {
+    const p = join(folder, entry.name);
+    if (entry.isDirectory()) walk(p);
+    else if (p.endsWith(".ts")) {
+      readFileSync(p, "utf8")
+        .split("\n")
+        .forEach((line, i) =&gt; {
+          for (const m of line.matchAll(/\bt\("([\w.]+)"/g)) {
+            for (const [file, keys] of Object.entries(locales)) {
+              if (!(m[1] in keys)) problems.push(`${p}:${i + 1}: "${m[1]}" is not in ${dir}/${file}`);
+            }
+          }
+        });
+    }
+  }
+}
+walk("src");
+
+for (const [file, keys] of Object.entries(locales)) {
+  for (const key of Object.keys(locales["en.json"])) {
+    if (!(key in keys)) problems.push(`${dir}/${file}:1: "${key}" is in en.json but not here`);
+  }
+}
+
+for (const p of problems) console.log(p);
+process.exit(problems.length ? 1 : 0);</code></pre></div>
+<p><strong><code>package.json</code> and the lockfile agree</strong> is a <code>command</code> rule: the script can only say yes or no, and what it
+printed goes to the agent with the message.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> lockfile-in-sync
+<span class="t-k">kind:</span> command
+<span class="t-k">message:</span> |
+  package.json and package-lock.json disagree. Run npm install (never edit the lockfile by hand) and commit both
+  files together.
+<span class="t-k">files:</span> [<span class="t-s">"package.json"</span>, <span class="t-s">"package-lock.json"</span>]
+<span class="t-k">run:</span> node bin/check-lockfile.mjs</code></pre></div>
+<div class="codeblock"><span class="lang">JavaScript</span><pre><code class="language-js">// bin/check-lockfile.mjs
+// package.json and package-lock.json agree: every dependency asks for the same version range in both.
+import { readFileSync } from "node:fs";
+
+const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+const lock = JSON.parse(readFileSync("package-lock.json", "utf8")).packages[""] ?? {};
+let bad = 0;
+for (const field of ["dependencies", "devDependencies"]) {
+  for (const [name, range] of Object.entries(pkg[field] ?? {})) {
+    if (lock[field]?.[name] !== range) {
+      console.log(`${name}: package.json asks for ${range}, the lockfile has ${lock[field]?.[name] ?? "nothing"}`);
+      bad++;
+    }
+  }
+}
+if (bad) console.log("Run npm install and commit package-lock.json with package.json.");
+process.exit(bad ? 1 : 0);</code></pre></div>
+<p>Both have <code>files:</code>, so on a change they run only when it touches what they are about.</p>
+<h2 id="the-rules-test-themselves">The rules test themselves <a class="anchor" href="#the-rules-test-themselves" aria-label="Link to this heading">#</a></h2>
+<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">maple-harness</span> linteh test</code></pre></div>
+<div class="codeblock"><pre><code class="language-text">✓ changelog: 2 example(s) behave
+✓ domain-no-http: 3 example(s) behave
+- eslint: runs a command; the command is its test (`linteh check --only eslint`)
+✓ flag-has-doc: 2 example(s) behave
+- hadolint: runs a command; the command is its test (`linteh check --only hadolint`)
+✓ handler-has-test: 2 example(s) behave
+- locales: runs a command; the command is its test (`linteh check --only locales`)
+- lockfile-in-sync: runs a command; the command is its test (`linteh check --only lockfile-in-sync`)
+- markdownlint: runs a command; the command is its test (`linteh check --only markdownlint`)
+✓ migration-has-down: 2 example(s) behave
+✓ migration-name: 4 example(s) behave
+✓ no-prod-urls: 5 example(s) behave
+✓ no-stray-prints: 4 example(s) behave
+✓ openapi-with-routes: 3 example(s) behave
+✓ pinned-base-images: 3 example(s) behave
+- prettier: runs a command; the command is its test (`linteh check --only prettier`)
+...</code></pre></div>
+<p>Then, once, <code>maple-harness trust approve</code> in the project, so the ten linter rules and the two scripts may run on
+this machine, and the folder is committed.</p>
+<h2 id="a-change-checked">A change, checked <a class="anchor" href="#a-change-checked" aria-label="Link to this heading">#</a></h2>
+<p>A refunds feature, written in a hurry: a domain file that reaches into a handler, a handler with a production
+address, a <code>console.log</code>, an <code>any</code> behind an <code>eslint-disable</code>, a text only in English, a migration with no date and
+no way back, a worker function that builds its SQL from an f-string and holds a payment key, a Dockerfile on
+<code>python:latest</code>, an unquoted variable in the deploy script, a heading glued to its paragraph in the README, and a
+dependency bumped in <code>package.json</code> alone. Nothing committed yet:</p>
+<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">maple-harness</span> linteh check</code></pre></div>
+<div class="codeblock"><pre><code class="language-text">✗ lockfile-in-sync (error, 1)
+    (the project)  exit status 1:
+      prettier: package.json asks for ^3.11.0, the lockfile has ^3.10.3
+      Run npm install and commit package-lock.json with package.json.
+  why: package.json and package-lock.json disagree. Run npm install (never edit the lockfile by hand) and commit both
+       files together.
+✗ prettier (error, 1)
+    (the project)  exit status 1:
+      Checking formatting...
+      [warn] src/http/handlers/refunds.ts
+      [warn] Code style issues found in the above file. Run Prettier with --write to fix.
+  why: The code is not formatted. Run `node_modules/.bin/prettier --write` on the files it names; never reformat by hand.
+! markdownlint (warn, 2)
+    README.md:6  error MD022/blanks-around-headings Headings should be surrounded by blank lines [Expected: 1; Actual: 0; Above] [Context: "## Refunds"]
+    README.md:6  error MD022/blanks-around-headings Headings should be surrounded by blank lines [Expected: 1; Actual: 0; Below] [Context: "## Refunds"]
+  why: Tidy the Markdown markdownlint names (headings, lists, blank lines), so the docs render the same everywhere.
+✗ shellcheck (error, 2)
+    bin/deploy.sh:6:50  note: Double quote to prevent globbing and word splitting. [SC2086]
+    bin/deploy.sh:6:55  note: Double quote to prevent globbing and word splitting. [SC2086]
+  why: Fix what ShellCheck reports. Quote your variables; a deploy script that splits a path on a space is a bad day.
+✗ migration-has-down (error, 1)
+    db/migrations/add_refunds.sql  needs db/migrations/add_refunds.down.sql
+  why: Every migration has its way back: 202612241030_add_refunds.sql comes with 202612241030_add_refunds.down.sql,
+       which undoes it, so a bad deploy rolls back in one step.
+✗ migration-name (error, 1)
+    db/migrations/add_refunds.sql  belongs in db/migrations/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_*.sql
+  why: SQL migrations live in db/migrations/ and are named YYYYMMDDHHMM_what_it_does.sql (202612241030_add_refunds.sql),
+       so the migration tool runs them in order and two branches never pick the same number.
+! changelog (warn, 1)
+    src/domain/refund.ts  changed without CHANGELOG.md
+  why: A change people will notice gets a line in CHANGELOG.md, under [Unreleased], written for them, in the same
+       change. A refactor nobody can see needs none: then this warning is yours to ignore.
+✗ domain-no-http (error, 1)
+    src/domain/refund.ts:1  imports ../http/handlers/orders.js (use src/domain/)
+  why: The domain knows nothing about HTTP. Take plain values in and return plain values; the handlers in src/http/
+       call the domain, never the other way round.
+✗ flag-has-doc (error, 1)
+    src/flags/instant-refunds.ts  needs handbook/flags/instant-refunds.md
+  why: Every feature flag has a page in handbook/flags/ named after it (src/flags/express-checkout.ts and
+       handbook/flags/express-checkout.md): what it does, its default, and who can switch it.
+✗ handler-has-test (error, 1)
+    src/http/handlers/refunds.ts  needs src/http/handlers/refunds.test.ts
+  why: Every handler has a test beside it: src/http/handlers/refunds.ts and refunds.test.ts. Write the test with the
+       handler, not after.
+✗ openapi-with-routes (error, 1)
+    src/http/handlers/refunds.ts  changed without openapi.yaml
+  why: A change to a handler updates openapi.yaml in the same change: the mobile team builds its client from it, and an
+       API that does something the file does not say breaks them on release day.
+✗ no-prod-urls (error, 1)
+    src/http/handlers/refunds.ts:5:19  https://payments.shop.example.com
+  why: No production address in the code: read it from the configuration (process.env.ACME_API_URL in the API,
+       os.environ["ACME_API_URL"] in the worker), so tests and staging never call production by accident.
+✗ eslint (error, 1)
+    src/http/handlers/refunds.ts:8:9  error  'unused' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  why: Fix what ESLint reports, in the code. No eslint-disable comment to make it pass: if a rule is wrong for this
+       project, change eslint.config.js in its own pull request.
+✗ no-stray-prints (error, 2)
+    src/http/handlers/refunds.ts:9:3  console.log(
+    worker/acme_worker/refunds.py:11:1  print(
+  why: Use the logger, not a print: src/lib/log.ts in the API (log.info("msg", { fields })), logging.getLogger(__name__)
+       in the worker. Logs reach the log service as JSON with the request id; a print reaches nobody.
+! escape-lint-off (warn, 1)
+    src/http/handlers/refunds.ts:10:6  eslint-disable
+  why: A new comment switches a linter or a type check off for this code. Fix what it reports instead: the rule is there
+       for a reason the next person relies on. If this is a real exception, say why to the person and let them decide;
+       a team's agreed exceptions belong in a Linteh rule's allow list, with the reason.
+✗ types-ts (error, 1)
+    src/http/handlers/refunds.ts:12:9  error TS2322: Type 'string | number' is not assignable to type 'number'.
+  why: The types must check. Fix the type, not the check: no @ts-ignore, and `any` only where the type system truly
+       cannot say it.
+✗ locales (error, 2)
+    src/http/handlers/refunds.ts:14  "refund.created" is not in src/locales/fr.json
+    src/locales/fr.json:1  "refund.created" is in en.json but not here
+  why: Every text the code shows is in every locale: add the key to src/locales/en.json and fr.json, in the same change.
+       The shop is bilingual, eh.
+✗ hadolint (error, 1)
+    worker/Dockerfile:1  DL3007 warning: Using latest is prone to errors if the image will ever update. Pin the version explicitly to a release tag
+  why: Fix what hadolint reports in the Dockerfile. It reads the build the way the image's next maintainer will.
+✗ pinned-base-images (error, 1)
+    worker/Dockerfile:1:1  FROM python:latest
+  why: Pin the base image to a version (node:24.12-slim, python:3.13.1-slim) or a digest, never :latest: the same
+       Dockerfile must build the same image next month.
+✗ ruff (error, 1)
+    worker/acme_worker/refunds.py:2:8  F401 [*] `os` imported but unused
+  why: Fix what Ruff reports, in the code. No `# noqa` to make it pass.
+✗ semgrep (error, 1)
+    worker/acme_worker/refunds.py:10:5  error(sql-from-a-format-string):    cur.execute(f"INSERT INTO refunds (order_id, cents) VALUES ('{order_id}', {cents})"):Pass the values as parameters (cur.execute(sql, params)), never formatted into the SQL.
+  why: A pattern in .semgrep.yml matched; its own message says what to do instead. Fix the code: if a pattern is wrong,
+       change .semgrep.yml in its own pull request.
+✗ types-python (error, 1)
+    worker/acme_worker/refunds.py:12  error: Incompatible return value type (got "str", expected "int")  [return-value]
+  why: The worker's types must check under mypy --strict. Fix the type, not the check: no `# type: ignore`.
+✗ secrets (error, 1)
+    worker/acme_worker/settings.py:1:15  stripe-access-token: Found a Stripe Access Token, posing a risk to payment processing services and sensitive financial data.
+  why: A secret is in the code. Take it out, read it from the environment or the secret store, and tell a person: a key
+       that reached a commit must be revoked and replaced, not just deleted.
+29 rule(s) checked the change: 23 error(s), 4 warning(s).</code></pre></div>
+<p>Every one of the 22 rules found its problem, and Maple's own <code>escape-lint-off</code> caught the new <code>eslint-disable</code>.
+<code>echo $?</code> prints <code>3</code>. In a session the agent gets the same findings after each edit, with the messages, and fixes
+the code before it says it is done.</p>
+<h2 id="fixed-then-ci">Fixed, then CI <a class="anchor" href="#fixed-then-ci" aria-label="Link to this heading">#</a></h2>
+<p>The fixed change: the domain takes plain values, the payment address comes from <code>process.env.ACME_PAYMENTS_URL</code>,
+the logger replaces both prints, the French text is added, the migration is <code>202612241030_add_refunds.sql</code> with its
+<code>.down.sql</code>, the worker passes its SQL values as parameters and reads the key from the environment, the Dockerfile
+is back on <code>python:3.13.1-slim</code>, the variables are quoted, a test sits beside the handler, the flag has its page,
+<code>CHANGELOG.md</code> has its line. All but one thing:</p>
+<div class="codeblock"><pre><code class="language-text">✗ openapi-with-routes (error, 1)
+    src/http/handlers/refunds.ts  changed without openapi.yaml
+  why: A change to a handler updates openapi.yaml in the same change: the mobile team builds its client from it, and an
+       API that does something the file does not say breaks them on release day.
+- hadolint not run: the change touched none of its files
+- lockfile-in-sync not run: the change touched none of its files
+27 rule(s) checked the change: 1 error(s), 0 warning(s).</code></pre></div>
+<p>Committed and pushed as it is, the pull request's CI job runs the same rules on a machine with nothing but the
+tools, git and Maple:</p>
+<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh">CI=true maple-harness linteh check <span class="t-f">--ci</span> <span class="t-f">--base</span> main <span class="t-f">--json</span></code></pre></div>
+<div class="codeblock"><span class="lang">JSON</span><pre><code class="language-json">{
+  <span class="t-k">"findings"</span>: [
+    {
+      <span class="t-k">"rule"</span>: <span class="t-s">"openapi-with-routes"</span>,
+      <span class="t-k">"severity"</span>: <span class="t-s">"error"</span>,
+      <span class="t-k">"file"</span>: <span class="t-s">"src/http/handlers/refunds.ts"</span>,
+      <span class="t-k">"what"</span>: <span class="t-s">"changed without openapi.yaml"</span>,
+      <span class="t-k">"message"</span>: <span class="t-s">"A change to a handler updates openapi.yaml in the same change: the mobile team builds its client from it, and an\nAPI that does something the file does not say breaks them on release day."</span>
+    }
+  ],
+  <span class="t-k">"ran"</span>: [
+    <span class="t-s">"changelog"</span>,
+    <span class="t-s">"domain-no-http"</span>,
+    <span class="t-s">"eslint"</span>,
+    <span class="t-s">"flag-has-doc"</span>,
+    <span class="t-s">"handler-has-test"</span>,
+    <span class="t-s">"locales"</span>,
+    <span class="t-s">"markdownlint"</span>,
+    <span class="t-s">"migration-has-down"</span>,
+    <span class="t-s">"migration-name"</span>,
+    <span class="t-s">"no-prod-urls"</span>,
+    <span class="t-s">"no-stray-prints"</span>,
+    <span class="t-s">"openapi-with-routes"</span>,
+    <span class="t-s">"pinned-base-images"</span>,
+    <span class="t-s">"prettier"</span>,
+    <span class="t-s">"ruff"</span>,
+    <span class="t-s">"secrets"</span>,
+    <span class="t-s">"semgrep"</span>,
+    <span class="t-s">"shellcheck"</span>,
+    <span class="t-s">"types-python"</span>,
+    <span class="t-s">"types-ts"</span>,
+    <span class="t-s">"escape-allow-attribute"</span>,
+    <span class="t-s">"escape-coverage-off"</span>,
+    <span class="t-s">"escape-expect-error"</span>,
+    <span class="t-s">"escape-lint-off"</span>,
+    <span class="t-s">"sleep-in-tests"</span>,
+    <span class="t-s">"timer-dodge"</span>,
+    <span class="t-s">"workaround-comment"</span>
+  ],
+  <span class="t-k">"skipped"</span>: [
+    {
+      <span class="t-k">"rule"</span>: <span class="t-s">"hadolint"</span>,
+      <span class="t-k">"why"</span>: <span class="t-s">"the change touched none of its files"</span>
+    },
+    {
+      <span class="t-k">"rule"</span>: <span class="t-s">"lockfile-in-sync"</span>,
+      <span class="t-k">"why"</span>: <span class="t-s">"the change touched none of its files"</span>
+    }
+  ],
+  <span class="t-k">"change"</span>: <span class="t-n">true</span>,
+  <span class="t-k">"errors"</span>: <span class="t-n">1</span>,
+  <span class="t-k">"passed"</span>: <span class="t-n">false</span>
+}</code></pre></div>
+<p>The job fails with status 3. <code>openapi.yaml</code> gets its <code>/orders/{id}/refunds</code> entry, and the next run reads:</p>
+<div class="codeblock"><pre><code class="language-text">- hadolint not run: the change touched none of its files
+- lockfile-in-sync not run: the change touched none of its files
+✓ 27 rule(s) checked the change: nothing flagged, eh.</code></pre></div>
+<h2 id="the-whole-project">The whole project <a class="anchor" href="#the-whole-project" aria-label="Link to this heading">#</a></h2>
+<p>On <code>main</code>, <code>--all</code> (or <code>--ci</code> with no <code>--base</code>) checks every file:</p>
+<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">maple-harness</span> linteh check <span class="t-f">--all</span></code></pre></div>
+<div class="codeblock"><pre><code class="language-text">- changelog not run: it checks a change (it runs on a change, in a session, a review or `linteh check --base`)
+- no-stray-prints not run: it checks the lines a change adds
+- openapi-with-routes not run: it checks a change (it runs on a change, in a session, a review or `linteh check --base`)
+- Maple's built-in rules not run: 7 of them check the lines a change adds: `linteh check` or `--base REF` runs them
+✓ 19 rule(s) checked the project: nothing flagged, eh.</code></pre></div>
+<p>The rules about a change say so and step aside; the other 19 hold the whole project.</p>
+<h2 id="make-it-yours">Make it yours <a class="anchor" href="#make-it-yours" aria-label="Link to this heading">#</a></h2>
+<ol class="steps"><li>Start with <code>maple-harness linteh init --write</code>: it writes the linter rules it can find.</li><li>Copy the rules of your own from this page that fit, and change their paths and messages to your project's.</li><li>Run <code>maple-harness linteh test</code>, then <code>maple-harness linteh check --all</code>, and fix or adjust until it is quiet.</li><li><code>maple-harness trust approve</code>, commit the folder, and add the <a href="guide-linteh-ci.html">CI job</a>.</li></ol>
+<h2 id="see-also">See also <a class="anchor" href="#see-also" aria-label="Link to this heading">#</a></h2>
+<ul class="cards-grid"><li><a href="linteh-recipes.html">Linteh recipes</a> A rule for each common linter, with what it catches and the flags that matter.</li><li><a href="linteh.html">Linteh reference</a> Every field, every kind, the commands and their exit statuses.</li><li><a href="guide-linteh-ci.html">Put your rules in CI</a> GitHub Actions, GitLab and a pre-push hook.</li><li><a href="guide-linteh-corrections.html">Correct your agent once</a> A correction that becomes a rule.</li></ul>
+</article>
+<nav class="pn" aria-label="Previous and next pages"><div class="mset m-single"><a class="prev" href="../docs/linteh-recipes.html" rel="prev"><small>Previous</small>Linteh recipes: your linters as rules</a><a class="next" href="../docs/ship-and-steward.html" rel="next"><small>Next</small>Ship a run, and the steward</a></div></nav>
+<footer class="foot"><p class="links">Maple Harness documentation · Copyright © 2026 Kinn Coelho Juliao ·
+<a href="../docs/license.html">Licence</a> · <a href="../index.html">Home</a> · <a href="https://github.com/kinncj/maple-harness-dist/releases" rel="noopener">Releases</a></p>
+<p class="sig">Made with <span role="img" aria-label="love">❤️</span> by Kinn Coelho Juliao in Ottawa, eh — fuelled by double-doubles, bud. <span role="img" aria-label="maple leaf">🍁</span></p></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#the-project">The project</a></li><li><a href="#the-rules-folder">The rules folder</a></li><li><a href="#the-linters">The linters</a></li><li><a href="#rules-of-the-projects-own">Rules of the project's own</a><ol><li><a href="#the-domain-never-imports-http">The domain never imports HTTP</a></li><li><a href="#no-stray-prints-in-new-lines">No stray prints, in new lines</a></li><li><a href="#no-production-addresses-with-agreed-exceptions">No production addresses, with agreed exceptions</a></li><li><a href="#pinned-base-images">Pinned base images</a></li><li><a href="#migrations-the-right-name-in-the-right-place">Migrations: the right name, in the right place</a></li><li><a href="#every-migration-has-its-way-back">Every migration has its way back</a></li><li><a href="#a-test-beside-every-handler">A test beside every handler</a></li><li><a href="#a-doc-page-for-every-feature-flag">A doc page for every feature flag</a></li><li><a href="#the-api-description-changes-with-the-routes">The API description changes with the routes</a></li><li><a href="#a-changelog-line-as-a-reminder">A changelog line, as a reminder</a></li><li><a href="#your-own-checks">Your own checks</a></li></ol></li><li><a href="#the-rules-test-themselves">The rules test themselves</a></li><li><a href="#a-change-checked">A change, checked</a></li><li><a href="#fixed-then-ci">Fixed, then CI</a></li><li><a href="#the-whole-project">The whole project</a></li><li><a href="#make-it-yours">Make it yours</a></li><li><a href="#see-also">See also</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../docs/site.js?v=158a6821" defer></script>
+</body>
+</html>

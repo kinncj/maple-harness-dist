@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en" data-mode="single" data-page-mode="single" data-modes="single teams" data-release="4.0.33">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://img.shields.io; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-BF8lQhtgeVCXDlPr5OC9tiAB7YDSzscaFtbbCEHELko='; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Linteh recipes: your linters as rules · Maple Harness docs</title>
+<meta name="description" content="Your project already has linters that know their job. A Linteh rule hands their verdict to the agent after every edit, to /review as a fact, and to CI as a failed job, with a message that says what to">
+<meta name="theme-color" content="#E4572E">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs/docs.css?v=f919a0db">
+<script>(function(){var r=document.documentElement;r.classList.add('js');var t;try{t=localStorage.getItem('maple-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';r.setAttribute('data-theme-auto','')}r.setAttribute('data-theme',t);var p=r.getAttribute('data-page-mode');try{if(p==='both'){var m=localStorage.getItem('maple-docs-mode');if(m&&(' '+r.getAttribute('data-modes')+' ').indexOf(' '+m+' ')>=0)r.setAttribute('data-mode',m)}else if(p)localStorage.setItem('maple-docs-mode',p)}catch(e){}try{var v=r.getAttribute('data-release');if(v&&localStorage.getItem('maple-release-dismissed')===v)r.classList.add('rel-off')}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="top">
+<button type="button" class="icon menu-btn" id="menu" aria-controls="side" aria-expanded="false" aria-label="Documentation menu"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<a class="brand" href="../index.html"><img src="../img/logo.svg" alt="Maple Harness home" width="118" height="30"></a>
+<a class="top-docs" href="../docs/index.html">Docs</a>
+<button type="button" class="find" id="find" data-docs="../docs/" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="find-l">Search the docs</span><kbd class="find-k" aria-hidden="true">Ctrl K</kbd></button>
+<button type="button" class="icon theme" id="theme" aria-label="Colour theme" title="Colour theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><path class="i-moon" d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/><g class="i-auto"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></g></svg></button>
+</header>
+<div class="relbar" role="region" aria-label="New release"><p>Maple Harness 4.0.33 released! <a href="https://github.com/kinncj/maple-harness-dist/releases/tag/v4.0.33" rel="noopener">What's new<span class="sr"> in 4.0.33</span></a></p><button type="button" class="relx" id="relx" aria-label="Dismiss the 4.0.33 release notice" title="Dismiss"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<div class="scrim" id="scrim"></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="Documentation"><div class="modebar"><p class="modebar-h" id="modes-h">Docs for</p><div class="modes" role="tablist" aria-labelledby="modes-h"><a class="mode" role="tab" data-m="single" href="../docs/index.html" aria-selected="true" tabindex="0">Single user</a><a class="mode" role="tab" data-m="teams" href="../docs/teams-and-hubs.html" aria-selected="false" tabindex="-1">Teams &amp; hubs</a></div><p class="mode-blurb mset m-single">One person, one machine: the agent, the proxy and your own usage.</p><p class="mode-blurb mset m-teams">Several people, from one shared proxy up to a hub of hubs.</p></div><div class="mset m-single"><a class="side-new" href="../docs/whats-new-4.0.html"><span class="side-new-dot" aria-hidden="true"></span>What&#x27;s new in 4.0</a><details class="sec" data-sec="guides"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M12 5.5h6l2.25 2.25L18 10h-6M12 12.5H6l-2.25 2.25L6 17h6"/></svg><span class="sec-l">Guides</span><span class="sec-n" aria-hidden="true">33</span></summary><ul><li><a href="../docs/guides.html">Guides</a></li><li class="grp"><span>Start</span><ul><li><a href="../docs/guide-install.html">Install and first run</a></li><li><a href="../docs/guide-first-session.html">Run a simple session</a></li><li><a href="../docs/guide-ways-to-run.html">One prompt, many ways</a></li></ul></li><li class="grp"><span>Everyday work</span><ul><li><a href="../docs/guide-work-safely.html">Work safely in your project</a></li><li><a href="../docs/guide-review.html">Review a change before you commit</a></li><li><a href="../docs/guide-linteh.html">Teach Maple your project&#x27;s rules</a></li><li><a href="../docs/guide-linteh-ci.html">Put your rules in CI</a></li><li><a href="../docs/guide-linteh-corrections.html">Correct your agent once</a></li><li><a href="../docs/guide-settings.html">Change a setting</a></li><li><a href="../docs/guide-loops.html">Repeat, wait and schedule</a></li><li><a href="../docs/guide-goal.html">Keep going until it holds: /goal, in depth</a></li><li><a href="../docs/guide-loop.html">Come back every so often: /loop and schedules, in depth</a></li></ul></li><li class="grp"><span>Agents and runs</span><ul><li><a href="../docs/guide-custom-agent.html">Write a custom agent</a></li><li><a href="../docs/guide-presets.html">Timbit, Double-double or All-dressed</a></li><li><a href="../docs/guide-crew.html">Choose and tune your crew</a></li><li><a href="../docs/guide-gsd-new-project.html">Build a new project with /get-shit-done</a></li><li><a href="../docs/guide-proof.html">See how a run proves its work</a></li><li><a href="../docs/guide-gsd-existing-project.html">Add a feature to a project you already have</a></li><li><a href="../docs/guide-gsd-steer.html">Steer a run while it works</a></li><li><a href="../docs/guide-ship.html">From a run to a merged pull request</a></li><li><a href="../docs/guide-maple-ships-maple.html">Maple ships Maple</a></li><li><a href="../docs/guide-prompts.html">Prompts to try</a></li></ul></li><li class="grp"><span>Models and connections</span><ul><li><a href="../docs/guide-models.html">Connect your models</a></li><li><a href="../docs/guide-auto-mode.html">Set up auto mode</a></li><li><a href="../docs/guide-copilot.html">Use your GitHub Copilot account everywhere</a></li><li><a href="../docs/guide-local-models.html">Run local models well</a></li><li><a href="../docs/guide-phone.html">Drive a session from your phone</a></li><li><a href="../docs/guide-mcp.html">Add MCP servers</a></li></ul></li><li class="grp"><span>Cost and reliability</span><ul><li><a href="../docs/guide-fallbacks.html">Keep going when a provider doesn&#x27;t</a></li><li><a href="../docs/guide-cache.html">See and improve your cache</a></li><li><a href="../docs/guide-budgets.html">No surprise bills</a></li></ul></li><li class="grp"><span>Beyond one laptop</span><ul><li><a href="../docs/guide-team.html">Join or share with a team</a></li></ul></li></ul></details><details class="sec" data-sec="get-started"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2.5 4L16 12H5"/></svg><span class="sec-l">Quick start</span><span class="sec-n" aria-hidden="true">10</span></summary><ul><li><a href="../docs/index.html">Overview</a></li><li><a href="../docs/whats-new-4.0.html">What&#x27;s new in 4.0</a></li><li><a href="../docs/whats-inside.html">What&#x27;s inside Maple</a></li><li><a href="../docs/why-maple.html">Why choose Maple?</a></li><li><a href="../docs/install.html">Install</a></li><li><a href="../docs/which-setup.html">Which setup do I need?</a></li><li><a href="../docs/getting-started.html">Your first session</a></li><li><a href="../docs/sign-in.html">Sign in</a></li><li><a href="../docs/models.html">Choose a model</a></li><li class="grp"><span>Upgrading</span><ul><li><a href="../docs/upgrading-to-4.0.html">Upgrading to 4.0</a></li></ul></li></ul></details><details class="sec" data-sec="harness"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15H17"/></svg><span class="sec-l">Using the harness</span><span class="sec-n" aria-hidden="true">12</span></summary><ul><li class="grp"><span>Day to day</span><ul><li><a href="../docs/preferences.html">Your preferences and MAPLE.md</a></li><li><a href="../docs/plan-mode.html">Plan mode</a></li><li><a href="../docs/questions.html">Questions the agent asks you</a></li><li><a href="../docs/approvals.html">Approvals when nobody answers</a></li><li><a href="../docs/editing-tools.html">Several edits, patches and renames</a></li><li><a href="../docs/web-and-files.html">Web pages, downloads and finding files</a></li><li><a href="../docs/notes-files-and-resources.html">Notes, files, MCP resources and loading tools</a></li></ul></li><li class="grp"><span>Knows your code</span><ul><li><a href="../docs/search-by-meaning.html">Search by meaning</a></li><li><a href="../docs/language-servers.html">Language servers</a></li></ul></li><li class="grp"><span>Safety and limits</span><ul><li><a href="../docs/sandbox.html">The shell sandbox</a></li><li><a href="../docs/memory-limits.html">Memory caps and heavy runs</a></li><li><a href="../docs/limit-resets.html">When a provider&#x27;s limit runs out</a></li></ul></li></ul></details><details class="sec" data-sec="agents" open><summary class="cur"><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="8" width="15" height="11" rx="3"/><path d="M12 4.5V8M9.5 12.5v1.5M14.5 12.5v1.5M2 13.5h2.5M19.5 13.5H22"/></svg><span class="sec-l">Agents &amp; automation</span><span class="sec-n" aria-hidden="true">19</span></summary><ul><li class="grp"><span>Agents</span><ul><li><a href="../docs/agents-crew-and-runs.html">Agents, the crew and runs</a></li><li><a href="../docs/built-in-agents.html">Built-in agents</a></li><li><a href="../docs/subagents.html">Subagents</a></li><li><a href="../docs/background-agents.html">Background agents: out on the ice while you talk</a></li><li><a href="../docs/a2a.html">Agents that call agents (A2A)</a></li></ul></li><li class="grp"><span>Crew and runs</span><ul><li><a href="../docs/crew-and-agents.html">The crew and agent files</a></li><li><a href="../docs/how-get-shit-done-works.html">How get shit done works</a></li><li><a href="../docs/get-shit-done.html">Get shit done</a></li><li><a href="../docs/get-shit-done-walkthrough.html">A run, start to finish</a></li><li><a href="../docs/reviews.html">Reviews</a></li><li><a href="../docs/linteh.html">Linteh: your project&#x27;s own rules</a></li><li><a href="../docs/linteh-recipes.html" aria-current="page">Linteh recipes: your linters as rules</a></li><li><a href="../docs/linteh-example.html">Linteh by example: a whole project&#x27;s rules</a></li><li><a href="../docs/ship-and-steward.html">Ship a run, and the steward</a></li></ul></li><li class="grp"><span>Automation</span><ul><li><a href="../docs/background-commands.html">Background commands and monitors</a></li><li><a href="../docs/scheduling.html">Scheduled work</a></li><li><a href="../docs/loops.html">Loops</a></li><li><a href="../docs/worktrees.html">Worktrees</a></li><li><a href="../docs/rpc.html">Drive it from another program</a></li></ul></li></ul></details><details class="sec" data-sec="proxy"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6.5" rx="2"/><rect x="3" y="13.5" width="18" height="6.5" rx="2"/><path d="M7 7.25h.01M7 16.75h.01M11 7.25h6M11 16.75h6"/></svg><span class="sec-l">The proxy</span><span class="sec-n" aria-hidden="true">11</span></summary><ul><li><a href="../docs/proxy.html">The proxy and its setup page</a></li><li><a href="../docs/auto-mode.html">Auto mode</a></li><li class="grp"><span>Models and providers</span><ul><li><a href="../docs/clouds.html">Azure and Google Cloud</a></li><li><a href="../docs/bedrock.html">Amazon Bedrock</a></li><li><a href="../docs/company-gateway.html">Your company gave you a URL, a key and model IDs</a></li><li><a href="../docs/endpoints.html">Connect a model server</a></li><li><a href="../docs/local-gpu.html">Get the most from a local GPU</a></li><li><a href="../docs/small-models.html">Small models</a></li></ul></li><li class="grp"><span>Features</span><ul><li><a href="../docs/guardrails.html">Guardrails</a></li><li><a href="../docs/semantic-cache.html">The semantic cache</a></li><li><a href="../docs/mcp-hub.html">MCP hub</a></li></ul></li></ul></details><details class="sec" data-sec="tools"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4"/></svg><span class="sec-l">Connect other tools</span><span class="sec-n" aria-hidden="true">6</span></summary><ul><li><a href="../docs/endpoints.html#use-your-models-from-other-tools">Use your models from other tools</a></li><li><a href="../docs/other-tools.html">What the proxy adds for other tools</a></li><li><a href="../docs/more-endpoints.html">More API routes: rerank, images, audio, files and pass-through</a></li><li><a href="../docs/litellm.html">Use it with LiteLLM</a></li><li><a href="../docs/mcp.html">Give other tools this project&#x27;s knowledge</a></li><li><a href="../docs/herdr.html">Use it with herdr</a></li><li><a href="../docs/tmux.html">Use it with tmux</a></li></ul></details><details class="sec" data-sec="remote"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg><span class="sec-l">Remote control</span><span class="sec-n" aria-hidden="true">1</span></summary><ul><li><a href="../docs/remote-control.html">Control it from your phone</a></li></ul></details><details class="sec" data-sec="cost"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M6 17v-5M10.5 17V7M15 17v-7.5M19.5 17V4.5"/></svg><span class="sec-l">Cost &amp; usage</span><span class="sec-n" aria-hidden="true">12</span></summary><ul><li><a href="../docs/saving-tokens.html">See and reduce what a task costs</a></li><li><a href="../docs/cost.html">What /cost tells you</a></li><li><a href="../docs/three-es.html">Settings by goal</a></li><li><a href="../docs/dollar-budgets.html">Monthly dollar budgets</a></li><li><a href="../docs/alerts-and-forecasts.html">Alerts and forecasts</a></li><li><a href="../docs/proof.html">Check it yourself</a><ul><li><a href="../docs/bench.html">Measure with bench</a></li></ul></li><li class="grp"><span>Watch it</span><ul><li><a href="../docs/observability.html">See and filter your usage</a></li><li><a href="../docs/health.html">Provider health</a></li><li><a href="../docs/investigations.html">Investigations</a></li><li><a href="../docs/metrics-and-telemetry.html">Metrics and telemetry export</a></li><li><a href="../docs/content-export.html">Content export and callbacks</a></li></ul></li></ul></details><details class="sec" data-sec="data"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.75"/><path d="M4.5 5.5v13c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75v-13M4.5 12c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75"/></svg><span class="sec-l">Your data</span><span class="sec-n" aria-hidden="true">4</span></summary><ul><li><a href="../docs/your-data.html">Your data: where it lives and how to query it</a></li><li><a href="../docs/usage-export.html">Your usage data</a></li><li><a href="../docs/querying.html">Query your usage</a></li><li><a href="../docs/data-lake.html">The Maple data lake (DuckLake)</a></li></ul></details><details class="sec" data-sec="deploy"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5l-9-4.75L3 7.5l9 4.75zM3 7.5v9l9 4.75 9-4.75v-9M12 12.25v9"/></svg><span class="sec-l">Deploy</span><span class="sec-n" aria-hidden="true">2</span></summary><ul><li><a href="../docs/proxy-service.html">Keep it running in the background</a></li><li><a href="../docs/docker.html">Run the proxy in Docker</a></li></ul></details><details class="sec" data-sec="reference"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7h6"/></svg><span class="sec-l">Reference</span><span class="sec-n" aria-hidden="true">4</span></summary><ul><li><a href="../docs/commands.html">Commands and keys</a></li><li><a href="../docs/configuration.html">Harness settings</a></li><li><a href="../docs/proxy-settings.html">Proxy settings</a></li><li><a href="../docs/glossary.html">Glossary</a></li></ul></details><details class="sec" data-sec="help"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.75"/><path d="M5.6 5.6l3.75 3.75M14.65 14.65l3.75 3.75M18.4 5.6l-3.75 3.75M9.35 14.65L5.6 18.4"/></svg><span class="sec-l">Help</span><span class="sec-n" aria-hidden="true">3</span></summary><ul><li><a href="../docs/troubleshooting.html">Troubleshooting</a></li><li><a href="../docs/security.html">Security</a></li><li><a href="../docs/license.html">Licence</a></li><li><a href="https://github.com/kinncj/maple-harness-dist/releases" rel="noopener">Release notes <span aria-hidden="true">↗</span></a></li></ul></details></div></nav>
+<main id="main" class="doc" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/agents-crew-and-runs.html">Agents &amp; automation</a></li><li>Crew and runs</li><li aria-current="page">Linteh recipes: your linters as rules</li></ol></div></nav>
+<article>
+<p class="eyebrow"><span class="eb">Agents &amp; automation</span><span class="eb">Crew and runs</span><span class="rt" title="Estimated at about 220 words a minute">10 min read</span></p>
+<h1 id="linteh-recipes-your-linters-as-rules">Linteh recipes: your linters as rules <a class="anchor" href="#linteh-recipes-your-linters-as-rules" aria-label="Link to this heading">#</a></h1>
+<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#at-a-glance">At a glance</a></li><li><a href="#before-you-copy">Before you copy</a></li><li><a href="#javascript-and-typescript">JavaScript and TypeScript</a><ol><li><a href="#eslint">ESLint</a></li><li><a href="#biome">Biome</a></li><li><a href="#prettier">Prettier</a></li><li><a href="#typescript-tsc">TypeScript (tsc)</a></li></ol></li><li><a href="#python">Python</a><ol><li><a href="#ruff">Ruff</a></li><li><a href="#mypy">mypy</a></li></ol></li><li><a href="#go">Go</a><ol><li><a href="#go-vet">go vet</a></li><li><a href="#golangci-lint">golangci-lint</a></li></ol></li><li><a href="#rust">Rust</a><ol><li><a href="#clippy">Clippy</a></li></ol></li><li><a href="#ruby">Ruby</a><ol><li><a href="#rubocop">RuboCop</a></li></ol></li><li><a href="#shell-scripts">Shell scripts</a><ol><li><a href="#shellcheck">ShellCheck</a></li></ol></li><li><a href="#dockerfiles">Dockerfiles</a><ol><li><a href="#hadolint">hadolint</a></li></ol></li><li><a href="#markdown">Markdown</a><ol><li><a href="#markdownlint">markdownlint</a></li></ol></li><li><a href="#your-own-patterns">Your own patterns</a><ol><li><a href="#semgrep">Semgrep</a></li></ol></li><li><a href="#secrets">Secrets</a><ol><li><a href="#gitleaks">gitleaks</a></li></ol></li><li><a href="#your-own-script-as-a-linter">Your own script as a linter</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#see-also">See also</a></li></ol></details>
+
+<p class="lede">Your project already has linters that know their job. A Linteh rule hands their verdict to the agent after every
+edit, to <code>/review</code> as a fact, and to CI as a failed job, with a message that says what to do instead. Here is a
+rule file for each of the usual suspects, ready to copy into <code>.mapleharness/linteh/</code>.</p>
+<section class="panel panel-plain" aria-labelledby="in-plain-words"><p class="panel-tag" aria-hidden="true">The short version</p>
+<h2 id="in-plain-words">In plain words <a class="anchor" href="#in-plain-words" aria-label="Link to this heading">#</a></h2>
+<ul><li><strong>What this is.</strong> One small YAML file per linter, each one tested in a real project. Copy the file, save it as
+<code>.mapleharness/linteh/&lt;id&gt;.yaml</code>, commit it, and the linter becomes one of the project's rules.</li><li><strong>Why you want it.</strong> A linter the agent never runs is a linter that finds things in review, a day late. As a rule,
+its findings reach the agent right after the edit, placed on the file and line, with your message beside them,
+so the fix comes before you ever look. No more "please run the linter" for the fourth time, like asking a teenager
+to take their skates off the stairs.</li><li><strong>Two kinds.</strong> A <code>lint</code> rule reads the tool's findings back, one per file and line. A <code>command</code> rule only asks
+"did it pass?" and shows the end of the output. Pick <code>lint</code> when the tool prints <code>file:line</code>; the recipes say which.</li><li><strong><code>{files}</code> or the whole project.</strong> Put <code>{files}</code> in the command and the tool gets only the files a change touched
+(all of them with <code>--all</code>). Leave it out for tools that need the whole program (type checkers, <code>go vet</code>): with
+<code>files:</code> set, they still run only when a change touches one of those files.</li><li><strong>The safe default.</strong> A rule that runs a command waits for your trust (<code>maple-harness trust approve</code>), as a
+project's hooks do. On a CI machine, <code>linteh check --ci</code> runs them without asking.</li><li><strong>Where to start.</strong> <code>maple-harness linteh init</code> already writes several of these from what it finds in your project.
+This page is for the rest, and for tuning. To see a dozen of them working together with rules of your own, read
+<a href="linteh-example.html">Linteh by example</a>.</li></ul></section>
+<h2 id="at-a-glance">At a glance <a class="anchor" href="#at-a-glance" aria-label="Link to this heading">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Tool</th><th>Catches</th><th>Kind</th><th>Command gets</th></tr></thead><tbody><tr><td><a href="#eslint">ESLint</a></td><td>Bugs and risky patterns in JavaScript and TypeScript</td><td><code>lint</code></td><td><code>{files}</code></td></tr><tr><td><a href="#biome">Biome</a></td><td>The same, in one fast tool</td><td><code>lint</code></td><td><code>{files}</code></td></tr><tr><td><a href="#prettier">Prettier</a></td><td>Code that is not formatted</td><td><code>command</code></td><td><code>{files}</code></td></tr><tr><td><a href="#typescript-tsc">TypeScript compiler</a></td><td>Type errors</td><td><code>lint</code></td><td>whole project</td></tr><tr><td><a href="#ruff">Ruff</a></td><td>Python bugs, unused imports, style</td><td><code>lint</code></td><td><code>{files}</code></td></tr><tr><td><a href="#mypy">mypy</a></td><td>Python type errors</td><td><code>lint</code></td><td>whole project</td></tr><tr><td><a href="#go-vet">go vet</a></td><td>Go mistakes the compiler lets through</td><td><code>lint</code></td><td>whole project</td></tr><tr><td><a href="#golangci-lint">golangci-lint</a></td><td>Go: vet plus dozens of linters</td><td><code>lint</code></td><td>whole project</td></tr><tr><td><a href="#clippy">Clippy</a></td><td>Rust mistakes and unidiomatic code</td><td><code>lint</code></td><td>whole project</td></tr><tr><td><a href="#rubocop">RuboCop</a></td><td>Ruby bugs and style</td><td><code>lint</code></td><td><code>{files}</code></td></tr><tr><td><a href="#shellcheck">ShellCheck</a></td><td>Shell script traps (quoting, word splitting)</td><td><code>lint</code></td><td><code>{files}</code></td></tr><tr><td><a href="#hadolint">hadolint</a></td><td>Dockerfile mistakes</td><td><code>lint</code></td><td><code>{files}</code></td></tr><tr><td><a href="#markdownlint">markdownlint</a></td><td>Markdown that renders badly</td><td><code>lint</code></td><td><code>{files}</code></td></tr><tr><td><a href="#semgrep">Semgrep</a></td><td>Your own code patterns, read as code</td><td><code>lint</code></td><td><code>{files}</code></td></tr><tr><td><a href="#gitleaks">gitleaks</a></td><td>Keys and tokens in the code</td><td><code>lint</code></td><td>whole project</td></tr><tr><td><a href="#your-own-script-as-a-linter">Your own script</a></td><td>Anything you can check</td><td><code>lint</code> or <code>command</code></td><td>your call</td></tr></tbody></table></div>
+<h2 id="before-you-copy">Before you copy <a class="anchor" href="#before-you-copy" aria-label="Link to this heading">#</a></h2>
+<ul><li><strong>Use the tool your project installed</strong>: <code>node_modules/.bin/eslint</code>, <code>.venv/bin/ruff</code>, <code>bundle exec rubocop</code>,
+<code>vendor/bin/phpstan</code>. A package runner such as <code>npx</code> downloads a package by that name when the project has none,
+which may not be the tool you meant. Tools you install system-wide (<code>hadolint</code>, <code>gitleaks</code>, <code>golangci-lint</code>) are
+named on their own, so install them on your CI machine too.</li><li><strong>Write the message as a block</strong> (<code>message: |</code> and the text indented below it). A plain one-line message breaks on
+<code>: </code> and quietly loses everything after <code> #</code>, which is exactly where "No <code># noqa</code>" would go.</li><li><strong>Commands run in the project's top folder</strong>, so paths in <code>run:</code> are relative to it.</li><li><strong>Check it before you commit it</strong>: <code>maple-harness linteh check --all --only &lt;id&gt;</code> runs just that rule on the whole
+project, and <code>maple-harness linteh list</code> shows it is read.</li></ul>
+<h2 id="javascript-and-typescript">JavaScript and TypeScript <a class="anchor" href="#javascript-and-typescript" aria-label="Link to this heading">#</a></h2>
+<h3 id="eslint">ESLint <a class="anchor" href="#eslint" aria-label="Link to this heading">#</a></h3>
+<p>Catches real bugs (unused variables, unreachable code, a promise nobody awaits) and enforces the rules your team
+already agreed on in <code>eslint.config.js</code>. Worth it because the agent sees each finding on its line, right after the
+edit, and fixes the code instead of adding an <code>eslint-disable</code>.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> eslint
+<span class="t-k">kind:</span> lint
+<span class="t-k">message:</span> |
+  Fix what ESLint reports, in the code. No eslint-disable comment to make it pass: if a rule is wrong for this
+  project, change eslint.config.js in its own pull request.
+<span class="t-k">files:</span> [<span class="t-s">"*.ts"</span>, <span class="t-s">"*.tsx"</span>, <span class="t-s">"*.js"</span>, <span class="t-s">"*.jsx"</span>, <span class="t-s">"*.mjs"</span>, <span class="t-s">"*.cjs"</span>]
+<span class="t-k">run:</span> node_modules/.bin/eslint --max-warnings <span class="t-n">0</span> --no-warn-ignored {files}</code></pre></div>
+<ul><li><strong><code>{files}</code></strong>: yes. ESLint lints files one at a time, so a change is checked in a blink.</li><li><strong>Flat config</strong> (<code>eslint.config.js</code>, ESLint 9 and later) is what it reads. Its default output (the file's path,
+then indented <code>line:col</code> rows) is understood as it is; no <code>--format</code> needed.</li><li><strong><code>--no-warn-ignored</code></strong> matters: a changed file your config ignores would otherwise count as a warning and fail
+<code>--max-warnings 0</code>.</li><li><strong><code>--max-warnings 0</code></strong> holds the agent to warnings too. Leave it out to let warnings pass.</li></ul>
+<p>A finding, as the agent and <code>linteh check</code> see it:</p>
+<div class="codeblock"><pre><code class="language-text">✗ eslint (error, 1)
+    src/http/handlers/refunds.ts:8:9  error  'unused' is assigned a value but never used  @typescript-eslint/no-unused-vars</code></pre></div>
+<h3 id="biome">Biome <a class="anchor" href="#biome" aria-label="Link to this heading">#</a></h3>
+<p>A linter and formatter in one quick binary. Same benefits as ESLint, for projects that chose Biome.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> biome
+<span class="t-k">kind:</span> lint
+<span class="t-k">message:</span> |
+  Fix what Biome reports, in the code. No biome-ignore comment to make it pass.
+<span class="t-k">files:</span> [<span class="t-s">"*.ts"</span>, <span class="t-s">"*.tsx"</span>, <span class="t-s">"*.js"</span>, <span class="t-s">"*.jsx"</span>, <span class="t-s">"*.json"</span>]
+<span class="t-k">run:</span> node_modules/.bin/biome lint --error-on-warnings {files}</code></pre></div>
+<ul><li><strong><code>{files}</code></strong>: yes.</li><li>Keep Biome's default reporter: it starts each finding with <code>path:line:col</code> and the rule's name, which is what
+Linteh places, so a finding reads <code>src/a.ts:2:3  lint/style/useConst</code> and the agent looks the rule up.
+<code>--error-on-warnings</code> holds the agent to warnings too (Biome passes them otherwise).</li></ul>
+<h3 id="prettier">Prettier <a class="anchor" href="#prettier" aria-label="Link to this heading">#</a></h3>
+<p>Catches code that is not formatted the project's way. Worth it so a review is about what the code does, never
+about where the brace goes.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> prettier
+<span class="t-k">kind:</span> command
+<span class="t-k">message:</span> |
+  The code is not formatted. Run `node_modules/.bin/prettier --write` <span class="t-n">on</span> the files it names; never reformat by hand.
+<span class="t-k">files:</span> [<span class="t-s">"*.ts"</span>, <span class="t-s">"*.tsx"</span>, <span class="t-s">"*.js"</span>, <span class="t-s">"*.mjs"</span>, <span class="t-s">"*.css"</span>, <span class="t-s">"*.yaml"</span>]
+<span class="t-k">run:</span> node_modules/.bin/prettier --check {files}</code></pre></div>
+<ul><li><p><strong><code>command</code></strong>, because <code>--check</code> names the files but not the lines. The finding carries its list:</p>
+<div class="codeblock"><pre><code class="language-text">✗ prettier (error, 1)
+    (the project)  exit status 1:
+      Checking formatting...
+      [warn] src/http/handlers/refunds.ts
+      [warn] Code style issues found in the above file. Run Prettier with --write to fix.</code></pre></div></li><li><p><strong><code>{files}</code></strong>: yes. Files in <code>.prettierignore</code> stay ignored even when they are passed by name.</p></li></ul>
+<h3 id="typescript-tsc">TypeScript (tsc) <a class="anchor" href="#typescript-tsc" aria-label="Link to this heading">#</a></h3>
+<p>Catches type errors: the <code>string</code> passed where a <code>number</code> goes, the property that does not exist. Worth it because
+the agent learns of a type error on the line where it made it, not when the build fails later.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> types-ts
+<span class="t-k">kind:</span> lint
+<span class="t-k">message:</span> |
+  The types must check. Fix the type, not the check: <span class="t-n">no</span> @ts-ignore, and `any` only where the type system truly
+  cannot say it.
+<span class="t-k">files:</span> [<span class="t-s">"*.ts"</span>, <span class="t-s">"*.tsx"</span>, <span class="t-s">"tsconfig.json"</span>]
+<span class="t-k">run:</span> node_modules/.bin/tsc --noEmit --pretty <span class="t-n">false</span> -p .
+<span class="t-k">timeout:</span> 3m</code></pre></div>
+<ul><li><strong>Whole project</strong>, no <code>{files}</code>: <code>tsc -p .</code> checks the program your <code>tsconfig.json</code> describes, and a file list
+would make it ignore that config. With <code>files:</code> set, it runs only when a change touches TypeScript.</li><li><strong><code>--pretty false</code></strong> prints <code>file(line,col): error TS...</code>, which Linteh places on the line. <code>linteh init</code> writes
+this rule as a <code>command</code>; changing it to <code>lint</code> with <code>--pretty false</code> gives you the lines.</li></ul>
+<div class="codeblock"><pre><code class="language-text">✗ types-ts (error, 1)
+    src/http/handlers/refunds.ts:12:9  error TS2322: Type 'string | number' is not assignable to type 'number'.</code></pre></div>
+<h2 id="python">Python <a class="anchor" href="#python" aria-label="Link to this heading">#</a></h2>
+<h3 id="ruff">Ruff <a class="anchor" href="#ruff" aria-label="Link to this heading">#</a></h3>
+<p>Catches Python bugs (unused imports and names, mutable defaults, shadowed built-ins) and style, very quickly. Worth
+it because it is fast enough to run after every single edit without anyone noticing.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> ruff
+<span class="t-k">kind:</span> lint
+<span class="t-k">message:</span> |
+  Fix what Ruff reports, in the code. No `# noqa` to make it pass.
+<span class="t-k">files:</span> [<span class="t-s">"*.py"</span>]
+<span class="t-k">run:</span> .venv/bin/ruff check --output-format concise {files}</code></pre></div>
+<ul><li><strong><code>{files}</code></strong>: yes. Ruff finds the nearest <code>pyproject.toml</code> or <code>ruff.toml</code> for each file, so a project with
+several Python folders keeps each folder's settings.</li><li><code>--output-format concise</code> prints one <code>path:line:col: code message</code> line per finding.</li></ul>
+<div class="codeblock"><pre><code class="language-text">✗ ruff (error, 1)
+    worker/acme_worker/refunds.py:2:8  F401 [*] `os` imported but unused</code></pre></div>
+<h3 id="mypy">mypy <a class="anchor" href="#mypy" aria-label="Link to this heading">#</a></h3>
+<p>Catches type errors in Python: the function that says it returns <code>int</code> and returns <code>str</code>. Worth it in a typed
+codebase, where a type hole the agent opens today is tomorrow's <code>AttributeError</code> in production.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> types-python
+<span class="t-k">kind:</span> lint
+<span class="t-k">message:</span> |
+  The types must check. Fix the type, not the check: <span class="t-n">no</span> `# type: ignore`.
+<span class="t-k">files:</span> [<span class="t-s">"*.py"</span>, <span class="t-s">"pyproject.toml"</span>, <span class="t-s">"mypy.ini"</span>]
+<span class="t-k">run:</span> .venv/bin/mypy .
+<span class="t-k">timeout:</span> 3m</code></pre></div>
+<ul><li><strong>Whole project</strong>: mypy follows imports across modules, so give it the package (<code>.</code>, or <code>src</code>), not a file list.</li><li>Its output, <code>path:line: error: message</code>, is placed on the line.</li><li>When the Python code sits in a subfolder with its own <code>pyproject.toml</code>, name both:
+<code>.venv/bin/mypy --config-file worker/pyproject.toml worker</code>.</li></ul>
+<div class="codeblock"><pre><code class="language-text">✗ types-python (error, 1)
+    worker/acme_worker/refunds.py:12  error: Incompatible return value type (got "str", expected "int")  [return-value]</code></pre></div>
+<h2 id="go">Go <a class="anchor" href="#go" aria-label="Link to this heading">#</a></h2>
+<h3 id="go-vet">go vet <a class="anchor" href="#go-vet" aria-label="Link to this heading">#</a></h3>
+<p>Catches mistakes that compile fine and fail at run time: a <code>Printf</code> verb that does not match its argument, a copied
+lock, an unreachable line. It comes with Go, so it costs nothing to add.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> go-vet
+<span class="t-k">kind:</span> lint
+<span class="t-k">message:</span> |
+  Fix what go vet reports: each one is a real bug the compiler lets through.
+<span class="t-k">files:</span> [<span class="t-s">"*.go"</span>, <span class="t-s">"go.mod"</span>]
+<span class="t-k">run:</span> go vet ./...</code></pre></div>
+<ul><li><strong>Whole project</strong>: vet works on packages, so <code>./...</code> it is. It runs only when a change touches a Go file.</li></ul>
+<div class="codeblock"><pre><code class="language-text">✗ go-vet (error, 1)
+    pkg/orders/orders.go:16:20  fmt.Printf format %d has arg "sum" of wrong type string</code></pre></div>
+<h3 id="golangci-lint">golangci-lint <a class="anchor" href="#golangci-lint" aria-label="Link to this heading">#</a></h3>
+<p>Runs <code>go vet</code> and dozens of other Go linters at once, as your <code>.golangci.yml</code> chooses: unchecked errors, dead code,
+risky conversions. Worth it for the <code>errcheck</code> findings alone.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> golangci-lint
+<span class="t-k">kind:</span> lint
+<span class="t-k">message:</span> |
+  Fix what golangci-lint reports, in the code. No //nolint to make it pass.
+<span class="t-k">files:</span> [<span class="t-s">"*.go"</span>, <span class="t-s">"go.mod"</span>, <span class="t-s">".golangci.yml"</span>]
+<span class="t-k">run:</span> golangci-lint run ./...
+<span class="t-k">timeout:</span> 10m</code></pre></div>
+<ul><li><strong>Whole project</strong>, like vet. <code>linteh init</code> writes this rule when it finds a golangci-lint config, and <code>go-vet</code>
+otherwise.</li></ul>
+<div class="codeblock"><pre><code class="language-text">✗ golangci-lint (error, 2)
+    pkg/orders/orders.go:16:20  printf: fmt.Printf format %d has arg "sum" of wrong type string (govet)
+    pkg/orders/orders.go:22:18  Error return value is not checked (errcheck)</code></pre></div>
+<h2 id="rust">Rust <a class="anchor" href="#rust" aria-label="Link to this heading">#</a></h2>
+<h3 id="clippy">Clippy <a class="anchor" href="#clippy" aria-label="Link to this heading">#</a></h3>
+<p>Catches Rust mistakes and code that fights the language: needless clones, <code>unwrap</code> on a <code>Result</code> you meant to handle,
+a loop that is really an iterator.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> clippy
+<span class="t-k">kind:</span> lint
+<span class="t-k">message:</span> |
+  Fix what Clippy reports, in the code. No <span class="t-c">#[allow(...)] to make it pass.</span>
+<span class="t-k">files:</span> [<span class="t-s">"*.rs"</span>, <span class="t-s">"Cargo.toml"</span>]
+<span class="t-k">run:</span> cargo clippy --quiet --message-format short -- -D warnings
+<span class="t-k">timeout:</span> 10m</code></pre></div>
+<ul><li><strong>Whole project</strong>: Clippy checks the crate. <code>--message-format short</code> prints one <code>path:line:col: message</code> line per
+finding; <code>-D warnings</code> makes every warning count.</li></ul>
+<h2 id="ruby">Ruby <a class="anchor" href="#ruby" aria-label="Link to this heading">#</a></h2>
+<h3 id="rubocop">RuboCop <a class="anchor" href="#rubocop" aria-label="Link to this heading">#</a></h3>
+<p>Catches Ruby bugs (a useless assignment, a shadowed variable) and holds the style in <code>.rubocop.yml</code>. Worth it so a
+Ruby review is about behaviour, not about <code>return</code> keywords.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> rubocop
+<span class="t-k">kind:</span> lint
+<span class="t-k">message:</span> |
+  Fix what RuboCop reports, in the code. No rubocop:disable comment to make it pass.
+<span class="t-k">files:</span> [<span class="t-s">"*.rb"</span>, <span class="t-s">"Gemfile"</span>, <span class="t-s">"*.gemspec"</span>, <span class="t-s">"Rakefile"</span>]
+<span class="t-k">run:</span> bundle exec rubocop --format emacs --force-exclusion {files}</code></pre></div>
+<ul><li><strong><code>{files}</code></strong>: yes. <strong><code>--force-exclusion</code></strong> keeps the <code>Exclude:</code> list in <code>.rubocop.yml</code> in force for files passed
+by name; without it, a changed file under <code>vendor/</code> would be linted anyway.</li><li><code>--format emacs</code> prints <code>path:line:col: message</code>, one line each.</li></ul>
+<div class="codeblock"><pre><code class="language-text">✗ rubocop (error, 2)
+    lib/order.rb:7:22  C: [Correctable] Style/SelfAssignment: Use self-assignment shorthand `+=`.
+    lib/order.rb:8:5  C: [Correctable] Style/RedundantReturn: Redundant `return` detected.</code></pre></div>
+<h2 id="shell-scripts">Shell scripts <a class="anchor" href="#shell-scripts" aria-label="Link to this heading">#</a></h2>
+<h3 id="shellcheck">ShellCheck <a class="anchor" href="#shellcheck" aria-label="Link to this heading">#</a></h3>
+<p>Catches the traps of shell: an unquoted variable that splits on a space, a <code>cd</code> that fails silently, a test that is
+always true. Worth it because deploy scripts are where these bite, and they are rarely tested.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> shellcheck
+<span class="t-k">kind:</span> lint
+<span class="t-k">message:</span> |
+  Fix what ShellCheck reports. Quote your variables; a deploy script that splits a path <span class="t-n">on</span> a space is a bad day.
+<span class="t-k">files:</span> [<span class="t-s">"*.sh"</span>, <span class="t-s">"*.bash"</span>]
+<span class="t-k">run:</span> shellcheck -f gcc {files}</code></pre></div>
+<ul><li><strong><code>{files}</code></strong>: yes. <code>-f gcc</code> prints <code>path:line:col: level: message [SCxxxx]</code>.</li></ul>
+<div class="codeblock"><pre><code class="language-text">✗ shellcheck (error, 2)
+    bin/deploy.sh:6:50  note: Double quote to prevent globbing and word splitting. [SC2086]
+    bin/deploy.sh:6:55  note: Double quote to prevent globbing and word splitting. [SC2086]</code></pre></div>
+<h2 id="dockerfiles">Dockerfiles <a class="anchor" href="#dockerfiles" aria-label="Link to this heading">#</a></h2>
+<h3 id="hadolint">hadolint <a class="anchor" href="#hadolint" aria-label="Link to this heading">#</a></h3>
+<p>Catches Dockerfile mistakes: an unpinned base image, <code>apt-get</code> without cleaning up, a <code>cd</code> in a <code>RUN</code>, and it runs
+ShellCheck on the <code>RUN</code> lines too. Worth it because an image is built from the Dockerfile for years after the person
+who wrote it moved on.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> hadolint
+<span class="t-k">kind:</span> lint
+<span class="t-k">message:</span> |
+  Fix what hadolint reports in the Dockerfile. It reads the build the way the image's next maintainer will.
+<span class="t-k">files:</span> [<span class="t-s">"Dockerfile"</span>, <span class="t-s">"*.Dockerfile"</span>, <span class="t-s">"Containerfile"</span>]
+<span class="t-k">run:</span> hadolint --failure-threshold warning {files}</code></pre></div>
+<ul><li><strong><code>{files}</code></strong>: yes. A pattern without a slash, such as <code>Dockerfile</code>, matches that name in every folder.</li><li><code>--failure-threshold warning</code> lets <code>info</code> notes pass. Every line hadolint prints is shown when the rule fails, so
+a note you want gone for good goes in <code>.hadolint.yaml</code> (<code>ignored:</code>).</li></ul>
+<div class="codeblock"><pre><code class="language-text">✗ hadolint (error, 1)
+    worker/Dockerfile:1  DL3007 warning: Using latest is prone to errors if the image will ever update. Pin the version explicitly to a release tag</code></pre></div>
+<h2 id="markdown">Markdown <a class="anchor" href="#markdown" aria-label="Link to this heading">#</a></h2>
+<h3 id="markdownlint">markdownlint <a class="anchor" href="#markdownlint" aria-label="Link to this heading">#</a></h3>
+<p>Catches Markdown that renders differently from what was meant: a heading glued to a paragraph, a list with mixed
+markers, a skipped heading level. Worth it for a docs folder the agent writes in as often as the code.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> markdownlint
+<span class="t-k">kind:</span> lint
+<span class="t-k">severity:</span> warn
+<span class="t-k">message:</span> |
+  Tidy the Markdown markdownlint names (headings, lists, blank lines), so the docs render the same everywhere.
+<span class="t-k">files:</span> [<span class="t-s">"*.md"</span>]
+<span class="t-k">run:</span> node_modules/.bin/markdownlint-cli2 {files}</code></pre></div>
+<ul><li><strong><code>{files}</code></strong>: yes. The ignores in <code>.markdownlint-cli2.jsonc</code> still apply to files passed by name.</li><li><code>severity: warn</code> tells the agent and the review, and fails nothing. Make it <code>error</code> once the docs are clean.</li></ul>
+<div class="codeblock"><pre><code class="language-text">! markdownlint (warn, 2)
+    README.md:6  error MD022/blanks-around-headings Headings should be surrounded by blank lines [Expected: 1; Actual: 0; Above] [Context: "## Refunds"]</code></pre></div>
+<h2 id="your-own-patterns">Your own patterns <a class="anchor" href="#your-own-patterns" aria-label="Link to this heading">#</a></h2>
+<h3 id="semgrep">Semgrep <a class="anchor" href="#semgrep" aria-label="Link to this heading">#</a></h3>
+<p>Catches patterns you write yourself, read as code rather than as text: <code>$CUR.execute(f"...")</code> matches a formatted
+SQL string however the call is spaced or split over lines. Worth it for the rules that are too structural for a
+<code>banned</code> pattern and too specific for a general linter.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> semgrep
+<span class="t-k">kind:</span> lint
+<span class="t-k">message:</span> |
+  A pattern in .semgrep.yml matched; its own message says what to do instead. Fix the code: if a pattern is wrong,
+  change .semgrep.yml in its own pull request.
+<span class="t-k">files:</span> [<span class="t-s">"*.py"</span>, <span class="t-s">"*.ts"</span>, <span class="t-s">"*.js"</span>]
+<span class="t-k">run:</span> .venv/bin/semgrep scan --config .semgrep.yml --error --metrics <span class="t-n">off</span> --disable-version-check --quiet --emacs {files}</code></pre></div>
+<p>And the patterns, in <code>.semgrep.yml</code> at the top of the project:</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">rules:</span>
+<span class="t-k">  - id:</span> sql-from-a-format-string
+<span class="t-k">    languages:</span> [python]
+<span class="t-k">    severity:</span> ERROR
+<span class="t-k">    message:</span> Pass the values as parameters (cur.execute(sql, params)), never formatted into the SQL.
+<span class="t-k">    pattern-either:</span>
+<span class="t-k">      - pattern:</span> $CUR.execute(f<span class="t-s">"..."</span>, ...)
+<span class="t-k">      - pattern:</span> $CUR.execute(<span class="t-s">"..."</span> % ..., ...)
+<span class="t-k">      - pattern:</span> $CUR.execute(<span class="t-s">"..."</span>.format(...), ...)</code></pre></div>
+<ul><li><strong><code>{files}</code></strong>: yes. <code>--config .semgrep.yml</code> reads your patterns from the repository, <code>--error</code> fails on a match,
+and <code>--emacs</code> prints one <code>path:line:col:</code> line per match.</li></ul>
+<div class="codeblock"><pre><code class="language-text">✗ semgrep (error, 1)
+    worker/acme_worker/refunds.py:10:5  error(sql-from-a-format-string):    cur.execute(f"INSERT INTO refunds (order_id, cents) VALUES ('{order_id}', {cents})"):Pass the values as parameters (cur.execute(sql, params)), never formatted into the SQL.</code></pre></div>
+<p>When a plain regular expression is enough (<code>console.log</code> in <code>src/</code>), a <a href="linteh.html#banned-a-pattern-that-must-not-appear">banned rule</a>
+does it with no tool to install.</p>
+<h2 id="secrets">Secrets <a class="anchor" href="#secrets" aria-label="Link to this heading">#</a></h2>
+<h3 id="gitleaks">gitleaks <a class="anchor" href="#gitleaks" aria-label="Link to this heading">#</a></h3>
+<p>Catches API keys, tokens and private keys in the code before they reach a commit. Worth it because an agent copies
+what it sees, and a key that is pushed must be revoked, not just deleted.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> secrets
+<span class="t-k">kind:</span> lint
+<span class="t-k">message:</span> |
+  A secret is in the code. Take it out, read it from the environment or the secret store, and tell a person: a key
+  that reached a commit must be revoked and replaced, not just deleted.
+<span class="t-k">run:</span> gitleaks dir --no-banner --redact -l warn -f template --report-template .gitleaks.tmpl -r - .</code></pre></div>
+<p>With this one-line template in <code>.gitleaks.tmpl</code>, so each finding prints as <code>path:line:col:</code> and lands on its line:</p>
+<div class="codeblock"><pre><code class="language-text">{{ range . }}{{ .File }}:{{ .StartLine }}:{{ .StartColumn }}: {{ .RuleID }}: {{ .Description }}
+{{ end }}</code></pre></div>
+<ul><li><strong>Whole project</strong>, and no <code>files:</code>, so it runs on every check: secrets turn up in any kind of file.</li><li><code>--redact</code> keeps the secret itself out of the report, and so out of the agent's context and your CI log.</li></ul>
+<div class="codeblock"><pre><code class="language-text">✗ secrets (error, 1)
+    worker/acme_worker/settings.py:1:15  stripe-access-token: Found a Stripe Access Token, posing a risk to payment processing services and sensitive financial data.</code></pre></div>
+<h2 id="your-own-script-as-a-linter">Your own script as a linter <a class="anchor" href="#your-own-script-as-a-linter" aria-label="Link to this heading">#</a></h2>
+<p>Anything you can check with a script can be a rule. Print one <code>path:line: message</code> line per problem and exit 1,
+and a <code>lint</code> rule places each one on its line. This one checks that every text the code asks for is in every
+locale:</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> locales
+<span class="t-k">kind:</span> lint
+<span class="t-k">message:</span> |
+  Every text the code shows is in every locale: add the key to src/locales/en.json and fr.json, in the same change.
+<span class="t-k">files:</span> [<span class="t-s">"src/**/*.ts"</span>, <span class="t-s">"src/locales/*.json"</span>]
+<span class="t-k">run:</span> node bin/check-locales.mjs</code></pre></div>
+<div class="codeblock"><pre><code class="language-text">✗ locales (error, 2)
+    src/http/handlers/refunds.ts:14  "refund.created" is not in src/locales/fr.json
+    src/locales/fr.json:1  "refund.created" is in en.json but not here</code></pre></div>
+<p>A script that can only say yes or no is a <code>command</code> rule: its finding is the exit status and the end of what it
+printed. The whole script, and one that keeps <code>package.json</code> and the lockfile in step, are in
+<a href="linteh-example.html#your-own-checks">Linteh by example</a>.</p>
+<h2 id="troubleshooting">Troubleshooting <a class="anchor" href="#troubleshooting" aria-label="Link to this heading">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>What you see</th><th>Why</th><th>What to do</th></tr></thead><tbody><tr><td><code>exit status 127: ... command not found</code></td><td>The tool is not installed where the rule runs</td><td>Install it in the project (<code>npm install -D</code>, the venv) or on the CI machine, or fix the path in <code>run:</code></td></tr><tr><td><code>it is not a rule Linteh can read: yaml: ... mapping values are not allowed</code></td><td>A one-line <code>message:</code> with <code>: </code> in it</td><td>Write the message as a block: <code>message: |</code> and the text indented below</td></tr><tr><td>A message cut short in <code>linteh explain</code></td><td>A one-line message with <code> #</code> in it: the rest became a YAML comment</td><td>The same: a block message</td></tr><tr><td><code>(the project) exit status 1:</code> with the tool's output, where you expected lines</td><td>The tool's output names no file of the project as <code>path:line</code></td><td>Ask the tool for a one-line format (the flags above), or keep it as a <code>command</code> rule</td></tr><tr><td>ESLint fails with <code>File ignored because of a matching ignore pattern</code></td><td>A changed file your ESLint config ignores was passed to it</td><td>Add <code>--no-warn-ignored</code></td></tr><tr><td><code>not run: it runs a command, and this project is not trusted yet</code></td><td>Lint and command rules wait for your trust</td><td>Review the rules, then <code>maple-harness trust approve</code></td></tr><tr><td><code>not run: the change touched none of its files</code></td><td>Nothing in the change matches the rule's <code>files:</code></td><td>Nothing to do: the rule had nothing to look at. <code>--all</code> runs it on the whole project</td></tr><tr><td><code>did not finish in 5m0s</code></td><td>The tool ran past the rule's <code>timeout</code></td><td>Raise <code>timeout:</code>, or give it <code>{files}</code> so a change checks less</td></tr></tbody></table></div>
+<h2 id="see-also">See also <a class="anchor" href="#see-also" aria-label="Link to this heading">#</a></h2>
+<ul class="cards-grid"><li><a href="linteh-example.html">Linteh by example</a> A whole project's rules, linters and conventions together, with real output.</li><li><a href="linteh.html">Linteh reference</a> Every field, every kind, the commands and their exit statuses.</li><li><a href="guide-linteh.html">Teach Maple your project's rules</a> Set Linteh up in a few minutes.</li><li><a href="guide-linteh-ci.html">Put your rules in CI</a> GitHub Actions, GitLab and a pre-push hook.</li></ul>
+</article>
+<nav class="pn" aria-label="Previous and next pages"><div class="mset m-single"><a class="prev" href="../docs/linteh.html" rel="prev"><small>Previous</small>Linteh: your project&#x27;s own rules</a><a class="next" href="../docs/linteh-example.html" rel="next"><small>Next</small>Linteh by example: a whole project&#x27;s rules</a></div></nav>
+<footer class="foot"><p class="links">Maple Harness documentation · Copyright © 2026 Kinn Coelho Juliao ·
+<a href="../docs/license.html">Licence</a> · <a href="../index.html">Home</a> · <a href="https://github.com/kinncj/maple-harness-dist/releases" rel="noopener">Releases</a></p>
+<p class="sig">Made with <span role="img" aria-label="love">❤️</span> by Kinn Coelho Juliao in Ottawa, eh — fuelled by double-doubles, bud. <span role="img" aria-label="maple leaf">🍁</span></p></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#at-a-glance">At a glance</a></li><li><a href="#before-you-copy">Before you copy</a></li><li><a href="#javascript-and-typescript">JavaScript and TypeScript</a><ol><li><a href="#eslint">ESLint</a></li><li><a href="#biome">Biome</a></li><li><a href="#prettier">Prettier</a></li><li><a href="#typescript-tsc">TypeScript (tsc)</a></li></ol></li><li><a href="#python">Python</a><ol><li><a href="#ruff">Ruff</a></li><li><a href="#mypy">mypy</a></li></ol></li><li><a href="#go">Go</a><ol><li><a href="#go-vet">go vet</a></li><li><a href="#golangci-lint">golangci-lint</a></li></ol></li><li><a href="#rust">Rust</a><ol><li><a href="#clippy">Clippy</a></li></ol></li><li><a href="#ruby">Ruby</a><ol><li><a href="#rubocop">RuboCop</a></li></ol></li><li><a href="#shell-scripts">Shell scripts</a><ol><li><a href="#shellcheck">ShellCheck</a></li></ol></li><li><a href="#dockerfiles">Dockerfiles</a><ol><li><a href="#hadolint">hadolint</a></li></ol></li><li><a href="#markdown">Markdown</a><ol><li><a href="#markdownlint">markdownlint</a></li></ol></li><li><a href="#your-own-patterns">Your own patterns</a><ol><li><a href="#semgrep">Semgrep</a></li></ol></li><li><a href="#secrets">Secrets</a><ol><li><a href="#gitleaks">gitleaks</a></li></ol></li><li><a href="#your-own-script-as-a-linter">Your own script as a linter</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#see-also">See also</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../docs/site.js?v=158a6821" defer></script>
+</body>
+</html>
