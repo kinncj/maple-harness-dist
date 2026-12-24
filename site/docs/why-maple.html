@@ -28,18 +28,23 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/index.html">Quick start</a></li><li aria-current="page">Why choose Maple?</li></ol></div><div class="mset m-teams"><ol><li><a href="../docs/teams-and-hubs.html">Docs</a></li><li><a href="../docs/whats-new-4.0.html">Quick start</a></li><li aria-current="page">Why choose Maple?</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Quick start</span><span class="rt" title="Estimated at about 220 words a minute">9 min read</span></p>
+<p class="eyebrow"><span class="eb">Quick start</span><span class="rt" title="Estimated at about 220 words a minute">15 min read</span></p>
 <h1 id="why-choose-maple">Why choose Maple? <a class="anchor" href="#why-choose-maple" aria-label="Link to this heading">#</a></h1>
-<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#mutants-in-any-language">Mutants, in any language</a></li><li><a href="#done-is-a-check-maple-ran-itself">"Done" is a check Maple ran itself</a></li><li><a href="#reported-or-estimated-always-labelled">Reported or estimated, always labelled</a></li><li><a href="#other-agents-can-hand-it-work">Other agents can hand it work</a></li><li><a href="#every-setting-in-a-ui-with-its-help">Every setting in a UI, with its help</a></li><li><a href="#routing-that-says-why">Routing that says why</a></li><li><a href="#one-proxy-for-every-tool">One proxy for every tool</a></li><li><a href="#your-own-team-hub">Your own team hub</a></li><li><a href="#the-harness-does-part-of-the-job-itself">The harness does part of the job itself</a></li><li><a href="#measured-not-promised">Measured, not promised</a><ol><li><a href="#against-github-copilot-cli-on-the-same-model">Against GitHub Copilot CLI, on the same model</a></li><li><a href="#an-outside-team-a-real-feature">An outside team, a real feature</a></li></ol></li><li><a href="#see-also">See also</a></li></ol></details>
+<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#tell-it-once-and-it-holds-every-time">Tell it once, and it holds every time</a></li><li><a href="#mutants-in-any-language">Mutants, in any language</a></li><li><a href="#done-is-a-check-maple-ran-itself">"Done" is a check Maple ran itself</a></li><li><a href="#reported-or-estimated-always-labelled">Reported or estimated, always labelled</a></li><li><a href="#other-agents-can-hand-it-work">Other agents can hand it work</a></li><li><a href="#every-setting-in-a-ui-with-its-help">Every setting in a UI, with its help</a></li><li><a href="#routing-that-says-why">Routing that says why</a></li><li><a href="#one-proxy-for-every-tool">One proxy for every tool</a></li><li><a href="#your-own-team-hub">Your own team hub</a></li><li><a href="#it-works-while-you-sleep">It works while you sleep</a></li><li><a href="#your-phone-is-the-remote">Your phone is the remote</a></li><li><a href="#it-remembers-your-project">It remembers your project</a></li><li><a href="#it-keeps-you-going">It keeps you going</a></li><li><a href="#careful-with-your-machine">Careful with your machine</a></li><li><a href="#the-harness-does-part-of-the-job-itself">The harness does part of the job itself</a></li><li><a href="#measured-not-promised">Measured, not promised</a><ol><li><a href="#against-github-copilot-cli-on-the-same-model">Against GitHub Copilot CLI, on the same model</a></li><li><a href="#an-outside-team-a-real-feature">An outside team, a real feature</a></li></ol></li><li><a href="#see-also">See also</a></li></ol></details>
 
 <p class="lede"><strong>Predictable by design: what Maple can do in code, it does in code, the same way every time.</strong></p>
-<p>Maple Harness is a coding agent that proves its work, says what it cost and why it chose each model, and brings its
-own proxy for every tool you use. This page gives the reasons to choose it, starting with the ones you won't find
-elsewhere, then the measured results. The whole lineup is in <a href="whats-inside.html#everything-in-the-box">Everything in the box</a>.</p>
+<p>Maple Harness is a coding agent that proves its work, holds your project's own rules, says what it cost and why it
+chose each model, and brings its own proxy for every tool you use. It builds from an idea to a tested branch while
+you sleep, remembers your project between sessions, takes your approvals from your phone, and keeps going when a
+provider doesn't. Bring your own models, cloud or local: Maple makes them work like a team that checks itself.</p>
+<p>This page gives the reasons to choose it, starting with the ones you won't find elsewhere, then the measured
+results. The whole lineup is in <a href="whats-inside.html#everything-in-the-box">Everything in the box</a>.</p>
 <section class="panel panel-plain" aria-labelledby="in-plain-words"><p class="panel-tag" aria-hidden="true">The short version</p>
 <h2 id="in-plain-words">In plain words <a class="anchor" href="#in-plain-words" aria-label="Link to this heading">#</a></h2>
 <p>What Maple does that sets it apart:</p>
-<ul><li><strong><a href="#mutants-in-any-language">Mutants, in any language.</a></strong> Maple breaks the new code on purpose to check that the
+<ul><li><strong><a href="#tell-it-once-and-it-holds-every-time">Tell it once, and it holds every time.</a></strong> Linteh ("lint, eh?") turns
+your corrections into rules that live in your repository and are checked after every edit, in every review and in
+CI, in any language.</li><li><strong><a href="#mutants-in-any-language">Mutants, in any language.</a></strong> Maple breaks the new code on purpose to check that the
 tests notice.</li><li><strong><a href="#done-is-a-check-maple-ran-itself">"Done" is a check Maple ran itself.</a></strong> On a clean copy of the final commit,
 after the tests were seen to fail first.</li><li><strong><a href="#reported-or-estimated-always-labelled">Reported or estimated, always labelled.</a></strong> What your provider reports
 is shown as reported; every figure Maple works out itself is labelled estimated.</li><li><strong><a href="#other-agents-can-hand-it-work">Other agents can hand it work.</a></strong> Over A2A, with your approvals still in force.</li><li><strong><a href="#every-setting-in-a-ui-with-its-help">Every setting in a UI, with its help.</a></strong> In <code>/settings</code> and on the setup
@@ -48,8 +53,47 @@ page, each with a (?) that says what it does and its default.</li></ul>
 <ul><li><strong><a href="#routing-that-says-why">Routing that says why.</a></strong> Ask for <code>auto</code> and see, for every request, the model it
 picked and the reason.</li><li><strong><a href="#one-proxy-for-every-tool">One proxy for every tool.</a></strong> On your machine, local models included.</li><li><strong><a href="#your-own-team-hub">Your own team hub.</a></strong> Self-hosted, company sign-in at the proxy, a budget for each person,
 and hubs that chain.</li></ul>
+<p>And what you'll wonder how you lived without:</p>
+<ul><li><strong><a href="#it-works-while-you-sleep">It works while you sleep.</a></strong> Goals, loops and whole builds that keep going
+unattended, wait on CI, and leave a pull request kept green.</li><li><strong><a href="#your-phone-is-the-remote">Your phone is the remote.</a></strong> Follow, steer and approve from anywhere.</li><li><strong><a href="#it-remembers-your-project">It remembers your project.</a></strong> Notes, a map of your code and search by meaning, so
+no session starts from zero.</li><li><strong><a href="#it-keeps-you-going">It keeps you going.</a></strong> Fallbacks across accounts and providers, caches that reuse what
+was already paid for, and budgets that stop surprises.</li><li><strong><a href="#careful-with-your-machine">Careful with your machine.</a></strong> A sandbox for its commands, file rules, and approvals
+that mean something.</li></ul>
 <p>Underneath all of it, <a href="#the-harness-does-part-of-the-job-itself">the harness does part of the job itself</a>, and the
 <a href="#measured-not-promised">measured results</a> are below.</p></section>
+<h2 id="tell-it-once-and-it-holds-every-time">Tell it once, and it holds every time <a class="anchor" href="#tell-it-once-and-it-holds-every-time" aria-label="Link to this heading">#</a></h2>
+<p>You know the feeling. You tell an agent "we don't call the web layer from the domain", it says "good catch!", and
+two days later it does it again, as cheerful as a golden retriever in fresh snow. A note in a prompt is a hope. A
+rule is a fact.</p>
+<p><strong>What it does.</strong> <a href="linteh.html">Linteh</a> (say it <em>lint-ay</em>: "lint, eh?") keeps your project's own rules in
+<code>.mapleharness/linteh/</code>, one small YAML file per rule, committed and reviewed like code. A rule can ban a pattern
+(<code>console.log</code> in <code>src/</code>), keep layers apart (the domain never imports the web layer, read from the import lines of
+TypeScript, Python, Go, Rust, Java, C#, Ruby, PHP and more), hold a convention (a test beside every component, the
+changelog with every change), or run your own linter, type check or any command. Every rule carries a message
+written for the agent, the why and what to do instead, and examples it must flag and pass, which are its own tests:
+a rule that would miss its own bad example is refused before it is ever saved.</p>
+<p>Then Maple holds the line, in code, the same way every time:</p>
+<ul><li><strong>After every edit,</strong> the agent is told what a rule flagged in the file it just wrote, with the rule's reason, and
+fixes it on its next turn. No reviewer needed, no tokens spent finding it.</li><li><strong>In <a href="reviews.html"><code>/review</code></a> and <a href="get-shit-done.html"><code>/get-shit-done</code></a>,</strong> a rule's finding is a fact, not an
+opinion to vote on: an error rule must be fixed, and it counts as fixed only when the rule stops firing. A run is
+held to the rules as your checkout has them.</li><li><strong>In CI,</strong> <code>maple-harness linteh check --ci</code> runs the same rules with no model at all, and <code>--sarif</code> puts the
+findings on the pull request's lines in code scanning.</li><li><strong>The escape-hatch guard comes in the box.</strong> Seven rules warn when a change adds a lint-off comment, a suppressed
+compiler warning, a bare <code>@ts-expect-error</code>, a coverage opt-out, a sleep in a test, a zero-delay timer or a comment
+explaining a workaround, and each names what to do instead. Agents copy what they find; these stop the copies
+at the first one.</li><li><strong>Corrections become rules.</strong> Correct the same kind of thing twice and the agent proposes a rule, examples
+included, and asks you: approve, edit, or no. With nobody there, the proposal waits for you and never runs.</li><li><strong><a href="commands.html"><code>/garden</code></a></strong> finds a pattern already spreading through your code and proposes the rule that stops
+new copies, with the cleanup of the old ones, as one change. <strong><code>/feature-map</code></strong> keeps a map of your app's
+features and how to reach and check each one, so "the thing in the left sidebar" means the same thing every
+session.</li></ul>
+<p><strong>Why it matters.</strong> The rules your team learned the hard way stop living in someone's head, or in a prompt the agent
+may skim. They are in the repository, versioned, reviewed, tested, and enforced for every person and every agent,
+in a session, a run, a review and CI alike. Set it up in a couple of minutes: <code>maple-harness linteh init</code> reads the
+linters and type checks you already have and proposes a starter set.</p>
+<figure>
+<img class="shot shot-light" src="../img/docs/linteh-check-light.webp" alt="maple-harness linteh check in the acme-api demo project: two warnings (sleep-in-tests on a new time.Sleep in a test, file-has-test on a new refund.go with no test beside it) and two errors (orders-no-http: refund.go imports net/http; no-print: a new fmt.Println), each with the rule&#x27;s why, then 10 rule(s) checked the change: 2 error(s), 2 warning(s), and echo $? printing 3" width="1000" height="247" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/linteh-check-dark.webp" alt="maple-harness linteh check in the acme-api demo project: two warnings (sleep-in-tests on a new time.Sleep in a test, file-has-test on a new refund.go with no test beside it) and two errors (orders-no-http: refund.go imports net/http; no-print: a new fmt.Println), each with the rule&#x27;s why, then 10 rule(s) checked the change: 2 error(s), 2 warning(s), and echo $? printing 3" width="1000" height="247" loading="lazy" decoding="async">
+<figcaption>A refund feature checked before it is committed: two errors to fix, two warnings to think about, each with its reason. (a demo project)</figcaption>
+</figure>
+<p>See <a href="guide-linteh.html">Teach Maple your project's rules</a> and the <a href="linteh.html">Linteh reference</a>.</p>
 <h2 id="mutants-in-any-language">Mutants, in any language <a class="anchor" href="#mutants-in-any-language" aria-label="Link to this heading">#</a></h2>
 <p><strong>What it does.</strong> After a change's tests pass, Maple plants small bugs in the lines the change touched (a <code>&lt;</code> made
 <code>&lt;=</code>, a condition turned around), one at a time, in a throwaway copy of your project, and runs your tests on each.
@@ -136,8 +180,46 @@ person on one laptop keeps the simple setup.</p>
 </figure>
 <p>See <a href="which-setup.html">Which setup do I need?</a>, <a href="teams-and-hubs.html">Share Maple with a team</a> and
 <a href="chaining.html">Chain proxies into hubs</a>.</p>
+<h2 id="it-works-while-you-sleep">It works while you sleep <a class="anchor" href="#it-works-while-you-sleep" aria-label="Link to this heading">#</a></h2>
+<p><strong>What it does.</strong> Give it a <a href="loops.html#a-goal-keep-going-until-it-holds">goal</a> with a check it must pass, and Maple
+keeps working, turn after turn, until the check holds, waiting on CI between turns instead of guessing.
+<a href="get-shit-done.html"><code>/get-shit-done</code></a> takes an idea to a spec, a crew, tests seen to fail first, and a branch proven
+to work. <a href="ship-and-steward.html">Ship and the steward</a> turn the finished run into a draft pull request and keep it
+green: CI failures read and fixed, and what reviewers ask for in comments acted on. Every question it would ask you has an unattended
+answer, decided and recorded, so nothing waits on a person who is asleep.</p>
+<p><strong>Why it matters.</strong> You go to bed with an idea and wake up to a pull request and a report of every check it ran.
+Maple builds Maple this way: see <a href="guide-maple-ships-maple.html">Maple ships Maple</a>.</p>
+<h2 id="your-phone-is-the-remote">Your phone is the remote <a class="anchor" href="#your-phone-is-the-remote" aria-label="Link to this heading">#</a></h2>
+<p><strong>What it does.</strong> <a href="remote-control.html">Remote control</a> pairs your phone with a scan: you see the session live, send
+messages, steer a running turn, answer its questions, approve or decline what it asks, and run its commands, from
+a page that installs to your Home Screen. Notifications tell you when it needs you or is done.</p>
+<p><strong>Why it matters.</strong> Long work doesn't chain you to your desk. Grab a double-double; your agent will text.</p>
+<p>See <a href="guide-phone.html">Drive Maple from your phone</a>.</p>
+<h2 id="it-remembers-your-project">It remembers your project <a class="anchor" href="#it-remembers-your-project" aria-label="Link to this heading">#</a></h2>
+<p><strong>What it does.</strong> Maple keeps <a href="whats-inside.html#project-memory-and-the-code-map">notes about your project</a> and how
+you work, builds a map of your code's symbols and who uses them, and can
+<a href="search-by-meaning.html">search by meaning</a>. In a long conversation, what leaves the model's view is kept and
+searchable instead of lost. Your <a href="preferences.html">MAPLE.md</a> and your Claude Code agents, commands, skills, hooks and
+MCP servers are read as they are.</p>
+<p><strong>Why it matters.</strong> The agent doesn't rediscover your project every morning, and the model doesn't spend its turns
+grepping for where a function lives.</p>
+<h2 id="it-keeps-you-going">It keeps you going <a class="anchor" href="#it-keeps-you-going" aria-label="Link to this heading">#</a></h2>
+<p><strong>What it does.</strong> The proxy <a href="whats-inside.html#fallbacks">moves to another account or provider</a> when one is down or
+out of quota, watches each provider's health, and shapes requests so your
+<a href="whats-inside.html#requests-shaped-for-your-providers-cache">provider's cache</a> can reuse what it already read. A
+<a href="whats-inside.html#the-response-cache">response cache</a> and a <a href="semantic-cache.html">semantic cache</a> answer what was
+already answered, and <a href="whats-inside.html#budgets-and-alerts">budgets and alerts</a> say before the bill does.</p>
+<p><strong>Why it matters.</strong> A provider having a bad day is not your bad day, and what you already paid for is not paid for
+twice.</p>
+<h2 id="careful-with-your-machine">Careful with your machine <a class="anchor" href="#careful-with-your-machine" aria-label="Link to this heading">#</a></h2>
+<p><strong>What it does.</strong> Commands run in a <a href="sandbox.html">sandbox</a> that fences in what they can touch, file rules keep the
+agent out of what isn't its business, and every change asks first unless you said it may.
+<a href="approvals.html">Approvals</a> can come from your terminal or your phone, and an unattended run decides by the rules you
+set and records what it decided.</p>
+<p><strong>Why it matters.</strong> You can let it work without watching every keystroke, and know exactly what it was allowed to do.</p>
 <h2 id="the-harness-does-part-of-the-job-itself">The harness does part of the job itself <a class="anchor" href="#the-harness-does-part-of-the-job-itself" aria-label="Link to this heading">#</a></h2>
-<p>Maple does part of the work in code, instead of asking the model. It runs your tests and checks, plants the mutants,
+<p>Maple does part of the work in code, instead of asking the model. It runs your tests and checks, holds every change to your
+project's <a href="#tell-it-once-and-it-holds-every-time">own rules</a>, plants the mutants,
 throws out review findings that don't point at a file and a line that exist, hands compile errors from your language
 servers straight back after each edit, runs a goal's check and waits on CI between turns, stops an agent that keeps
 failing at the same thing, and keeps requests in a shape your provider's cache can reuse. The model doesn't spend
@@ -175,7 +257,7 @@ Maple Harness was the fastest of the four runs. One feature, one run each: a rep
 <a href="../docs/license.html">Licence</a> · <a href="../index.html">Home</a> · <a href="https://github.com/kinncj/maple-harness-dist/releases" rel="noopener">Releases</a></p>
 <p class="sig">Made with <span role="img" aria-label="love">❤️</span> by Kinn Coelho Juliao in Ottawa, eh — fuelled by double-doubles, bud. <span role="img" aria-label="maple leaf">🍁</span></p></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#mutants-in-any-language">Mutants, in any language</a></li><li><a href="#done-is-a-check-maple-ran-itself">"Done" is a check Maple ran itself</a></li><li><a href="#reported-or-estimated-always-labelled">Reported or estimated, always labelled</a></li><li><a href="#other-agents-can-hand-it-work">Other agents can hand it work</a></li><li><a href="#every-setting-in-a-ui-with-its-help">Every setting in a UI, with its help</a></li><li><a href="#routing-that-says-why">Routing that says why</a></li><li><a href="#one-proxy-for-every-tool">One proxy for every tool</a></li><li><a href="#your-own-team-hub">Your own team hub</a></li><li><a href="#the-harness-does-part-of-the-job-itself">The harness does part of the job itself</a></li><li><a href="#measured-not-promised">Measured, not promised</a><ol><li><a href="#against-github-copilot-cli-on-the-same-model">Against GitHub Copilot CLI, on the same model</a></li><li><a href="#an-outside-team-a-real-feature">An outside team, a real feature</a></li></ol></li><li><a href="#see-also">See also</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#tell-it-once-and-it-holds-every-time">Tell it once, and it holds every time</a></li><li><a href="#mutants-in-any-language">Mutants, in any language</a></li><li><a href="#done-is-a-check-maple-ran-itself">"Done" is a check Maple ran itself</a></li><li><a href="#reported-or-estimated-always-labelled">Reported or estimated, always labelled</a></li><li><a href="#other-agents-can-hand-it-work">Other agents can hand it work</a></li><li><a href="#every-setting-in-a-ui-with-its-help">Every setting in a UI, with its help</a></li><li><a href="#routing-that-says-why">Routing that says why</a></li><li><a href="#one-proxy-for-every-tool">One proxy for every tool</a></li><li><a href="#your-own-team-hub">Your own team hub</a></li><li><a href="#it-works-while-you-sleep">It works while you sleep</a></li><li><a href="#your-phone-is-the-remote">Your phone is the remote</a></li><li><a href="#it-remembers-your-project">It remembers your project</a></li><li><a href="#it-keeps-you-going">It keeps you going</a></li><li><a href="#careful-with-your-machine">Careful with your machine</a></li><li><a href="#the-harness-does-part-of-the-job-itself">The harness does part of the job itself</a></li><li><a href="#measured-not-promised">Measured, not promised</a><ol><li><a href="#against-github-copilot-cli-on-the-same-model">Against GitHub Copilot CLI, on the same model</a></li><li><a href="#an-outside-team-a-real-feature">An outside team, a real feature</a></li></ol></li><li><a href="#see-also">See also</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../docs/site.js?v=158a6821" defer></script>
