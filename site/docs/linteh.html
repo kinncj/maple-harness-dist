@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en" data-mode="single" data-page-mode="single" data-modes="single teams" data-release="4.0.32">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://img.shields.io; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-BF8lQhtgeVCXDlPr5OC9tiAB7YDSzscaFtbbCEHELko='; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Linteh: your project&#x27;s own rules · Maple Harness docs</title>
+<meta name="description" content="Linteh (&quot;lint, eh?&quot;, said lint-ay) turns the things you keep correcting into checks that run the same way every time. A project keeps its rules in the repository, one small file per rule. Every sessio">
+<meta name="theme-color" content="#E4572E">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs/docs.css?v=f919a0db">
+<script>(function(){var r=document.documentElement;r.classList.add('js');var t;try{t=localStorage.getItem('maple-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';r.setAttribute('data-theme-auto','')}r.setAttribute('data-theme',t);var p=r.getAttribute('data-page-mode');try{if(p==='both'){var m=localStorage.getItem('maple-docs-mode');if(m&&(' '+r.getAttribute('data-modes')+' ').indexOf(' '+m+' ')>=0)r.setAttribute('data-mode',m)}else if(p)localStorage.setItem('maple-docs-mode',p)}catch(e){}try{var v=r.getAttribute('data-release');if(v&&localStorage.getItem('maple-release-dismissed')===v)r.classList.add('rel-off')}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="top">
+<button type="button" class="icon menu-btn" id="menu" aria-controls="side" aria-expanded="false" aria-label="Documentation menu"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<a class="brand" href="../index.html"><img src="../img/logo.svg" alt="Maple Harness home" width="118" height="30"></a>
+<a class="top-docs" href="../docs/index.html">Docs</a>
+<button type="button" class="find" id="find" data-docs="../docs/" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="find-l">Search the docs</span><kbd class="find-k" aria-hidden="true">Ctrl K</kbd></button>
+<button type="button" class="icon theme" id="theme" aria-label="Colour theme" title="Colour theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><path class="i-moon" d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/><g class="i-auto"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></g></svg></button>
+</header>
+<div class="relbar" role="region" aria-label="New release"><p>Maple Harness 4.0.32 released! <a href="https://github.com/kinncj/maple-harness-dist/releases/tag/v4.0.32" rel="noopener">What's new<span class="sr"> in 4.0.32</span></a></p><button type="button" class="relx" id="relx" aria-label="Dismiss the 4.0.32 release notice" title="Dismiss"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<div class="scrim" id="scrim"></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="Documentation"><div class="modebar"><p class="modebar-h" id="modes-h">Docs for</p><div class="modes" role="tablist" aria-labelledby="modes-h"><a class="mode" role="tab" data-m="single" href="../docs/index.html" aria-selected="true" tabindex="0">Single user</a><a class="mode" role="tab" data-m="teams" href="../docs/teams-and-hubs.html" aria-selected="false" tabindex="-1">Teams &amp; hubs</a></div><p class="mode-blurb mset m-single">One person, one machine: the agent, the proxy and your own usage.</p><p class="mode-blurb mset m-teams">Several people, from one shared proxy up to a hub of hubs.</p></div><div class="mset m-single"><a class="side-new" href="../docs/whats-new-4.0.html"><span class="side-new-dot" aria-hidden="true"></span>What&#x27;s new in 4.0</a><details class="sec" data-sec="guides"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M12 5.5h6l2.25 2.25L18 10h-6M12 12.5H6l-2.25 2.25L6 17h6"/></svg><span class="sec-l">Guides</span><span class="sec-n" aria-hidden="true">21</span></summary><ul><li><a href="../docs/guides.html">Guides</a></li><li class="grp"><span>Start</span><ul><li><a href="../docs/guide-install.html">Install and first run</a></li><li><a href="../docs/guide-first-session.html">Run a simple session</a></li><li><a href="../docs/guide-ways-to-run.html">One prompt, many ways</a></li></ul></li><li class="grp"><span>Everyday work</span><ul><li><a href="../docs/guide-work-safely.html">Work safely in your project</a></li><li><a href="../docs/guide-review.html">Review a change before you commit</a></li><li><a href="../docs/guide-linteh.html">Teach Maple your project&#x27;s rules</a></li><li><a href="../docs/guide-settings.html">Change a setting</a></li><li><a href="../docs/guide-loops.html">Repeat, wait and schedule</a></li></ul></li><li class="grp"><span>Agents and runs</span><ul><li><a href="../docs/guide-custom-agent.html">Write a custom agent</a></li><li><a href="../docs/guide-presets.html">Timbit, Double-double or All-dressed</a></li><li><a href="../docs/guide-crew.html">Choose and tune your crew</a></li><li><a href="../docs/guide-gsd-new-project.html">Build a new project with /get-shit-done</a></li><li><a href="../docs/guide-proof.html">See how a run proves its work</a></li><li><a href="../docs/guide-gsd-existing-project.html">Add a feature to a project you already have</a></li><li><a href="../docs/guide-maple-ships-maple.html">Maple ships Maple</a></li><li><a href="../docs/guide-prompts.html">Prompts to try</a></li></ul></li><li class="grp"><span>Models and connections</span><ul><li><a href="../docs/guide-models.html">Connect your models</a></li><li><a href="../docs/guide-phone.html">Drive a session from your phone</a></li><li><a href="../docs/guide-mcp.html">Add MCP servers</a></li></ul></li><li class="grp"><span>Beyond one laptop</span><ul><li><a href="../docs/guide-team.html">Join or share with a team</a></li></ul></li></ul></details><details class="sec" data-sec="get-started"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2.5 4L16 12H5"/></svg><span class="sec-l">Quick start</span><span class="sec-n" aria-hidden="true">10</span></summary><ul><li><a href="../docs/index.html">Overview</a></li><li><a href="../docs/whats-new-4.0.html">What&#x27;s new in 4.0</a></li><li><a href="../docs/whats-inside.html">What&#x27;s inside Maple</a></li><li><a href="../docs/why-maple.html">Why choose Maple?</a></li><li><a href="../docs/install.html">Install</a></li><li><a href="../docs/which-setup.html">Which setup do I need?</a></li><li><a href="../docs/getting-started.html">Your first session</a></li><li><a href="../docs/sign-in.html">Sign in</a></li><li><a href="../docs/models.html">Choose a model</a></li><li class="grp"><span>Upgrading</span><ul><li><a href="../docs/upgrading-to-4.0.html">Upgrading to 4.0</a></li></ul></li></ul></details><details class="sec" data-sec="harness"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15H17"/></svg><span class="sec-l">Using the harness</span><span class="sec-n" aria-hidden="true">12</span></summary><ul><li class="grp"><span>Day to day</span><ul><li><a href="../docs/preferences.html">Your preferences and MAPLE.md</a></li><li><a href="../docs/plan-mode.html">Plan mode</a></li><li><a href="../docs/questions.html">Questions the agent asks you</a></li><li><a href="../docs/approvals.html">Approvals when nobody answers</a></li><li><a href="../docs/editing-tools.html">Several edits, patches and renames</a></li><li><a href="../docs/web-and-files.html">Web pages, downloads and finding files</a></li><li><a href="../docs/notes-files-and-resources.html">Notes, files, MCP resources and loading tools</a></li></ul></li><li class="grp"><span>Knows your code</span><ul><li><a href="../docs/search-by-meaning.html">Search by meaning</a></li><li><a href="../docs/language-servers.html">Language servers</a></li></ul></li><li class="grp"><span>Safety and limits</span><ul><li><a href="../docs/sandbox.html">The shell sandbox</a></li><li><a href="../docs/memory-limits.html">Memory caps and heavy runs</a></li><li><a href="../docs/limit-resets.html">When a provider&#x27;s limit runs out</a></li></ul></li></ul></details><details class="sec" data-sec="agents" open><summary class="cur"><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="8" width="15" height="11" rx="3"/><path d="M12 4.5V8M9.5 12.5v1.5M14.5 12.5v1.5M2 13.5h2.5M19.5 13.5H22"/></svg><span class="sec-l">Agents &amp; automation</span><span class="sec-n" aria-hidden="true">17</span></summary><ul><li class="grp"><span>Agents</span><ul><li><a href="../docs/agents-crew-and-runs.html">Agents, the crew and runs</a></li><li><a href="../docs/built-in-agents.html">Built-in agents</a></li><li><a href="../docs/subagents.html">Subagents</a></li><li><a href="../docs/background-agents.html">Background agents: out on the ice while you talk</a></li><li><a href="../docs/a2a.html">Agents that call agents (A2A)</a></li></ul></li><li class="grp"><span>Crew and runs</span><ul><li><a href="../docs/crew-and-agents.html">The crew and agent files</a></li><li><a href="../docs/how-get-shit-done-works.html">How get shit done works</a></li><li><a href="../docs/get-shit-done.html">Get shit done</a></li><li><a href="../docs/get-shit-done-walkthrough.html">A run, start to finish</a></li><li><a href="../docs/reviews.html">Reviews</a></li><li><a href="../docs/linteh.html" aria-current="page">Linteh: your project&#x27;s own rules</a></li><li><a href="../docs/ship-and-steward.html">Ship a run, and the steward</a></li></ul></li><li class="grp"><span>Automation</span><ul><li><a href="../docs/background-commands.html">Background commands and monitors</a></li><li><a href="../docs/scheduling.html">Scheduled work</a></li><li><a href="../docs/loops.html">Loops</a></li><li><a href="../docs/worktrees.html">Worktrees</a></li><li><a href="../docs/rpc.html">Drive it from another program</a></li></ul></li></ul></details><details class="sec" data-sec="proxy"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6.5" rx="2"/><rect x="3" y="13.5" width="18" height="6.5" rx="2"/><path d="M7 7.25h.01M7 16.75h.01M11 7.25h6M11 16.75h6"/></svg><span class="sec-l">The proxy</span><span class="sec-n" aria-hidden="true">11</span></summary><ul><li><a href="../docs/proxy.html">The proxy and its setup page</a></li><li><a href="../docs/auto-mode.html">Auto mode</a></li><li class="grp"><span>Models and providers</span><ul><li><a href="../docs/clouds.html">Azure and Google Cloud</a></li><li><a href="../docs/bedrock.html">Amazon Bedrock</a></li><li><a href="../docs/company-gateway.html">Your company gave you a URL, a key and model IDs</a></li><li><a href="../docs/endpoints.html">Connect a model server</a></li><li><a href="../docs/local-gpu.html">Get the most from a local GPU</a></li><li><a href="../docs/small-models.html">Small models</a></li></ul></li><li class="grp"><span>Features</span><ul><li><a href="../docs/guardrails.html">Guardrails</a></li><li><a href="../docs/semantic-cache.html">The semantic cache</a></li><li><a href="../docs/mcp-hub.html">MCP hub</a></li></ul></li></ul></details><details class="sec" data-sec="tools"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4"/></svg><span class="sec-l">Connect other tools</span><span class="sec-n" aria-hidden="true">6</span></summary><ul><li><a href="../docs/endpoints.html#use-your-models-from-other-tools">Use your models from other tools</a></li><li><a href="../docs/other-tools.html">What the proxy adds for other tools</a></li><li><a href="../docs/more-endpoints.html">More API routes: rerank, images, audio, files and pass-through</a></li><li><a href="../docs/litellm.html">Use it with LiteLLM</a></li><li><a href="../docs/mcp.html">Give other tools this project&#x27;s knowledge</a></li><li><a href="../docs/herdr.html">Use it with herdr</a></li><li><a href="../docs/tmux.html">Use it with tmux</a></li></ul></details><details class="sec" data-sec="remote"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg><span class="sec-l">Remote control</span><span class="sec-n" aria-hidden="true">1</span></summary><ul><li><a href="../docs/remote-control.html">Control it from your phone</a></li></ul></details><details class="sec" data-sec="cost"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M6 17v-5M10.5 17V7M15 17v-7.5M19.5 17V4.5"/></svg><span class="sec-l">Cost &amp; usage</span><span class="sec-n" aria-hidden="true">12</span></summary><ul><li><a href="../docs/saving-tokens.html">See and reduce what a task costs</a></li><li><a href="../docs/cost.html">What /cost tells you</a></li><li><a href="../docs/three-es.html">Settings by goal</a></li><li><a href="../docs/dollar-budgets.html">Monthly dollar budgets</a></li><li><a href="../docs/alerts-and-forecasts.html">Alerts and forecasts</a></li><li><a href="../docs/proof.html">Check it yourself</a><ul><li><a href="../docs/bench.html">Measure with bench</a></li></ul></li><li class="grp"><span>Watch it</span><ul><li><a href="../docs/observability.html">See and filter your usage</a></li><li><a href="../docs/health.html">Provider health</a></li><li><a href="../docs/investigations.html">Investigations</a></li><li><a href="../docs/metrics-and-telemetry.html">Metrics and telemetry export</a></li><li><a href="../docs/content-export.html">Content export and callbacks</a></li></ul></li></ul></details><details class="sec" data-sec="data"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.75"/><path d="M4.5 5.5v13c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75v-13M4.5 12c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75"/></svg><span class="sec-l">Your data</span><span class="sec-n" aria-hidden="true">4</span></summary><ul><li><a href="../docs/your-data.html">Your data: where it lives and how to query it</a></li><li><a href="../docs/usage-export.html">Your usage data</a></li><li><a href="../docs/querying.html">Query your usage</a></li><li><a href="../docs/data-lake.html">The Maple data lake (DuckLake)</a></li></ul></details><details class="sec" data-sec="deploy"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5l-9-4.75L3 7.5l9 4.75zM3 7.5v9l9 4.75 9-4.75v-9M12 12.25v9"/></svg><span class="sec-l">Deploy</span><span class="sec-n" aria-hidden="true">2</span></summary><ul><li><a href="../docs/proxy-service.html">Keep it running in the background</a></li><li><a href="../docs/docker.html">Run the proxy in Docker</a></li></ul></details><details class="sec" data-sec="reference"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7h6"/></svg><span class="sec-l">Reference</span><span class="sec-n" aria-hidden="true">4</span></summary><ul><li><a href="../docs/commands.html">Commands and keys</a></li><li><a href="../docs/configuration.html">Harness settings</a></li><li><a href="../docs/proxy-settings.html">Proxy settings</a></li><li><a href="../docs/glossary.html">Glossary</a></li></ul></details><details class="sec" data-sec="help"><summary><svg class="si" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.75"/><path d="M5.6 5.6l3.75 3.75M14.65 14.65l3.75 3.75M18.4 5.6l-3.75 3.75M9.35 14.65L5.6 18.4"/></svg><span class="sec-l">Help</span><span class="sec-n" aria-hidden="true">3</span></summary><ul><li><a href="../docs/troubleshooting.html">Troubleshooting</a></li><li><a href="../docs/security.html">Security</a></li><li><a href="../docs/license.html">Licence</a></li><li><a href="https://github.com/kinncj/maple-harness-dist/releases" rel="noopener">Release notes <span aria-hidden="true">↗</span></a></li></ul></details></div></nav>
+<main id="main" class="doc" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/agents-crew-and-runs.html">Agents &amp; automation</a></li><li>Crew and runs</li><li aria-current="page">Linteh: your project&#x27;s own rules</li></ol></div></nav>
+<article>
+<p class="eyebrow"><span class="eb">Agents &amp; automation</span><span class="eb">Crew and runs</span><span class="rt" title="Estimated at about 220 words a minute">24 min read</span></p>
+<h1 id="linteh-your-projects-own-rules">Linteh: your project's own rules <a class="anchor" href="#linteh-your-projects-own-rules" aria-label="Link to this heading">#</a></h1>
+<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#where-the-rules-live">Where the rules live</a></li><li><a href="#a-rule-file">A rule file</a><ol><li><a href="#every-field">Every field</a></li><li><a href="#globs">Globs</a></li></ol></li><li><a href="#the-five-kinds">The five kinds</a><ol><li><a href="#banned-a-pattern-that-must-not-appear">banned: a pattern that must not appear</a></li><li><a href="#boundary-layers-that-must-not-import-each-other">boundary: layers that must not import each other</a></li><li><a href="#convention-files-that-go-together">convention: files that go together</a></li><li><a href="#lint-your-own-linter-its-findings-read-back">lint: your own linter, its findings read back</a></li><li><a href="#command-any-command-exit-0-passes">command: any command, exit 0 passes</a></li></ol></li><li><a href="#exceptions-with-a-reason">Exceptions, with a reason</a></li><li><a href="#examples-the-rules-own-tests">Examples: the rule's own tests</a></li><li><a href="#maples-own-rules-the-escape-hatch-guard">Maple's own rules: the escape-hatch guard</a><ol><li><a href="#adjust-one">Adjust one</a></li><li><a href="#replace-one">Replace one</a></li><li><a href="#switch-one-off">Switch one off</a></li></ol></li><li><a href="#retire-a-rule">Retire a rule</a></li><li><a href="#where-linteh-runs">Where Linteh runs</a><ol><li><a href="#a-change-or-the-whole-project">A change, or the whole project</a></li></ol></li><li><a href="#proposals-after-a-correction">Proposals after a correction</a></li><li><a href="#trust-rules-that-run-a-command">Trust: rules that run a command</a></li><li><a href="#commands">Commands</a><ol><li><a href="#linteh-check">linteh check</a></li><li><a href="#linteh-add-and-propose">linteh add and propose</a></li><li><a href="#linteh-init">linteh init</a></li><li><a href="#in-a-session-linteh">In a session: /linteh</a></li></ol></li><li><a href="#what-a-report-says">What a report says</a><ol><li><a href="#json">JSON</a></li><li><a href="#sarif">SARIF</a></li></ol></li><li><a href="#in-ci">In CI</a><ol><li><a href="#github-actions-with-code-scanning">GitHub Actions, with code scanning</a></li><li><a href="#gitlab-ci">GitLab CI</a></li><li><a href="#any-ci-or-a-git-hook">Any CI, or a git hook</a></li></ol></li><li><a href="#writing-a-good-rule">Writing a good rule</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#see-also">See also</a></li></ol></details>
+
+<p class="lede"><strong>Linteh</strong> ("lint, eh?", said <em>lint-ay</em>) turns the things you keep correcting into checks that run the same way
+every time. A project keeps its rules in the repository, one small file per rule. Every session, every review, every
+<code>/get-shit-done</code> run and your CI hold the work to them, in any language, with no model involved in deciding whether
+a rule fired.</p>
+<section class="panel panel-plain" aria-labelledby="in-plain-words"><p class="panel-tag" aria-hidden="true">The short version</p>
+<h2 id="in-plain-words">In plain words <a class="anchor" href="#in-plain-words" aria-label="Link to this heading">#</a></h2>
+<ul><li><strong>What it is.</strong> A folder of rules in your repository, <code>.mapleharness/linteh/</code>, one YAML file per rule. A rule
+can ban a pattern (<code>console.log</code> in <code>src/</code>), keep two layers apart (the domain never imports the web layer), hold
+a convention (every component has a test beside it), or run your own linter or any command (the type check).</li><li><strong>Why you want it.</strong> Telling an agent "don't do that" in a prompt works until it doesn't. A rule works every
+time: after each edit the agent is told what a rule flagged and why, a review holds error rules as facts, and CI
+fails on them. Say it once, in a file, and stop repeating yourself like a hockey parent at a 6 a.m. practice.</li><li><strong>Written for the agent.</strong> Every rule carries a message that says why the thing is refused and what to do instead,
+so the fix is the right one the first time.</li><li><strong>Rules test themselves.</strong> Each rule holds examples, code it must flag and code it must leave alone. A rule whose
+examples do not behave is never saved and never runs.</li><li><strong>The safe default.</strong> Without a folder of your own, Maple's seven built-in rules watch the lines a change adds for
+escape hatches (a lint-off comment, a sleep in a test, a workaround comment) and warn, nothing more. Rules that run
+a command wait for your project's trust, like hooks do.</li><li><strong>Where to start.</strong> <code>maple-harness linteh init</code> proposes rules from the linters and type checks your project
+already has. The guide <a href="guide-linteh.html">Teach Maple your project's rules</a> takes you through it in a few minutes.</li></ul>
+<figure>
+<img class="shot shot-light" src="../img/docs/linteh-check-light.webp" alt="maple-harness linteh check in the acme-api demo project: two warnings (sleep-in-tests on a new time.Sleep in a test, file-has-test on a new refund.go with no test beside it) and two errors (orders-no-http: refund.go imports net/http; no-print: a new fmt.Println), each with the rule&#x27;s why, then 10 rule(s) checked the change: 2 error(s), 2 warning(s), and echo $? printing 3" width="1000" height="247" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/linteh-check-dark.webp" alt="maple-harness linteh check in the acme-api demo project: two warnings (sleep-in-tests on a new time.Sleep in a test, file-has-test on a new refund.go with no test beside it) and two errors (orders-no-http: refund.go imports net/http; no-print: a new fmt.Println), each with the rule&#x27;s why, then 10 rule(s) checked the change: 2 error(s), 2 warning(s), and echo $? printing 3" width="1000" height="247" loading="lazy" decoding="async">
+<figcaption><code>maple-harness linteh check</code> on an uncommitted change: each finding with where it is and the rule's message, and the exit status 3 because error rules fired. (a demo project)</figcaption>
+</figure></section>
+<h2 id="where-the-rules-live">Where the rules live <a class="anchor" href="#where-the-rules-live" aria-label="Link to this heading">#</a></h2>
+<div class="codeblock"><pre><code class="language-text">your-project/
+  .mapleharness/
+    linteh/
+      no-console-log.yaml
+      domain-no-web.yaml
+      component-has-test.yaml
+      types.yaml
+      proposed/
+        no-any-in-domain.yaml     # waiting for a person to approve it</code></pre></div>
+<ul><li><strong>One rule per file</strong>, named after the rule's <code>id</code>: <code>no-console-log.yaml</code> holds <code>id: no-console-log</code>. <code>.yaml</code>
+and <code>.yml</code> both work. A rule file is at most 256 KB, and it must be a plain file (links are not followed).</li><li><strong>Commit the folder.</strong> The rules are reviewed in pull requests, have a history and a blame like code, and every
+teammate's sessions and CI read the same ones. Maple's own <code>.mapleharness/.gitignore</code> leaves <code>linteh/</code> out of what
+it ignores; if another ignore file hides the folder, <code>linteh add</code>, <code>approve</code> and <code>init --write</code> say which line,
+and adding <code>!.mapleharness/linteh/</code> after it fixes that.</li><li><strong><code>proposed/</code></strong> holds rules waiting for a person's yes (see <a href="#proposals-after-a-correction">Proposals</a>). They never
+run.</li><li>Only the files directly in <code>linteh/</code> are rules; Linteh never checks its own rule files against the rules (they
+hold the very code they ban, in their examples).</li></ul>
+<h2 id="a-rule-file">A rule file <a class="anchor" href="#a-rule-file" aria-label="Link to this heading">#</a></h2>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>                       <span class="t-c"># the format version</span>
+<span class="t-k">id:</span> no-sleep-in-tests           <span class="t-c"># the file's name, lowercase with dashes</span>
+<span class="t-k">kind:</span> banned                    <span class="t-c"># banned, boundary, convention, lint or command</span>
+<span class="t-k">severity:</span> error                 <span class="t-c"># error stops "done"; warn is told to the agent and the review</span>
+<span class="t-k">message:</span> |                      <span class="t-c"># written for the agent: why, and what to do instead</span>
+  Tests wait <span class="t-n">on</span> events, not the clock. Wait for the thing itself: a channel, a promise,
+  or a condition polled with a deadline.
+<span class="t-k">files:</span> [<span class="t-s">"**/*_test.go"</span>, <span class="t-s">"**/*.test.ts"</span>]    <span class="t-c"># the files it covers (all, when left out)</span>
+<span class="t-k">exclude:</span> [<span class="t-s">"testdata/**"</span>]        <span class="t-c"># files it never covers</span>
+<span class="t-k">allow:</span>                          <span class="t-c"># reviewed exceptions, each with its reason</span>
+<span class="t-k">  - path:</span> pkg/clock/**
+<span class="t-k">    reason:</span> the fake clock's own tests measure real time
+<span class="t-k">pattern:</span> <span class="t-s">'\b(time\.Sleep|setTimeout)\('</span>
+<span class="t-k">since:</span> <span class="t-s">"2026-12-24"</span>             <span class="t-c"># when it started (any text)</span>
+<span class="t-k">why:</span> corrected twice in reviews <span class="t-c"># where it came from, for people</span>
+<span class="t-k">examples:</span>                       <span class="t-c"># its own tests: what it must flag, what it must pass</span>
+<span class="t-k">  - flag:</span> <span class="t-s">"time.Sleep(time.Second)"</span>
+<span class="t-k">    path:</span> pkg/orders/orders_test.go
+<span class="t-k">  - pass:</span> <span class="t-s">"&lt;-done"</span>
+<span class="t-k">    path:</span> pkg/orders/orders_test.go</code></pre></div>
+<p><code>maple-harness linteh explain</code> prints this same outline in your terminal.</p>
+<h3 id="every-field">Every field <a class="anchor" href="#every-field" aria-label="Link to this heading">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Field</th><th>Kinds</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code>linteh</code></td><td>all</td><td>required</td><td>The format version. <code>1</code> today. A file written for a newer Maple is named as such, with "update Maple", never guessed at</td></tr><tr><td><code>id</code></td><td>all</td><td>required</td><td>The rule's name: lowercase letters, digits and dashes, up to 63 characters, the same as the file's name</td></tr><tr><td><code>kind</code></td><td>all</td><td>required</td><td><code>banned</code>, <code>boundary</code>, <code>convention</code>, <code>lint</code> or <code>command</code> (below)</td></tr><tr><td><code>severity</code></td><td>all</td><td><code>error</code></td><td><code>error</code>: a finding must be fixed; it fails <code>linteh check</code> and holds in a review. <code>warn</code>: the agent and the review are told, and nothing fails</td></tr><tr><td><code>message</code></td><td>all</td><td>required</td><td>What the agent reads with every finding: why this is refused, and what to do instead</td></tr><tr><td><code>files</code></td><td>all</td><td>every file</td><td>Globs of the files the rule covers</td></tr><tr><td><code>exclude</code></td><td>all</td><td>none</td><td>Globs of files it never covers</td></tr><tr><td><code>allow</code></td><td>all</td><td>none</td><td>Exceptions, each a <code>path</code> (a glob) and a <code>reason</code> (required). See <a href="#exceptions-with-a-reason">Exceptions</a></td></tr><tr><td><code>since</code></td><td>all</td><td>none</td><td>When the rule started. Any text; <code>linteh add</code> writes today's date</td></tr><tr><td><code>why</code></td><td>all</td><td>none</td><td>Where the rule came from (a decision, the corrections it stands for). For people; never matched</td></tr><tr><td><code>retired</code></td><td>all</td><td>none</td><td>A reason here switches the rule off and keeps the file. See <a href="#retire-a-rule">Retire a rule</a></td></tr><tr><td><code>examples</code></td><td>all</td><td>required for banned, boundary and convention</td><td>The rule's own tests. See <a href="#examples-the-rules-own-tests">Examples</a></td></tr><tr><td><code>pattern</code></td><td>banned</td><td></td><td>A regular expression, matched line by line</td></tr><tr><td><code>text</code></td><td>banned</td><td></td><td>Plain text, matched line by line. Give <code>pattern</code> or <code>text</code>, not both</td></tr><tr><td><code>added_only</code></td><td>banned</td><td><code>false</code></td><td><code>true</code> checks only the lines a change adds, not the ones already there</td></tr><tr><td><code>imports</code></td><td>boundary</td><td>required</td><td>What the covered files may not import: folders, files or module names, as globs</td></tr><tr><td><code>use</code></td><td>boundary</td><td>none</td><td>Where to import from instead, shown with each finding</td></tr><tr><td><code>need</code></td><td>convention</td><td></td><td>A file each covered file needs, as a template. See <a href="#convention-files-that-go-together">convention</a></td></tr><tr><td><code>only_in</code></td><td>convention</td><td></td><td>Where the covered files must live</td></tr><tr><td><code>changes_with</code></td><td>convention</td><td></td><td>A file that changes in the same change as the covered ones</td></tr><tr><td><code>run</code></td><td>lint, command</td><td>required</td><td>The shell command, run in the project's top folder. <code>{files}</code> becomes the covered files</td></tr><tr><td><code>timeout</code></td><td>lint, command</td><td><code>5m</code></td><td>How long the command may run, as a duration such as <code>90s</code> or <code>10m</code></td></tr></tbody></table></div>
+<p>A field a rule's kind does not use (an <code>imports</code> on a banned rule, say) is a mistake Linteh names, with the fix:
+"take it out, or change the kind". A misspelt field name is named too.</p>
+<h3 id="globs">Globs <a class="anchor" href="#globs" aria-label="Link to this heading">#</a></h3>
+<p>Paths are relative to the project's top folder (the git repository's top, or the folder itself outside git), with
+forward slashes on every system.</p>
+<div class="tablewrap"><table><thead><tr><th>Glob</th><th>Matches</th></tr></thead><tbody><tr><td><code>*.ts</code></td><td>Every <code>.ts</code> file, in any folder (a glob with no slash matches the file's name, as <code>.gitignore</code> does)</td></tr><tr><td><code>src/*.ts</code></td><td><code>.ts</code> files directly in <code>src/</code></td></tr><tr><td><code>src/**</code></td><td>Everything under <code>src/</code>, at any depth</td></tr><tr><td><code>src/</code></td><td>The same as <code>src/**</code></td></tr><tr><td><code>src/**/*.test.ts</code></td><td>Test files anywhere under <code>src/</code></td></tr><tr><td><code>src/components/*.tsx</code></td><td>Components directly in that folder</td></tr><tr><td><code>[A-Z]*.java</code></td><td>Java files whose name starts with a capital</td></tr></tbody></table></div>
+<p><code>*</code>, <code>?</code> and <code>[...]</code> stay inside one folder level; <code>**</code> crosses any number of levels, none included.</p>
+<h2 id="the-five-kinds">The five kinds <a class="anchor" href="#the-five-kinds" aria-label="Link to this heading">#</a></h2>
+<h3 id="banned-a-pattern-that-must-not-appear">banned: a pattern that must not appear <a class="anchor" href="#banned-a-pattern-that-must-not-appear" aria-label="Link to this heading">#</a></h3>
+<p>A regular expression (<code>pattern</code>) or plain text (<code>text</code>), matched one line at a time. The syntax is RE2 (Go's): no
+look-ahead or look-behind, <code>\b</code> for a word boundary, <code>(?i:...)</code> to ignore case in part of it. With <code>text</code>, every
+character means itself.</p>
+<p><strong>JavaScript and TypeScript</strong>: the logger, not <code>console.log</code>, with the command-line tool as a reviewed exception.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> no-console-log
+<span class="t-k">kind:</span> banned
+<span class="t-k">message:</span> |
+  Use the logger (src/lib/log.ts), not console.log: the logs go to the log service with the request id.
+<span class="t-k">files:</span> [<span class="t-s">"src/**"</span>]
+<span class="t-k">exclude:</span> [<span class="t-s">"**/*.test.ts"</span>, <span class="t-s">"**/*.spec.ts"</span>]
+<span class="t-k">allow:</span>
+<span class="t-k">  - path:</span> src/cli/**
+<span class="t-k">    reason:</span> the command-line tool prints to the terminal <span class="t-n">on</span> purpose
+<span class="t-k">pattern:</span> <span class="t-s">'\bconsole\.(log|debug)\('</span>
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">'console.log("order", order)'</span>
+<span class="t-k">    path:</span> src/orders/service.ts
+<span class="t-k">  - pass:</span> <span class="t-s">'log.info("order", { id: order.id })'</span>
+<span class="t-k">    path:</span> src/orders/service.ts
+<span class="t-k">  - pass:</span> <span class="t-s">'console.log("usage: acme &lt;command&gt;")'</span>
+<span class="t-k">    path:</span> src/cli/main.ts</code></pre></div>
+<p><strong>Plain text</strong> (no regular expression to get wrong):</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> no-debugger-js
+<span class="t-k">kind:</span> banned
+<span class="t-k">message:</span> Take the debugger statement out before you commit.
+<span class="t-k">text:</span> <span class="t-s">"debugger;"</span>
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">'  debugger;'</span>
+<span class="t-k">    path:</span> src/a.js</code></pre></div>
+<p><strong>Python</strong>: logging, not <code>print</code>, in the service.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> no-print
+<span class="t-k">kind:</span> banned
+<span class="t-k">message:</span> Use logging.getLogger(__name__), not print, in the service.
+<span class="t-k">files:</span> [<span class="t-s">"src/**/*.py"</span>]
+<span class="t-k">pattern:</span> <span class="t-s">'^\s*print\('</span>
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">'    print(order)'</span>
+<span class="t-k">    path:</span> src/shop/orders.py
+<span class="t-k">  - pass:</span> <span class="t-s">'    logger.info("order %s", order.id)'</span>
+<span class="t-k">    path:</span> src/shop/orders.py</code></pre></div>
+<p><strong>Go</strong>: handlers return errors, and only new lines are held to it (<code>added_only</code>), so the old panics are not today's
+problem.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> no-go-panic
+<span class="t-k">kind:</span> banned
+<span class="t-k">severity:</span> warn
+<span class="t-k">message:</span> A handler returns an error; it never panics.
+<span class="t-k">files:</span> [<span class="t-s">"pkg/http/**/*.go"</span>]
+<span class="t-k">exclude:</span> [<span class="t-s">"*_test.go"</span>]
+<span class="t-k">pattern:</span> <span class="t-s">'\bpanic\('</span>
+<span class="t-k">added_only:</span> <span class="t-n">true</span>
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">'    panic("no order")'</span>
+<span class="t-k">    path:</span> pkg/http/orders.go
+<span class="t-k">  - pass:</span> <span class="t-s">'    panic("no order")'</span>
+<span class="t-k">    path:</span> pkg/http/orders_test.go</code></pre></div>
+<p><strong>Rust</strong>: no <code>.unwrap()</code> outside the tests.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> no-unwrap
+<span class="t-k">kind:</span> banned
+<span class="t-k">message:</span> No .unwrap() outside the tests; return the error with ? and a context.
+<span class="t-k">files:</span> [<span class="t-s">"src/**/*.rs"</span>]
+<span class="t-k">exclude:</span> [<span class="t-s">"tests/**"</span>, <span class="t-s">"**/tests.rs"</span>]
+<span class="t-k">pattern:</span> <span class="t-s">'\.unwrap\(\)'</span>
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">'let cfg = read_config(path).unwrap();'</span>
+<span class="t-k">    path:</span> src/config.rs
+<span class="t-k">  - pass:</span> <span class="t-s">'let cfg = read_config(path).context("reading the config")?;'</span>
+<span class="t-k">    path:</span> src/config.rs</code></pre></div>
+<p><strong>Java and Kotlin</strong>: the logger, not <code>System.out</code>.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> no-println-java
+<span class="t-k">kind:</span> banned
+<span class="t-k">message:</span> Use the SLF4J logger, not System.out or System.err.
+<span class="t-k">files:</span> [<span class="t-s">"*.java"</span>, <span class="t-s">"*.kt"</span>]
+<span class="t-k">exclude:</span> [<span class="t-s">"src/test/**"</span>]
+<span class="t-k">pattern:</span> <span class="t-s">'\bSystem\.(out|err)\.print'</span>
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">'System.out.println("saved " + id);'</span>
+<span class="t-k">    path:</span> src/main/java/com/acme/orders/OrderService.java
+<span class="t-k">  - flag:</span> <span class="t-s">'System.err.println("failed")'</span>
+<span class="t-k">    path:</span> src/main/kotlin/com/acme/Main.kt
+<span class="t-k">  - pass:</span> <span class="t-s">'log.info("saved {}", id);'</span>
+<span class="t-k">    path:</span> src/main/java/com/acme/orders/OrderService.java</code></pre></div>
+<p><strong>C#</strong>: <code>ILogger&lt;T&gt;</code>, not the console.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> no-console-cs
+<span class="t-k">kind:</span> banned
+<span class="t-k">message:</span> Use ILogger&lt;T&gt;, not Console.WriteLine, in the service.
+<span class="t-k">files:</span> [<span class="t-s">"src/**/*.cs"</span>]
+<span class="t-k">pattern:</span> <span class="t-s">'\bConsole\.Write(Line)?\('</span>
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">'Console.WriteLine($"order {id}");'</span>
+<span class="t-k">    path:</span> src/Acme.Orders/OrderService.cs</code></pre></div>
+<p><strong>Ruby</strong>: no debugger left behind.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> no-debugger-ruby
+<span class="t-k">kind:</span> banned
+<span class="t-k">message:</span> Take the debugger call out before you commit.
+<span class="t-k">files:</span> [<span class="t-s">"*.rb"</span>]
+<span class="t-k">pattern:</span> <span class="t-s">'\b(binding\.pry|byebug|debugger)\b'</span>
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">'    binding.pry'</span>
+<span class="t-k">    path:</span> lib/acme/order.rb</code></pre></div>
+<p><strong>PHP</strong>: no dumps in the code.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> no-dump-php
+<span class="t-k">kind:</span> banned
+<span class="t-k">message:</span> No var_dump, print_r or dd() in the code; use the logger.
+<span class="t-k">files:</span> [<span class="t-s">"*.php"</span>]
+<span class="t-k">pattern:</span> <span class="t-s">'\b(var_dump|print_r|dd|dump)\('</span>
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">'dd($order);'</span>
+<span class="t-k">    path:</span> src/Orders/OrderController.php
+<span class="t-k">  - pass:</span> <span class="t-s">'$this-&gt;logger-&gt;info("order", ["id" =&gt; $order-&gt;id]);'</span>
+<span class="t-k">    path:</span> src/Orders/OrderController.php</code></pre></div>
+<p>A banned rule reads text files only: binary files and files over 2 MB are passed over.</p>
+<h3 id="boundary-layers-that-must-not-import-each-other">boundary: layers that must not import each other <a class="anchor" href="#boundary-layers-that-must-not-import-each-other" aria-label="Link to this heading">#</a></h3>
+<p>The covered files (<code>files</code>, required) may not import anything matching <code>imports</code>. Linteh reads the lines that import
+in any language (<code>import</code>, <code>from ... import</code>, <code>require</code>, <code>require_relative</code>, <code>use</code>, <code>using</code>, <code>#include</code>, <code>@import</code>,
+<code>include</code>, Go's <code>import ( ... )</code> blocks, and more) and matches what each one names three ways: as written, resolved
+against the importing file's folder when it is relative (<code>../web/respond</code> from <code>src/domain/</code> is <code>src/web/respond</code>),
+and with dots, <code>::</code> or <code>\</code> read as folders (<code>com.acme.web</code> is <code>com/acme/web</code>, <code>crate::web</code> is <code>src/web</code>). <code>use</code>
+names the place to import from instead, shown with each finding.</p>
+<p><strong>TypeScript and JavaScript</strong>: the domain knows nothing about HTTP, Express included.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> domain-no-web
+<span class="t-k">kind:</span> boundary
+<span class="t-k">message:</span> |
+  The domain knows nothing about HTTP. Pass what it needs in as plain values; the web layer calls the domain,
+  never the other way round.
+<span class="t-k">files:</span> [<span class="t-s">"src/domain/**"</span>]
+<span class="t-k">imports:</span> [<span class="t-s">"src/web/**"</span>, <span class="t-s">"express"</span>, <span class="t-s">"fastify"</span>]
+<span class="t-k">use:</span> src/domain/ports
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">'import { Request } from "express"'</span>
+<span class="t-k">    path:</span> src/domain/order.ts
+<span class="t-k">  - flag:</span> <span class="t-s">'import { sendJson } from "../web/respond"'</span>
+<span class="t-k">    path:</span> src/domain/order.ts
+<span class="t-k">  - flag:</span> <span class="t-s">'const r = require("../web/respond")'</span>
+<span class="t-k">    path:</span> src/domain/order.js
+<span class="t-k">  - pass:</span> <span class="t-s">'import { Money } from "./money"'</span>
+<span class="t-k">    path:</span> src/domain/order.ts</code></pre></div>
+<p><strong>Python</strong>: absolute and relative imports both count.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> py-domain-no-web
+<span class="t-k">kind:</span> boundary
+<span class="t-k">message:</span> The domain does not import the web layer or Django.
+<span class="t-k">files:</span> [<span class="t-s">"shop/domain/**"</span>]
+<span class="t-k">imports:</span> [<span class="t-s">"shop/web/**"</span>, <span class="t-s">"django/**"</span>]
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">'from shop.web.views import render_order'</span>
+<span class="t-k">    path:</span> shop/domain/orders.py
+<span class="t-k">  - flag:</span> <span class="t-s">'from ..web import views'</span>
+<span class="t-k">    path:</span> shop/domain/orders.py
+<span class="t-k">  - flag:</span> <span class="t-s">'import django.http'</span>
+<span class="t-k">    path:</span> shop/domain/orders.py
+<span class="t-k">  - pass:</span> <span class="t-s">'from shop.domain.money import Money'</span>
+<span class="t-k">    path:</span> shop/domain/orders.py</code></pre></div>
+<p><strong>Go</strong>: module paths, inside an <code>import ( ... )</code> block or not.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> go-domain-no-web
+<span class="t-k">kind:</span> boundary
+<span class="t-k">message:</span> The domain package does not import the HTTP layer.
+<span class="t-k">files:</span> [<span class="t-s">"pkg/domain/**/*.go"</span>]
+<span class="t-k">imports:</span> [<span class="t-s">"**/pkg/web/**"</span>, <span class="t-s">"net/http"</span>]
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">"import \"example.com/acme/pkg/web\""</span>
+<span class="t-k">    path:</span> pkg/domain/order.go
+<span class="t-k">  - flag:</span> <span class="t-s">"import (\n\t\"fmt\"\n\t\"net/http\"\n)"</span>
+<span class="t-k">    path:</span> pkg/domain/order.go
+<span class="t-k">  - pass:</span> <span class="t-s">"import \"example.com/acme/pkg/domain/money\""</span>
+<span class="t-k">    path:</span> pkg/domain/order.go</code></pre></div>
+<p><strong>Rust</strong>: <code>crate::</code> paths are read from <code>src/</code>.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> rs-domain-no-web
+<span class="t-k">kind:</span> boundary
+<span class="t-k">message:</span> The domain module does not use the web module or axum.
+<span class="t-k">files:</span> [<span class="t-s">"src/domain/**/*.rs"</span>]
+<span class="t-k">imports:</span> [<span class="t-s">"src/web/**"</span>, <span class="t-s">"axum/**"</span>]
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">'use crate::web::routes;'</span>
+<span class="t-k">    path:</span> src/domain/order.rs
+<span class="t-k">  - flag:</span> <span class="t-s">'use axum::Json;'</span>
+<span class="t-k">    path:</span> src/domain/order.rs
+<span class="t-k">  - pass:</span> <span class="t-s">'use crate::domain::money::Money;'</span>
+<span class="t-k">    path:</span> src/domain/order.rs</code></pre></div>
+<p><strong>Java and Kotlin</strong>: packages, as folders.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> java-domain-no-web
+<span class="t-k">kind:</span> boundary
+<span class="t-k">message:</span> The domain does not import the web layer or Spring's web classes.
+<span class="t-k">files:</span> [<span class="t-s">"src/main/java/com/acme/domain/**"</span>, <span class="t-s">"src/main/kotlin/com/acme/domain/**"</span>]
+<span class="t-k">imports:</span> [<span class="t-s">"com/acme/web/**"</span>, <span class="t-s">"org/springframework/web/**"</span>]
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">'import com.acme.web.OrderController;'</span>
+<span class="t-k">    path:</span> src/main/java/com/acme/domain/Order.java
+<span class="t-k">  - flag:</span> <span class="t-s">'import org.springframework.web.bind.annotation.RestController'</span>
+<span class="t-k">    path:</span> src/main/kotlin/com/acme/domain/Order.kt
+<span class="t-k">  - pass:</span> <span class="t-s">'import com.acme.domain.Money;'</span>
+<span class="t-k">    path:</span> src/main/java/com/acme/domain/Order.java</code></pre></div>
+<p><strong>C#</strong>: namespaces in <code>using</code> lines.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> cs-domain-no-web
+<span class="t-k">kind:</span> boundary
+<span class="t-k">message:</span> Acme.Domain does not use Acme.Web or ASP.NET Core.
+<span class="t-k">files:</span> [<span class="t-s">"src/Acme.Domain/**"</span>]
+<span class="t-k">imports:</span> [<span class="t-s">"Acme/Web/**"</span>, <span class="t-s">"Microsoft/AspNetCore/**"</span>]
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">'using Acme.Web.Controllers;'</span>
+<span class="t-k">    path:</span> src/Acme.Domain/Order.cs
+<span class="t-k">  - flag:</span> <span class="t-s">'using Microsoft.AspNetCore.Mvc;'</span>
+<span class="t-k">    path:</span> src/Acme.Domain/Order.cs
+<span class="t-k">  - pass:</span> <span class="t-s">'using System.Collections.Generic;'</span>
+<span class="t-k">    path:</span> src/Acme.Domain/Order.cs</code></pre></div>
+<p><strong>Ruby</strong>: <code>require</code> and <code>require_relative</code>.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> rb-domain-no-web
+<span class="t-k">kind:</span> boundary
+<span class="t-k">message:</span> The domain does not require the web layer.
+<span class="t-k">files:</span> [<span class="t-s">"lib/acme/domain/**"</span>]
+<span class="t-k">imports:</span> [<span class="t-s">"lib/acme/web/**"</span>, <span class="t-s">"acme/web/**"</span>]
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">'require_relative "../web/router"'</span>
+<span class="t-k">    path:</span> lib/acme/domain/order.rb
+<span class="t-k">  - flag:</span> <span class="t-s">'require "acme/web/router"'</span>
+<span class="t-k">    path:</span> lib/acme/domain/order.rb
+<span class="t-k">  - pass:</span> <span class="t-s">'require_relative "money"'</span>
+<span class="t-k">    path:</span> lib/acme/domain/order.rb</code></pre></div>
+<p><strong>PHP</strong>: namespaces in <code>use</code> lines.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> php-domain-no-web
+<span class="t-k">kind:</span> boundary
+<span class="t-k">message:</span> The domain does not use the HTTP layer.
+<span class="t-k">files:</span> [<span class="t-s">"src/Domain/**"</span>]
+<span class="t-k">imports:</span> [<span class="t-s">"App/Http/**"</span>, <span class="t-s">"Illuminate/Http/**"</span>]
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">'use App\Http\Controllers\OrderController;'</span>
+<span class="t-k">    path:</span> src/Domain/Order.php
+<span class="t-k">  - flag:</span> <span class="t-s">'use Illuminate\Http\Request;'</span>
+<span class="t-k">    path:</span> src/Domain/Order.php
+<span class="t-k">  - pass:</span> <span class="t-s">'use App\Domain\Money;'</span>
+<span class="t-k">    path:</span> src/Domain/Order.php</code></pre></div>
+<h3 id="convention-files-that-go-together">convention: files that go together <a class="anchor" href="#convention-files-that-go-together" aria-label="Link to this heading">#</a></h3>
+<p>A convention says one of three things about the covered files (<code>files</code>, required). Give exactly one of:</p>
+<ul><li><strong><code>need</code></strong>: each covered file needs another file. The template names are <code>{dir}</code> (the file's folder), <code>{name}</code>
+(its whole name), <code>{stem}</code> (its name without the extension) and <code>{ext}</code> (the extension, with its dot). Give
+several templates and any one of them will do.</li><li><strong><code>only_in</code></strong>: the covered files must live in these places.</li><li><strong><code>changes_with</code></strong>: when a change touches a covered file, it touches this file too (a changelog, an API
+description). It looks at a change only: in a session, a review, <code>linteh check</code> on your change or with <code>--base</code>.</li></ul>
+<p>A convention's examples list the project's files (<code>files:</code>) instead of code, with <code>flag: ""</code> or <code>pass: ""</code>, and
+<code>changed:</code> for a <code>changes_with</code> rule.</p>
+<p><strong>React (TypeScript)</strong>: every component has a test beside it, or in a <code>__tests__</code> folder beside it.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> component-has-test
+<span class="t-k">kind:</span> convention
+<span class="t-k">message:</span> |
+  Every component has a test next to it: Button.tsx and Button.test.tsx in the same folder. Write the test with
+  the component, not after.
+<span class="t-k">files:</span> [<span class="t-s">"src/components/**/*.tsx"</span>]
+<span class="t-k">exclude:</span> [<span class="t-s">"*.test.tsx"</span>, <span class="t-s">"*.stories.tsx"</span>, <span class="t-s">"**/index.tsx"</span>]
+<span class="t-k">need:</span> [<span class="t-s">"{dir}/{stem}.test{ext}"</span>, <span class="t-s">"{dir}/__tests__/{stem}.test{ext}"</span>]
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [src/components/Button.tsx]
+<span class="t-k">  - pass:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [src/components/Button.tsx, src/components/Button.test.tsx]
+<span class="t-k">  - pass:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [src/components/Card.tsx, src/components/__tests__/Card.test.tsx]</code></pre></div>
+<p><strong>Python</strong>: a test module per module.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> py-module-has-test
+<span class="t-k">kind:</span> convention
+<span class="t-k">message:</span> Every module in shop/ has a test module, tests/test_&lt;module&gt;.py.
+<span class="t-k">files:</span> [<span class="t-s">"shop/**/*.py"</span>]
+<span class="t-k">exclude:</span> [<span class="t-s">"__init__.py"</span>]
+<span class="t-k">need:</span> [<span class="t-s">"tests/test_{stem}.py"</span>]
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [shop/orders.py]
+<span class="t-k">  - pass:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [shop/orders.py, tests/test_orders.py]</code></pre></div>
+<p><strong>Go</strong>: a <code>_test.go</code> beside each file, as a warning.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> go-file-has-test
+<span class="t-k">kind:</span> convention
+<span class="t-k">severity:</span> warn
+<span class="t-k">message:</span> A Go file in pkg/ has its _test.go beside it.
+<span class="t-k">files:</span> [<span class="t-s">"pkg/**/*.go"</span>]
+<span class="t-k">exclude:</span> [<span class="t-s">"*_test.go"</span>, <span class="t-s">"doc.go"</span>]
+<span class="t-k">need:</span> [<span class="t-s">"{dir}/{stem}_test.go"</span>]
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [pkg/orders/refund.go]
+<span class="t-k">  - pass:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [pkg/orders/refund.go, pkg/orders/refund_test.go]</code></pre></div>
+<p><strong>Any language</strong>: SQL migrations in one place.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> migrations-in-place
+<span class="t-k">kind:</span> convention
+<span class="t-k">message:</span> SQL migrations live in db/migrations/, where the migration tool finds them.
+<span class="t-k">files:</span> [<span class="t-s">"*.sql"</span>]
+<span class="t-k">exclude:</span> [<span class="t-s">"db/seeds/**"</span>]
+<span class="t-k">only_in:</span> [<span class="t-s">"db/migrations/**"</span>]
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [src/add_orders.sql]
+<span class="t-k">  - pass:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [db/migrations/0042_add_orders.sql]</code></pre></div>
+<p><strong>Any language</strong>: the API description changes with the routes.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> openapi-with-routes
+<span class="t-k">kind:</span> convention
+<span class="t-k">message:</span> A change to the routes updates openapi.yaml in the same change, so the published API says what it does.
+<span class="t-k">files:</span> [<span class="t-s">"src/routes/**"</span>]
+<span class="t-k">changes_with:</span> openapi.yaml
+<span class="t-k">examples:</span>
+<span class="t-k">  - flag:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [src/routes/orders.ts, openapi.yaml]
+<span class="t-k">    changed:</span> [src/routes/orders.ts]
+<span class="t-k">  - pass:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [src/routes/orders.ts, openapi.yaml]
+<span class="t-k">    changed:</span> [src/routes/orders.ts, openapi.yaml]
+<span class="t-k">  - pass:</span> <span class="t-s">""</span>
+<span class="t-k">    files:</span> [src/lib/money.ts, openapi.yaml]
+<span class="t-k">    changed:</span> [src/lib/money.ts]</code></pre></div>
+<h3 id="lint-your-own-linter-its-findings-read-back">lint: your own linter, its findings read back <a class="anchor" href="#lint-your-own-linter-its-findings-read-back" aria-label="Link to this heading">#</a></h3>
+<p><code>run</code> is your linter's command, run in the project's top folder; <code>{files}</code> is replaced by the covered files, each
+quoted for the shell. Exit 0 passes. Otherwise Linteh reads the findings back from what the linter printed, in
+whichever of these shapes it uses:</p>
+<ul><li><code>path:line:col: message</code> (and <code>path:line: message</code>): most linters, with the right output option;</li><li><code>path(line,col): message</code>: the TypeScript compiler, .NET and MSBuild;</li><li>ESLint's default ("stylish"): the file's path on a line, then indented <code>line:col  message</code> rows.</li></ul>
+<p>Each finding is placed on its file and line, with the rule's message, up to 500. When nothing in the output names a
+file of the project, the finding is the exit status and the end of the output.</p>
+<div class="tablewrap"><table><thead><tr><th>Language</th><th><code>run</code></th><th><code>files</code></th></tr></thead><tbody><tr><td>JavaScript, TypeScript</td><td><code>node_modules/.bin/eslint --max-warnings 0 {files}</code></td><td><code>["*.ts", "*.tsx", "*.js", "*.jsx"]</code></td></tr><tr><td>JavaScript, TypeScript</td><td><code>node_modules/.bin/biome lint {files}</code></td><td><code>["*.ts", "*.tsx", "*.js", "*.jsx"]</code></td></tr><tr><td>Python</td><td><code>ruff check --output-format concise {files}</code></td><td><code>["*.py"]</code></td></tr><tr><td>Go</td><td><code>golangci-lint run ./...</code> (or <code>go vet ./...</code>)</td><td><code>["*.go"]</code></td></tr><tr><td>Rust</td><td><code>cargo clippy --quiet --message-format short -- -D warnings</code></td><td><code>["*.rs"]</code></td></tr><tr><td>Ruby</td><td><code>bundle exec rubocop --format emacs {files}</code></td><td><code>["*.rb"]</code></td></tr><tr><td>PHP</td><td><code>vendor/bin/phpstan analyse --error-format raw --no-progress</code></td><td><code>["*.php"]</code></td></tr><tr><td>Swift</td><td><code>swiftlint lint --quiet {files}</code></td><td><code>["*.swift"]</code></td></tr></tbody></table></div>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> eslint
+<span class="t-k">kind:</span> lint
+<span class="t-k">message:</span> Fix what ESLint reports, in the code. No eslint-disable comments to make it pass.
+<span class="t-k">files:</span> [<span class="t-s">"*.ts"</span>, <span class="t-s">"*.tsx"</span>, <span class="t-s">"*.js"</span>, <span class="t-s">"*.jsx"</span>]
+<span class="t-k">run:</span> node_modules/.bin/eslint --max-warnings <span class="t-n">0</span> {files}</code></pre></div>
+<p>Use the tool your project installed (<code>node_modules/.bin/...</code>, <code>vendor/bin/...</code>, <code>bundle exec ...</code>) rather than a
+runner that would download one by that name.</p>
+<h3 id="command-any-command-exit-0-passes">command: any command, exit 0 passes <a class="anchor" href="#command-any-command-exit-0-passes" aria-label="Link to this heading">#</a></h3>
+<p><code>run</code> is any command: a type check, a build, a script of your own, a property test. Exit 0 passes; otherwise the
+finding is the exit status and the end of the command's output (its last 4 KB), which goes back to the agent with
+the rule's message.</p>
+<div class="tablewrap"><table><thead><tr><th>Language</th><th><code>run</code></th><th><code>files</code></th></tr></thead><tbody><tr><td>TypeScript</td><td><code>node_modules/.bin/tsc --noEmit -p .</code></td><td><code>["*.ts", "*.tsx"]</code></td></tr><tr><td>Python</td><td><code>mypy .</code></td><td><code>["*.py"]</code></td></tr><tr><td>C#</td><td><code>dotnet build --nologo -warnaserror</code></td><td><code>["*.cs", "*.csproj"]</code></td></tr><tr><td>Java, Kotlin</td><td><code>./gradlew --quiet check</code></td><td><code>["*.java", "*.kt", "*.kts"]</code></td></tr><tr><td>Rust</td><td><code>cargo check --quiet</code></td><td><code>["*.rs"]</code></td></tr><tr><td>Anything</td><td><code>npm test --silent</code>, <code>make check</code>, <code>./bin/check-api</code></td><td>what it is about</td></tr></tbody></table></div>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> types
+<span class="t-k">kind:</span> command
+<span class="t-k">message:</span> |
+  The types must check. Fix the type, not the check: <span class="t-n">no</span> @ts-ignore, and `any` only where the type system truly
+  cannot say it.
+<span class="t-k">files:</span> [<span class="t-s">"*.ts"</span>, <span class="t-s">"*.tsx"</span>]
+<span class="t-k">run:</span> node_modules/.bin/tsc --noEmit -p .
+<span class="t-k">timeout:</span> 3m</code></pre></div>
+<p><strong>How lint and command rules run:</strong></p>
+<ul><li>In the project's top folder, through your shell sandbox settings (<code>harness.sandbox</code>) and the same memory and
+process caps as the agent's own commands. <code>linteh check --config FILE</code> picks the config whose sandbox settings
+apply; on a CI machine with no config of its own, the defaults apply.</li><li>Stopped at <code>timeout</code> (default 5 minutes), reported as "did not finish in 5m0s".</li><li>On a change, a rule with <code>files</code> runs only when the change touched one of them; one without <code>files</code> always runs.</li><li>They wait for your project's trust. See <a href="#trust-rules-that-run-a-command">Trust</a>.</li><li>Their command is their test: <code>linteh test</code> lists them as "runs a command; the command is its test".</li></ul>
+<h2 id="exceptions-with-a-reason">Exceptions, with a reason <a class="anchor" href="#exceptions-with-a-reason" aria-label="Link to this heading">#</a></h2>
+<p><code>allow</code> lists the places a rule does not apply, each with why. The reason is required: the next person (or agent)
+knows the exception was meant, and a review of the rule's file shows it.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">allow:</span>
+<span class="t-k">  - path:</span> src/framework/**
+<span class="t-k">    reason:</span> the framework adapter is the one place that talks to the DOM directly
+<span class="t-k">  - path:</span> src/cli/main.ts
+<span class="t-k">    reason:</span> the command-line tool prints to the terminal <span class="t-n">on</span> purpose</code></pre></div>
+<p><code>exclude</code> is for files a rule was never about (tests, generated code); <code>allow</code> is for agreed exceptions. When the
+agent hits a rule it thinks is wrong for a place, it is told that the exception is a change to the rule's file, with
+its reason, for you to review: never a comment that switches the rule off.</p>
+<h2 id="examples-the-rules-own-tests">Examples: the rule's own tests <a class="anchor" href="#examples-the-rules-own-tests" aria-label="Link to this heading">#</a></h2>
+<p>Every banned, boundary and convention rule carries at least one example it must flag; most carry one it must pass
+too. They are the rule's own tests:</p>
+<ul><li><code>maple-harness linteh test</code> runs every rule's examples (or <code>linteh test ID...</code> some of them).</li><li>A rule is <strong>checked before it is saved</strong>: <code>linteh add</code>, <code>propose</code> and <code>approve</code> refuse a rule whose examples fail,
+naming each one, and a rule file the agent writes is checked as it is written.</li><li>A rule file whose examples fail is never run: it is listed as a problem, and <code>linteh check</code> fails until it is
+fixed.</li></ul>
+<div class="tablewrap"><table><thead><tr><th>Field</th><th>What it is</th></tr></thead><tbody><tr><td><code>flag</code></td><td>Code the rule must catch. For a convention, <code>""</code> with <code>files</code></td></tr><tr><td><code>pass</code></td><td>Code the rule must leave alone. For a convention, <code>""</code> with <code>files</code></td></tr><tr><td><code>path</code></td><td>The file the code is in (banned and boundary rules): the rule's <code>files</code>, <code>exclude</code> and <code>allow</code> apply to it</td></tr><tr><td><code>files</code></td><td>The project's files in the example (conventions)</td></tr><tr><td><code>changed</code></td><td>The files the example's change touched (a <code>changes_with</code> convention)</td></tr></tbody></table></div>
+<p>An example's code counts as newly added, so an <code>added_only</code> rule is tested the same way. A retired rule's examples
+still run, so it is ready to come back.</p>
+<h2 id="maples-own-rules-the-escape-hatch-guard">Maple's own rules: the escape-hatch guard <a class="anchor" href="#maples-own-rules-the-escape-hatch-guard" aria-label="Link to this heading">#</a></h2>
+<p>Seven rules come with Maple and are on in every project. They look only at the lines a change adds (old code is
+not their business), and they warn: the agent is told, the review lists them, and nothing fails because of them.
+Each names what to do instead of the escape hatch.</p>
+<div class="tablewrap"><table><thead><tr><th>Rule</th><th>Flags, on an added line</th></tr></thead><tbody><tr><td><code>escape-lint-off</code></td><td>A comment that switches a linter or type check off: <code>eslint-disable</code>, <code>@ts-ignore</code>, <code>@ts-nocheck</code>, <code>biome-ignore</code>, <code># noqa</code>, <code># type: ignore</code>, <code>pylint: disable</code>, <code>//nolint</code>, <code>rubocop:disable</code>, <code>@phpstan-ignore</code>, <code>swiftlint:disable</code>, <code># shellcheck disable</code>, <code>stylelint-disable</code>, <code>NOLINT</code> and more, in JavaScript, TypeScript, Python, Go, Ruby, PHP, Swift, shell, Kotlin, Scala, Dart, Lua, Elixir, CSS and C-family files</td></tr><tr><td><code>escape-allow-attribute</code></td><td>An attribute that switches a compiler warning off: <code>#[allow(...)]</code>, <code>@SuppressWarnings</code>, <code>@Suppress(...)</code>, <code>[SuppressMessage]</code>, <code>#pragma warning disable</code>, <code>@nowarn</code>, in Rust, Java, Kotlin, C#, F#, VB, Scala and Swift</td></tr><tr><td><code>escape-expect-error</code></td><td><code>@ts-expect-error</code> with no reason after it</td></tr><tr><td><code>escape-coverage-off</code></td><td>A comment that takes code out of the coverage count: <code>istanbul ignore</code>, <code>c8 ignore</code>, <code>pragma: no cover</code>, <code># nocov</code>, <code>LCOV_EXCL</code>, <code>@codeCoverageIgnore</code>, <code>[ExcludeFromCodeCoverage]</code></td></tr><tr><td><code>sleep-in-tests</code></td><td>A sleep in a test file: <code>time.Sleep</code>, <code>Thread.sleep</code>, <code>asyncio.sleep</code>, <code>setTimeout</code>, <code>Task.Delay</code>, <code>sleep 2</code> and others, in Go, JavaScript, TypeScript, Python, Java, Kotlin, C#, Ruby, Swift, Elixir, Dart and Bats tests</td></tr><tr><td><code>timer-dodge</code></td><td>A zero-delay timer or next-frame callback outside the tests: <code>setTimeout(..., 0)</code>, <code>requestAnimationFrame</code>, <code>queueMicrotask</code>, <code>setImmediate</code>, <code>process.nextTick</code></td></tr><tr><td><code>workaround-comment</code></td><td>A comment that explains a workaround: "hack", "workaround", "for now", "temporary fix", "quick fix", "kludge", "band-aid" (not in Markdown or text files)</td></tr></tbody></table></div>
+<p><code>maple-harness linteh explain &lt;id&gt;</code> shows one in full; <code>linteh list</code> marks them <code>(Maple's)</code>.</p>
+<h3 id="adjust-one">Adjust one <a class="anchor" href="#adjust-one" aria-label="Link to this heading">#</a></h3>
+<p>A file of your own with a built-in rule's <code>id</code> and <strong>no <code>kind</code></strong> adjusts it. Only these fields change: <code>files</code> (it
+replaces Maple's), <code>exclude</code> and <code>allow</code> (they add to Maple's), <code>severity</code>, <code>retired</code>, <code>since</code> and <code>why</code>. What it
+matches, its message and its examples stay Maple's, and the adjusted rule must still pass its own examples.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-c"># .mapleharness/linteh/sleep-in-tests.yaml: an error here, with one agreed exception</span>
+<span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> sleep-in-tests
+<span class="t-k">severity:</span> error
+<span class="t-k">allow:</span>
+<span class="t-k">  - path:</span> test/e2e/**
+<span class="t-k">    reason:</span> the end-to-end suite waits for a real browser</code></pre></div>
+<p><code>linteh list</code> shows it as <code>error (adjusted)</code>.</p>
+<h3 id="replace-one">Replace one <a class="anchor" href="#replace-one" aria-label="Link to this heading">#</a></h3>
+<p>A file with the same <code>id</code> <strong>and a <code>kind</code></strong> is a rule of your own that replaces Maple's whole: your pattern, your
+message, your examples.</p>
+<h3 id="switch-one-off">Switch one off <a class="anchor" href="#switch-one-off" aria-label="Link to this heading">#</a></h3>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-c"># .mapleharness/linteh/workaround-comment.yaml</span>
+<span class="t-k">linteh:</span> <span class="t-n">1</span>
+<span class="t-k">id:</span> workaround-comment
+<span class="t-k">retired:</span> our team tracks workarounds as tickets instead</code></pre></div>
+<h2 id="retire-a-rule">Retire a rule <a class="anchor" href="#retire-a-rule" aria-label="Link to this heading">#</a></h2>
+<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">maple-harness</span> linteh retire no-console-log <span class="t-f">--reason</span> <span class="t-s">"replaced by the logger's own ESLint rule"</span></code></pre></div>
+<p><code>retire</code> adds one line, <code>retired: &lt;reason&gt;</code>, at the end of the file, leaving the rest (comments included) as it was:
+a one-line diff. The rule stays in the folder with its history, <code>linteh list</code> shows it as <code>retired</code>, and checks say
+<code>not run: retired: &lt;reason&gt;</code>. Take the line out to bring it back. To drop a rule for good, delete its file.</p>
+<h2 id="where-linteh-runs">Where Linteh runs <a class="anchor" href="#where-linteh-runs" aria-label="Link to this heading">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Where</th><th>What runs</th><th>What happens</th></tr></thead><tbody><tr><td><strong>After each edit</strong> in a session</td><td>Banned, boundary and convention rules, on the file just written</td><td>The edit's result tells the agent what was flagged, with each rule's message, so it fixes it on its next turn. A rule file the agent writes is checked instead: whether it reads, whether its examples behave, and what it would flag today</td></tr><tr><td><strong><a href="reviews.html"><code>/review</code></a></strong> and <code>maple-harness review</code></td><td>Every rule, on the change (commands when the project is trusted)</td><td>Findings appear under the <code>rules</code> lens as facts: no skeptic votes on them. An error rule's finding is <strong>important</strong> and holds (<code>maple-harness review</code> exits 3); a warning is listed as minor</td></tr><tr><td><strong><a href="get-shit-done.html"><code>/get-shit-done</code></a></strong>: the final review and the steward</td><td>Every rule, on the run's change, read from the run's worktree</td><td>An error rule's finding becomes a fix, and it counts as fixed only when the rule no longer fires. Warnings go in the report</td></tr><tr><td><strong><code>maple-harness linteh check</code></strong> and <code>/linteh check</code></td><td>Every rule, on your change or the whole project</td><td>The report, an exit status for scripts, JSON or SARIF</td></tr><tr><td><strong>CI</strong>: <code>linteh check --ci</code></td><td>Every rule, commands included, with no model</td><td>See <a href="#in-ci">In CI</a></td></tr></tbody></table></div>
+<p>The agent also knows the rules are part of "done": what they flag is its to fix, and it never silences a check (a
+lint-off comment, a type ignore, a sleep, a timer) to pass it.</p>
+<h3 id="a-change-or-the-whole-project">A change, or the whole project <a class="anchor" href="#a-change-or-the-whole-project" aria-label="Link to this heading">#</a></h3>
+<p><code>linteh check</code> looks at <strong>your change</strong> by default: your uncommitted changes (staged, unstaged and new files), or,
+with <code>--base REF</code>, everything since your branch left <code>REF</code> plus what is uncommitted. A change is held to the rules
+only where it touches, so old code does not hold new work back: a banned or boundary rule looks at the changed
+files, an <code>added_only</code> rule at the lines the change adds, a <code>need</code> or <code>only_in</code> convention at the changed files.</p>
+<p><code>--all</code> checks <strong>the whole project</strong>: every file git tracks, plus the new files it does not ignore (outside git,
+every file except folders such as <code>node_modules</code>, <code>vendor</code>, <code>.venv</code>, <code>target</code>, <code>dist</code> and <code>build</code>). Rules that look
+at added lines (Maple's included) and <code>changes_with</code> conventions are about a change, so a whole-project check leaves
+them out and names your own among them as "not run".</p>
+<h2 id="proposals-after-a-correction">Proposals after a correction <a class="anchor" href="#proposals-after-a-correction" aria-label="Link to this heading">#</a></h2>
+<p>When you correct the same kind of thing a second time ("no, use the logger", then again next hour), the agent does
+not just write itself a note. It <strong>proposes a rule</strong>: a file in <code>.mapleharness/linteh/proposed/</code> with a message for
+the agent, examples it must flag and pass, and a <code>why</code> that names the corrections it stands for. As it writes the
+file, Linteh checks it and tells the agent what it would flag in the project today.</p>
+<ul><li><strong>With you there</strong>, the agent shows you the rule and asks: approve, edit, or no.</li><li><strong>Approved</strong>: <code>maple-harness linteh approve &lt;id&gt;</code> (or <code>/linteh approve &lt;id&gt;</code>) checks it once more and moves it up
+into <code>.mapleharness/linteh/</code>. Commit it.</li><li><strong>Edited</strong>: change the file in <code>proposed/</code>, then approve it.</li><li><strong>No</strong>: delete the file.</li><li><strong>With nobody to ask</strong> (a background agent, a <code>/get-shit-done</code> run, a headless session): the proposal stays in
+<code>proposed/</code>, runs nowhere, and the agent is told to mention it in its summary. <code>linteh list</code> shows every proposal waiting, with
+its <code>why</code>.</li></ul>
+<p>A proposal is never a rule until a person approves it, and a proposal that cannot be read is listed with what is
+wrong, never a reason a check fails. You can write one by hand too:</p>
+<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">maple-harness</span> linteh propose banned no-any-in-domain \
+  <span class="t-f">--why</span> <span class="t-s">"corrected twice: no any in the domain"</span> \
+  <span class="t-f">--message</span> <span class="t-s">"No any in the domain: give the value a real type."</span> \
+  <span class="t-f">--files</span> <span class="t-s">'src/domain/**'</span> <span class="t-f">--pattern</span> <span class="t-s">':\s*any\b'</span> \
+  <span class="t-f">--flag</span> <span class="t-s">'const x: any = 1'</span> <span class="t-f">--pass</span> <span class="t-s">'const x: number = 1'</span> <span class="t-f">--path</span> src/domain/a.ts</code></pre></div>
+<figure>
+<img class="shot shot-light" src="../img/docs/linteh-approve-light.webp" alt="maple-harness linteh list piped to tail: Proposed, waiting for a person, with the no-panic proposal and its why (corrected twice: return an error, do not panic); then maple-harness linteh approve no-panic: no-panic is a rule now, commit it" width="1000" height="94" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/linteh-approve-dark.webp" alt="maple-harness linteh list piped to tail: Proposed, waiting for a person, with the no-panic proposal and its why (corrected twice: return an error, do not panic); then maple-harness linteh approve no-panic: no-panic is a rule now, commit it" width="1000" height="94" loading="lazy" decoding="async">
+<figcaption>A proposal waiting with the corrections it stands for, then approved into the rules. (a demo project)</figcaption>
+</figure>
+<h2 id="trust-rules-that-run-a-command">Trust: rules that run a command <a class="anchor" href="#trust-rules-that-run-a-command" aria-label="Link to this heading">#</a></h2>
+<p>Banned, boundary and convention rules only read files, so they run anywhere, at once. <strong>Lint and command rules run
+a command from the repository</strong>, so they wait for your project's trust, the same step as a project's hooks and MCP
+servers:</p>
+<ul><li>The first session in the project asks, listing each such rule with the command it runs. Or run
+<code>maple-harness trust approve</code> in the project, from your own terminal.</li><li>Until then they are named in every report, never silently skipped:
+<code>not run: it runs a command, and this project is not trusted yet</code>.</li><li>Trust is for the files as they are: when a rule that runs a command changes, the project is asked about again.</li><li>A <code>/get-shit-done</code> run is held to the rules as your checkout has them, and its commands run only when those files
+are byte for byte the ones you trusted. If the run changes a rule file, its review shows you.</li><li><strong><code>linteh check --ci</code> on a CI machine runs them without asking</strong>: a CI job is your team's own machine running your
+team's own rules, reviewed in the pull request that added them. CI services set the <code>CI</code> variable, and that is how
+Linteh knows; on your own computer, <code>--ci</code> waits for the project's trust like any check, and says so.</li></ul>
+<h2 id="commands">Commands <a class="anchor" href="#commands" aria-label="Link to this heading">#</a></h2>
+<div class="tablewrap"><table class="ref"><thead><tr><th>Command</th><th>What it does</th><th>Exit status</th></tr></thead><tbody><tr><td><code><span class="nw">maple-harness</span><wbr> <wbr>linteh<wbr> <wbr>check</code></td><td data-label="What it does">Runs the rules on your change (below for the flags)</td><td data-label="Exit status">0 passed, 3 an error rule fired or a rule file is wrong, 1 it could not run, 2 a usage mistake</td></tr><tr><td><code><span class="nw">maple-harness</span><wbr> <wbr>linteh<wbr> <wbr>list</code></td><td data-label="What it does">Each rule: its id, kind, severity (<code>(Maple's)</code>, <code>(adjusted)</code> or <code>retired</code>) and the first sentence of its message; the proposals waiting; and each rule file that cannot be used, with why</td><td data-label="Exit status">0, or 3 when a rule file is wrong</td></tr><tr><td><code><span class="nw">maple-harness</span><wbr> <wbr>linteh<wbr> <wbr>test<wbr> <wbr>[ID.<wbr>.<wbr>.<wbr>]</code></td><td data-label="What it does">Runs the rules' own examples</td><td data-label="Exit status">0, 3 when one fails, 2 for an id that is not there</td></tr><tr><td><code><span class="nw">maple-harness</span><wbr> <wbr>linteh<wbr> <wbr>explain<wbr> <wbr>[ID]</code></td><td data-label="What it does">A rule in full (its file, message, files, exceptions, command); with no ID, how a rule file is written</td><td data-label="Exit status">0, 2 for an id that is not there</td></tr><tr><td><code><span class="nw">maple-harness</span><wbr> <wbr>linteh<wbr> <wbr>add<wbr> <wbr>KIND<wbr> <wbr>ID<wbr> <wbr><span class="nw">--message</span><wbr> <wbr>TEXT<wbr> <wbr>[flags]</code></td><td data-label="What it does">Writes a new rule after checking it, then shows what it flags in the project today</td><td data-label="Exit status">0, 2 when the rule does not check out or is already there</td></tr><tr><td><code><span class="nw">maple-harness</span><wbr> <wbr>linteh<wbr> <wbr>propose<wbr> <wbr>KIND<wbr> <wbr>ID<wbr> <wbr><span class="nw">--why</span><wbr> <wbr>TEXT<wbr> <wbr><span class="nw">--message</span><wbr> <wbr>TEXT<wbr> <wbr>[flags]</code></td><td data-label="What it does">The same, into <code>proposed/</code></td><td data-label="Exit status">as <code>add</code></td></tr><tr><td><code><span class="nw">maple-harness</span><wbr> <wbr>linteh<wbr> <wbr>approve<wbr> <wbr>ID</code></td><td data-label="What it does">Makes a proposal a rule</td><td data-label="Exit status">0, 3 when the proposal does not check out, 2 when it is not there</td></tr><tr><td><code><span class="nw">maple-harness</span><wbr> <wbr>linteh<wbr> <wbr>init<wbr> <wbr><span class="nw">[--write]</span></code></td><td data-label="What it does">Proposes a starter set from what the project already uses; <code>--write</code> saves the ones not there yet</td><td data-label="Exit status">0</td></tr><tr><td><code><span class="nw">maple-harness</span><wbr> <wbr>linteh<wbr> <wbr>retire<wbr> <wbr>ID<wbr> <wbr><span class="nw">--reason</span><wbr> <wbr>TEXT</code></td><td data-label="What it does">Switches a rule off and keeps it</td><td data-label="Exit status">0, 2 for an id that is not there</td></tr></tbody></table></div>
+<h3 id="linteh-check">linteh check <a class="anchor" href="#linteh-check" aria-label="Link to this heading">#</a></h3>
+<div class="tablewrap"><table class="ref"><thead><tr><th>Flag</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td>(none)</td><td data-label="Default">your uncommitted change</td><td data-label="What it does">Staged, unstaged and new files. Outside git, the whole project</td></tr><tr><td><code>--base REF</code></td><td data-label="Default">none</td><td data-label="What it does">The change since your branch left <code>REF</code> (a branch, tag or commit), plus what is uncommitted</td></tr><tr><td><code>--all</code></td><td data-label="Default">off</td><td data-label="What it does">The whole project. Not with <code>--base</code></td></tr><tr><td><code>--only ID,...</code></td><td data-label="Default">every rule</td><td data-label="What it does">Only these rules</td></tr><tr><td><code>--json</code></td><td data-label="Default">off</td><td data-label="What it does">The report as JSON on standard output</td></tr><tr><td><code>--sarif FILE</code></td><td data-label="Default">none</td><td data-label="What it does">Also writes the report as SARIF 2.1.0 to <code>FILE</code>, for code scanning</td></tr><tr><td><code>--ci</code></td><td data-label="Default">off</td><td data-label="What it does">For a CI job: the whole project unless <code>--base</code> is given, and, where <code>CI</code> is set, rules that run a command run without asking</td></tr><tr><td><code>--config FILE</code></td><td data-label="Default">your config</td><td data-label="What it does">The config whose sandbox settings apply to rules that run a command</td></tr></tbody></table></div>
+<p>Warnings never change the exit status: a check with warnings only exits 0.</p>
+<h3 id="linteh-add-and-propose">linteh add and propose <a class="anchor" href="#linteh-add-and-propose" aria-label="Link to this heading">#</a></h3>
+<p><code>KIND</code> and <code>ID</code> come first, then the flags. <code>--severity</code> defaults to <code>error</code>; <code>--since</code> is today's date.</p>
+<div class="tablewrap"><table class="ref"><thead><tr><th>Flag</th><th>For</th><th>What it sets</th></tr></thead><tbody><tr><td><code>--message TEXT</code></td><td data-label="For">all</td><td data-label="What it sets"><code>message</code> (required)</td></tr><tr><td><code><span class="nw">--severity</span><wbr> <wbr>error|<wbr>warn</code></td><td data-label="For">all</td><td data-label="What it sets"><code>severity</code></td></tr><tr><td><code>--files a,b</code></td><td data-label="For">all</td><td data-label="What it sets"><code>files</code> (give it more than once, or comma-separated)</td></tr><tr><td><code>--exclude a,b</code></td><td data-label="For">all</td><td data-label="What it sets"><code>exclude</code></td></tr><tr><td><code>--why TEXT</code></td><td data-label="For">all</td><td data-label="What it sets"><code>why</code> (required for <code>propose</code>)</td></tr><tr><td><code>--pattern RE</code> or <code>--text TEXT</code></td><td data-label="For">banned</td><td data-label="What it sets">what it bans</td></tr><tr><td><code>--added-only</code></td><td data-label="For">banned</td><td data-label="What it sets"><code>added_only: true</code></td></tr><tr><td><code>--imports a,b</code> and <code>--use PLACE</code></td><td data-label="For">boundary</td><td data-label="What it sets">what may not be imported, and where to import from instead</td></tr><tr><td><code>--need T</code>, <code>--only-in a,b</code> or <code><span class="nw">--changes-with</span><wbr> <wbr>FILE</code></td><td data-label="For">convention</td><td data-label="What it sets">what it says</td></tr><tr><td><code>--run CMD</code></td><td data-label="For">lint, command</td><td data-label="What it sets">the command</td></tr><tr><td><code>--flag CODE</code>, <code>--pass CODE</code>, <code>--path FILE</code></td><td data-label="For">banned, boundary</td><td data-label="What it sets">an example to flag and one to pass, both in <code>FILE</code></td></tr><tr><td><code><span class="nw">--flag-files</span><wbr> <wbr>a,b</code>, <code><span class="nw">--pass-files</span><wbr> <wbr>a,b</code></td><td data-label="For">convention</td><td data-label="What it sets">an example's project files</td></tr><tr><td><code>--force</code></td><td data-label="For">all</td><td data-label="What it sets">write over a rule file that is already there</td></tr></tbody></table></div>
+<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">maple-harness</span> linteh add banned no-console-log \
+  <span class="t-f">--message</span> <span class="t-s">"Use the logger (src/lib/log.ts), not console.log."</span> \
+  <span class="t-f">--files</span> <span class="t-s">'src/**'</span> <span class="t-f">--exclude</span> <span class="t-s">'**/*.test.ts'</span> <span class="t-f">--pattern</span> <span class="t-s">'\bconsole\.log\('</span> \
+  <span class="t-f">--flag</span> <span class="t-s">'console.log("hi")'</span> <span class="t-f">--pass</span> <span class="t-s">'log.info("hi")'</span> <span class="t-f">--path</span> src/orders/service.ts</code></pre></div>
+<p>Edit the file afterwards for anything the flags do not cover (several examples, <code>allow</code> entries, a longer message).</p>
+<h3 id="linteh-init">linteh init <a class="anchor" href="#linteh-init" aria-label="Link to this heading">#</a></h3>
+<p><code>init</code> looks at what the project already uses and proposes a rule for each; nothing is guessed about the code
+itself, and nothing is written without <code>--write</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>It finds</th><th>It proposes</th></tr></thead><tbody><tr><td><code>biome.json</code>; or an ESLint config (or <code>eslintConfig</code> in <code>package.json</code>); or <code>.oxlintrc.json</code></td><td><code>biome</code>, <code>eslint</code> or <code>oxlint</code> (lint)</td></tr><tr><td><code>tsconfig.json</code></td><td><code>types-ts</code>: <code>tsc --noEmit -p .</code> (command)</td></tr><tr><td><code>ruff.toml</code>, <code>.ruff.toml</code> or <code>[tool.ruff]</code> in <code>pyproject.toml</code></td><td><code>ruff</code> (lint)</td></tr><tr><td><code>mypy.ini</code>, <code>.mypy.ini</code> or <code>[tool.mypy]</code></td><td><code>types-python</code>: <code>mypy .</code> (command)</td></tr><tr><td><code>go.mod</code></td><td><code>golangci-lint</code> when it has a config, otherwise <code>go-vet</code> (lint)</td></tr><tr><td><code>Cargo.toml</code></td><td><code>clippy</code> (lint)</td></tr><tr><td><code>.rubocop.yml</code></td><td><code>rubocop</code> (lint)</td></tr><tr><td><code>.swiftlint.yml</code></td><td><code>swiftlint</code> (lint)</td></tr><tr><td><code>phpstan.neon</code> or <code>phpstan.neon.dist</code></td><td><code>phpstan</code> (lint)</td></tr><tr><td><code>CHANGELOG.md</code></td><td><code>changelog</code>: a change under <code>src/</code>, <code>lib/</code>, <code>app/</code>, <code>cmd/</code>, <code>internal/</code> or <code>pkg/</code> comes with a line in <code>CHANGELOG.md</code> (convention, warn)</td></tr></tbody></table></div>
+<p>A rule that is already there is left alone (<code>= ... is already there</code>).</p>
+<h3 id="in-a-session-linteh">In a session: /linteh <a class="anchor" href="#in-a-session-linteh" aria-label="Link to this heading">#</a></h3>
+<p><code>/linteh</code> takes the same commands: <code>/linteh check</code>, <code>/linteh list</code>, <code>/linteh explain no-console-log</code>,
+<code>/linteh approve no-any-in-domain</code>. <code>--ci</code>, <code>--config</code> and <code>--sarif</code> are for a shell; a session uses its own
+settings and writes no report files. From a paired phone, <code>/linteh</code> reads and runs the rules (<code>check</code>, <code>list</code>,
+<code>test</code>, <code>explain</code>); the commands that change them are run at the computer.</p>
+<p>When the agent runs <code>/linteh</code> itself, <code>check</code> (with <code>--all</code>, <code>--json</code>, <code>--only</code> and <code>--base</code>), <code>list</code>, <code>test</code>,
+<code>explain</code> and <code>init</code> (without <code>--write</code>) are approved like any tool. The ones that change the project's rules (<code>add</code>, <code>propose</code>, <code>approve</code>, <code>retire</code>, <code>init --write</code>) ask
+you even in auto mode.</p>
+<h2 id="what-a-report-says">What a report says <a class="anchor" href="#what-a-report-says" aria-label="Link to this heading">#</a></h2>
+<div class="codeblock"><pre><code class="language-text">✗ no-print (error, 1)
+    pkg/orders/refund.go:17:2  fmt.Println(
+  why: Packages return errors; cmd/api decides what to log. No fmt.Print in pkg/.
+! sleep-in-tests (warn, 1)
+    pkg/orders/orders_test.go:33:2  time.Sleep(
+  why: A new sleep in a test. ...
+- types not run: it runs a command, and this project is not trusted yet: review its rules, then run `maple-harness trust approve`
+2 rule(s) checked the change: 1 error(s), 1 warning(s).</code></pre></div>
+<ul><li><code>✗</code> an error rule, <code>!</code> a warning, each with its findings (<code>file:line:col</code> and what was found) and the rule's
+message under <code>why:</code>.</li><li><code>- ... not run:</code> a rule that did not run, and why.</li><li><code>✗ rule file ...</code> a rule file that cannot be used, with what is wrong and how to fix it.</li><li>The last line counts what ran. All clear, it reads <code>✓ 10 rule(s) checked the change: nothing flagged, eh.</code></li></ul>
+<figure>
+<img class="shot shot-light" src="../img/docs/linteh-list-light.webp" alt="maple-harness linteh list in the acme-api demo project: three rules of the project&#x27;s own (file-has-test convention warn, no-print banned error, orders-no-http boundary error) and Maple&#x27;s seven escape-hatch rules, each banned, warn (Maple&#x27;s), with the first sentence of its message" width="1000" height="158" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/linteh-list-dark.webp" alt="maple-harness linteh list in the acme-api demo project: three rules of the project&#x27;s own (file-has-test convention warn, no-print banned error, orders-no-http boundary error) and Maple&#x27;s seven escape-hatch rules, each banned, warn (Maple&#x27;s), with the first sentence of its message" width="1000" height="158" loading="lazy" decoding="async">
+<figcaption><code>maple-harness linteh list</code>: the project's own rules first, then Maple's seven. (a demo project)</figcaption>
+</figure>
+<h3 id="json">JSON <a class="anchor" href="#json" aria-label="Link to this heading">#</a></h3>
+<p><code>--json</code> prints the same report as data:</p>
+<div class="codeblock"><span class="lang">JSON</span><pre><code class="language-json">{
+  <span class="t-k">"findings"</span>: [
+    {
+      <span class="t-k">"rule"</span>: <span class="t-s">"no-print"</span>,
+      <span class="t-k">"severity"</span>: <span class="t-s">"error"</span>,
+      <span class="t-k">"file"</span>: <span class="t-s">"pkg/orders/refund.go"</span>,
+      <span class="t-k">"line"</span>: <span class="t-n">17</span>,
+      <span class="t-k">"col"</span>: <span class="t-n">2</span>,
+      <span class="t-k">"what"</span>: <span class="t-s">"fmt.Println("</span>,
+      <span class="t-k">"message"</span>: <span class="t-s">"Packages return errors; cmd/api decides what to log. No fmt.Print in pkg/."</span>
+    }
+  ],
+  <span class="t-k">"ran"</span>: [<span class="t-s">"no-print"</span>, <span class="t-s">"sleep-in-tests"</span>],
+  <span class="t-k">"skipped"</span>: [{<span class="t-k">"rule"</span>: <span class="t-s">"types"</span>, <span class="t-k">"why"</span>: <span class="t-s">"it runs a command, and this project is not trusted yet: ..."</span>}],
+  <span class="t-k">"change"</span>: <span class="t-n">true</span>,
+  <span class="t-k">"errors"</span>: <span class="t-n">1</span>,
+  <span class="t-k">"passed"</span>: <span class="t-n">false</span>
+}</code></pre></div>
+<p><code>problems</code> lists rule files that cannot be used (<code>file</code>, <code>field</code>, <code>what</code>, <code>fix</code>). <code>passed</code> is false when an error
+rule fired or a rule file is wrong. A finding about the project as a whole (a command's exit status) has no <code>file</code>.</p>
+<h3 id="sarif">SARIF <a class="anchor" href="#sarif" aria-label="Link to this heading">#</a></h3>
+<p><code>--sarif FILE</code> writes SARIF 2.1.0, the format code-scanning tools read (GitHub's included): one run by the tool
+<code>Linteh</code>, every rule with its message and its level (<code>error</code> or <code>warning</code>), and every finding with its rule, level,
+message and place (the file relative to the repository, with its line and column).</p>
+<h2 id="in-ci">In CI <a class="anchor" href="#in-ci" aria-label="Link to this heading">#</a></h2>
+<p>The rules need no model and no proxy in CI: only <code>maple-harness</code> and git.</p>
+<ul><li><strong>On a pull request</strong>, <code>--ci --base origin/main</code> checks the pull request's change, Maple's escape-hatch rules
+included, and runs your lint and command rules too. Fetch the base branch (<code>fetch-depth: 0</code>).</li><li><strong>On a push to main</strong> (or a nightly job of your own), <code>--ci</code> alone checks the whole project.</li><li><strong>The exit status</strong> fails the job on an error rule (3) or a wrong rule file (3), and on a check that could not run
+(1). Warnings pass.</li></ul>
+<h3 id="github-actions-with-code-scanning">GitHub Actions, with code scanning <a class="anchor" href="#github-actions-with-code-scanning" aria-label="Link to this heading">#</a></h3>
+<p>Findings appear in the pull request's <strong>Files changed</strong> tab and under <strong>Security</strong>, <strong>Code scanning</strong>. Save as
+<code>.github/workflows/linteh.yml</code>:</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">name:</span> Linteh
+<span class="t-k">on:</span>
+<span class="t-k">  pull_request:</span>
+<span class="t-k">  push:</span>
+<span class="t-k">    branches:</span> [main]
+<span class="t-k">
+permissions:</span>
+<span class="t-k">  contents:</span> read
+<span class="t-k">  security-events:</span> write          <span class="t-c"># lets the job upload the SARIF file</span>
+<span class="t-k">
+jobs:</span>
+<span class="t-k">  linteh:</span>
+<span class="t-k">    runs-on:</span> ubuntu-latest
+<span class="t-k">    steps:</span>
+<span class="t-k">      - uses:</span> actions/checkout@v5
+<span class="t-k">        with:</span>
+<span class="t-k">          fetch-depth:</span> <span class="t-n">0</span>            <span class="t-c"># the check needs origin/main to measure from</span>
+      <span class="t-c"># Install whatever your lint and command rules run (Node, Python, Go...) here.</span>
+<span class="t-k">      - name:</span> Install Maple Harness
+<span class="t-k">        run:</span> curl -fsSL https://raw.githubusercontent.com/kinncj/maple-harness-dist/main/install.sh | bash
+<span class="t-k">      - name:</span> Linteh
+<span class="t-k">        run:</span> |
+          if [ <span class="t-s">"${{ github.event_name }}"</span> = pull_request ]; then
+            maple-harness linteh check --ci --base origin/${{ github.base_ref }} --sarif linteh.sarif
+          else
+            maple-harness linteh check --ci --sarif linteh.sarif
+          fi
+<span class="t-k">      - name:</span> Upload to code scanning
+<span class="t-k">        if:</span> ${{ !cancelled() }}
+<span class="t-k">        uses:</span> github/codeql-action/upload-sarif@v4
+<span class="t-k">        with:</span>
+<span class="t-k">          sarif_file:</span> linteh.sarif
+<span class="t-k">          category:</span> linteh</code></pre></div>
+<p>The upload runs even when the check fails, so the findings show where they are. Code scanning needs to be available
+for the repository (public repositories have it; private ones with GitHub Advanced Security or GitHub Code
+Security).</p>
+<h3 id="gitlab-ci">GitLab CI <a class="anchor" href="#gitlab-ci" aria-label="Link to this heading">#</a></h3>
+<p>Save in <code>.gitlab-ci.yml</code>. The JSON report is kept with the job:</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">linteh:</span>
+<span class="t-k">  image:</span> ubuntu:<span class="t-n">24.04</span>
+<span class="t-k">  variables:</span>
+<span class="t-k">    GIT_DEPTH:</span> <span class="t-s">"0"</span>                <span class="t-c"># the check needs the target branch to measure from</span>
+<span class="t-k">  before_script:</span>
+    - apt-get update -qq &amp;&amp; apt-get install -y -qq curl git ca-certificates
+    - curl -fsSL https://raw.githubusercontent.com/kinncj/maple-harness-dist/main/install.sh | bash
+    <span class="t-c"># Install whatever your lint and command rules run here.</span>
+<span class="t-k">  script:</span>
+    - |
+      if [ -n <span class="t-s">"$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"</span> ]; then
+        git fetch -q origin <span class="t-s">"$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"</span>
+        maple-harness linteh check --ci --base <span class="t-s">"origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"</span> --json &gt; linteh.json
+      else
+        maple-harness linteh check --ci --json &gt; linteh.json
+      fi
+<span class="t-k">  after_script:</span>
+    - cat linteh.json
+<span class="t-k">  artifacts:</span>
+<span class="t-k">    when:</span> always
+<span class="t-k">    paths:</span> [linteh.json]
+<span class="t-k">  rules:</span>
+<span class="t-k">    - if:</span> $CI_PIPELINE_SOURCE == <span class="t-s">"merge_request_event"</span>
+<span class="t-k">    - if:</span> $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH</code></pre></div>
+<p>To see the findings as text in the job's log instead, leave out <code>--json &gt; linteh.json</code>.</p>
+<h3 id="any-ci-or-a-git-hook">Any CI, or a git hook <a class="anchor" href="#any-ci-or-a-git-hook" aria-label="Link to this heading">#</a></h3>
+<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-c">#!/bin/sh</span>
+<span class="t-c"># Fails on an error rule or a wrong rule file; prints the report either way.</span>
+<span class="t-k">maple-harness</span> linteh check <span class="t-f">--ci</span> <span class="t-f">--base</span> origin/main</code></pre></div>
+<p>As a pre-push hook, <code>maple-harness linteh check --base origin/main</code> (without <code>--ci</code>) checks what you are about to
+push, with your own trust and sandbox settings.</p>
+<h2 id="writing-a-good-rule">Writing a good rule <a class="anchor" href="#writing-a-good-rule" aria-label="Link to this heading">#</a></h2>
+<ul><li><strong>Write the message for the agent.</strong> Say why, then what to do instead, in a sentence or two: "Use the logger
+(<code>src/lib/log.ts</code>), not <code>console.log</code>: the logs go to the log service with the request id." The agent reads it
+with every finding; a good one gets the right fix first try.</li><li><strong>One thing per rule.</strong> Small rules give clear findings, and a pull request that adds one is easy to review.</li><li><strong>Give it a <code>why</code>.</strong> The decision or the corrections it stands for, so the next person knows whether it still
+matters.</li><li><strong>Exceptions in the file, with a reason.</strong> An <code>allow</code> entry is reviewed like code; a lint-off comment is not.</li><li><strong>Start as <code>warn</code>, then <code>error</code></strong>, once the project is clean of it. Or use <code>added_only</code> so only new code is held to
+it from day one.</li><li><strong>Prefer your linter when it can say it.</strong> A lint rule that runs ESLint, Ruff or Clippy keeps one source of
+truth; a banned rule is for what your linter cannot express, or a project with no linter at all.</li></ul>
+<h2 id="troubleshooting">Troubleshooting <a class="anchor" href="#troubleshooting" aria-label="Link to this heading">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>What you see</th><th>Why</th><th>What to do</th></tr></thead><tbody><tr><td><code>✗ rule file x.yaml (examples[0]): the flag example fails: the rule flagged nothing here</code></td><td>The rule does not catch its own bad example (the pattern, or the example's <code>path</code> is not one of its <code>files</code>)</td><td><code>maple-harness linteh test x</code> names each failing example and why; fix the rule or the example</td></tr><tr><td><code>(allow[0]): an exception has no reason.</code></td><td>Every <code>allow</code> entry needs a <code>reason</code></td><td>Say why the place is an exception</td></tr><tr><td><code>the id "x" is not the file's name "y".</code></td><td>One rule per file, named after it</td><td>Rename the file or the id</td></tr><tr><td><code>it is not a rule Linteh can read: ... field foo not found</code></td><td>A misspelt field, or a field in the wrong place</td><td>Check it against <a href="#every-field">Every field</a></td></tr><tr><td><code>it adjusts Maple's rule ..., where only files, exclude, allow, severity, retired, since and why change</code></td><td>A file with a built-in rule's id and no <code>kind</code> sets a field an adjustment cannot</td><td>Give it a <code>kind</code>, a message and examples to replace the rule whole, or keep to those fields</td></tr><tr><td><code>the file is format 2, written by a newer Maple</code></td><td>A teammate's Maple is newer</td><td><code>maple-harness update</code></td></tr><tr><td><code>not run: it runs a command, and this project is not trusted yet</code></td><td>Lint and command rules wait for trust</td><td>Review the rules, then <code>maple-harness trust approve</code></td></tr><tr><td><code>not run: it checks the lines a change adds</code></td><td>An <code>added_only</code> rule in a whole-project check</td><td>Check a change (<code>linteh check</code>, or <code>--base REF</code>)</td></tr><tr><td><code>did not finish in 5m0s</code></td><td>The command ran past its <code>timeout</code></td><td>Raise <code>timeout:</code> in the rule, or make the command faster</td></tr><tr><td><code>note: git ignores .mapleharness/linteh/ here</code></td><td>An ignore file hides the rules from git</td><td>Add <code>!.mapleharness/linteh/</code> after the line it names</td></tr><tr><td><code>there is no rule "x" here</code></td><td>A typo, or the rule is still in <code>proposed/</code></td><td><code>maple-harness linteh list</code> shows the rules and the proposals</td></tr></tbody></table></div>
+<h2 id="see-also">See also <a class="anchor" href="#see-also" aria-label="Link to this heading">#</a></h2>
+<ul class="cards-grid"><li><a href="guide-linteh.html">Teach Maple your project's rules</a> Set Linteh up in a few minutes, turn a correction into a rule, and put it in CI.</li><li><a href="reviews.html">Reviews</a> <code>/review</code>, where Linteh's findings are held as facts.</li><li><a href="get-shit-done.html">Get shit done</a> Runs whose final review fixes what the rules flag.</li><li><a href="commands.html">Commands and keys</a> Every slash command and shell command.</li><li><a href="guide-work-safely.html">Work safely in your project</a> Approvals, the sandbox and rules for tools.</li></ul>
+</article>
+<nav class="pn" aria-label="Previous and next pages"><div class="mset m-single"><a class="prev" href="../docs/reviews.html" rel="prev"><small>Previous</small>Reviews</a><a class="next" href="../docs/ship-and-steward.html" rel="next"><small>Next</small>Ship a run, and the steward</a></div></nav>
+<footer class="foot"><p class="links">Maple Harness documentation · Copyright © 2026 Kinn Coelho Juliao ·
+<a href="../docs/license.html">Licence</a> · <a href="../index.html">Home</a> · <a href="https://github.com/kinncj/maple-harness-dist/releases" rel="noopener">Releases</a></p>
+<p class="sig">Made with <span role="img" aria-label="love">❤️</span> by Kinn Coelho Juliao in Ottawa, eh — fuelled by double-doubles, bud. <span role="img" aria-label="maple leaf">🍁</span></p></footer>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#where-the-rules-live">Where the rules live</a></li><li><a href="#a-rule-file">A rule file</a><ol><li><a href="#every-field">Every field</a></li><li><a href="#globs">Globs</a></li></ol></li><li><a href="#the-five-kinds">The five kinds</a><ol><li><a href="#banned-a-pattern-that-must-not-appear">banned: a pattern that must not appear</a></li><li><a href="#boundary-layers-that-must-not-import-each-other">boundary: layers that must not import each other</a></li><li><a href="#convention-files-that-go-together">convention: files that go together</a></li><li><a href="#lint-your-own-linter-its-findings-read-back">lint: your own linter, its findings read back</a></li><li><a href="#command-any-command-exit-0-passes">command: any command, exit 0 passes</a></li></ol></li><li><a href="#exceptions-with-a-reason">Exceptions, with a reason</a></li><li><a href="#examples-the-rules-own-tests">Examples: the rule's own tests</a></li><li><a href="#maples-own-rules-the-escape-hatch-guard">Maple's own rules: the escape-hatch guard</a><ol><li><a href="#adjust-one">Adjust one</a></li><li><a href="#replace-one">Replace one</a></li><li><a href="#switch-one-off">Switch one off</a></li></ol></li><li><a href="#retire-a-rule">Retire a rule</a></li><li><a href="#where-linteh-runs">Where Linteh runs</a><ol><li><a href="#a-change-or-the-whole-project">A change, or the whole project</a></li></ol></li><li><a href="#proposals-after-a-correction">Proposals after a correction</a></li><li><a href="#trust-rules-that-run-a-command">Trust: rules that run a command</a></li><li><a href="#commands">Commands</a><ol><li><a href="#linteh-check">linteh check</a></li><li><a href="#linteh-add-and-propose">linteh add and propose</a></li><li><a href="#linteh-init">linteh init</a></li><li><a href="#in-a-session-linteh">In a session: /linteh</a></li></ol></li><li><a href="#what-a-report-says">What a report says</a><ol><li><a href="#json">JSON</a></li><li><a href="#sarif">SARIF</a></li></ol></li><li><a href="#in-ci">In CI</a><ol><li><a href="#github-actions-with-code-scanning">GitHub Actions, with code scanning</a></li><li><a href="#gitlab-ci">GitLab CI</a></li><li><a href="#any-ci-or-a-git-hook">Any CI, or a git hook</a></li></ol></li><li><a href="#writing-a-good-rule">Writing a good rule</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#see-also">See also</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../docs/site.js?v=158a6821" defer></script>
+</body>
+</html>
