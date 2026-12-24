@@ -489,7 +489,7 @@ A GitHub Copilot model that GitHub no longer offers is passed over while another
 each Copilot account's model list when it starts and every few hours.</p>
 <ul><li><strong>Defaults.</strong> With nothing configured, the proxy takes the first provider in <code>config.yaml</code> whose models carry a
 ranking (GitHub Copilot ranks its models; for other servers add <code>category: powerful</code>, <code>versatile</code> or
-<code>lightweight</code> to a model) and uses that provider's own ranking, the same way Maple Harness's <code>/model auto</code> does:
+<code>lightweight</code> to a model) and uses that provider's own ranking, the same way Maple Harness's <code>/model auto harness</code> does:
 the best model of the matching category, then two more from the same provider as fallbacks. The defaults never
 mix providers. Models matching <code>*-codex*</code> are not chosen by default; <code>auto_avoid</code> changes that list (<code>[]</code> turns
 it off). With no ranked provider there are no defaults, and the names are not listed until you choose models.</li><li><strong>Choose them yourself</strong> on the setup page's <strong>Auto mode</strong> card (Models &amp; routing): for each weight, a model and an optional list

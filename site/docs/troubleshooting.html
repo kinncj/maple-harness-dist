@@ -28,9 +28,9 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/troubleshooting.html">Help</a></li><li aria-current="page">Troubleshooting</li></ol></div><div class="mset m-teams"><ol><li><a href="../docs/teams-and-hubs.html">Docs</a></li><li><a href="../docs/troubleshooting.html">Help</a></li><li aria-current="page">Troubleshooting</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Help</span><span class="rt" title="Estimated at about 220 words a minute">11 min read</span></p>
+<p class="eyebrow"><span class="eb">Help</span><span class="rt" title="Estimated at about 220 words a minute">13 min read</span></p>
 <h1 id="troubleshooting">Troubleshooting <a class="anchor" href="#troubleshooting" aria-label="Link to this heading">#</a></h1>
-<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#the-proxy">The proxy</a></li><li><a href="#signing-in">Signing in</a></li><li><a href="#models">Models</a></li><li><a href="#cost">Cost</a><ol><li><a href="#a-run-cost-more-than-i-expected">A run cost more than I expected</a></li><li><a href="#the-agent-keeps-retrying-the-same-failing-command">The agent keeps retrying the same failing command</a></li></ol></li><li><a href="#installing-and-updating">Installing and updating</a></li><li><a href="#remote-control">Remote control</a></li><li><a href="#the-shell-sandbox">The shell sandbox</a></li><li><a href="#disk-space">Disk space</a></li><li><a href="#more-help-on-other-pages">More help on other pages</a></li></ol></details>
+<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#the-proxy">The proxy</a><ol><li><a href="#a-setting-in-configyaml-is-not-known">A setting in config.yaml is not known</a></li></ol></li><li><a href="#signing-in">Signing in</a></li><li><a href="#models">Models</a></li><li><a href="#cost">Cost</a><ol><li><a href="#a-run-cost-more-than-i-expected">A run cost more than I expected</a></li><li><a href="#the-agent-keeps-retrying-the-same-failing-command">The agent keeps retrying the same failing command</a></li></ol></li><li><a href="#installing-and-updating">Installing and updating</a></li><li><a href="#remote-control">Remote control</a></li><li><a href="#the-shell-sandbox">The shell sandbox</a></li><li><a href="#disk-space">Disk space</a></li><li><a href="#more-help-on-other-pages">More help on other pages</a></li></ol></details>
 
 <p class="lede">Start with the checker. It looks at your configuration, the proxy, sign-ins, ports, remote control and the
 sandbox, and says what to do about each problem it finds:</p>
@@ -58,6 +58,25 @@ the proxy in the job as the same user (or let the harness start it), run <code>m
 update, or follow <a href="which-setup.html#6-ci-jobs-and-containers">CI jobs and containers</a> for a proxy you do not start.</p>
 <p><strong>Port already in use.</strong> The defaults are 11535, 11537 and 11539. Find what holds one with
 <code>lsof -i :11539</code>, then stop it or change the address under <code>server:</code> in <code>config.yaml</code>.</p>
+<h3 id="a-setting-in-configyaml-is-not-known">A setting in config.yaml is not known <a class="anchor" href="#a-setting-in-configyaml-is-not-known" aria-label="Link to this heading">#</a></h3>
+<p>In plain words: the proxy found a name in <code>config.yaml</code> it does not have a setting for, so that line does
+nothing. Either the name is mistyped, or the setting comes from a newer release than the one you run.</p>
+<p>The proxy says so in its log when it starts and each time the settings are reloaded, for example:</p>
+<div class="codeblock"><pre><code class="language-text">mapleharness proxy: config.yaml: "auto_router" is not a setting this version (4.0.35) knows; it is ignored. Is it from a newer release? Run maple-proxy update.
+mapleharness proxy: config.yaml: "providers[gw].models[kimi].aliass" is not a setting this version (4.0.35) knows; it is ignored. Did you mean "alias"? If it is from a newer release, run maple-proxy update.</code></pre></div>
+<figure>
+<img class="shot shot-light" src="../img/docs/setup-unknown-settings-light.webp" alt="The setup page&#x27;s banner: config.yaml has 2 settings this version of the proxy does not know, auto_routr on line 15 with did you mean auto_router, and request_priority on line 16, with what to do about each." width="846" height="170" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/setup-unknown-settings-dark.webp" alt="The setup page&#x27;s banner: config.yaml has 2 settings this version of the proxy does not know, auto_routr on line 15 with did you mean auto_router, and request_priority on line 16, with what to do about each." width="846" height="170" loading="lazy" decoding="async">
+<figcaption>Two settings the proxy does not know: a typo, and one it has never heard of. A demo setup.</figcaption>
+</figure>
+<p>The same list shows at the top of every setup page, <code>maple-harness doctor</code> lists it under <strong>Proxy settings this
+version knows</strong>, and each one is a <code>config.warning</code> line (code <code>unknown_setting</code>) in the events log. Nothing is
+refused: the proxy starts and serves as before, and saving from the setup page keeps the line where it is.</p>
+<ul><li><strong>A typo:</strong> fix the name in <code>config.yaml</code>. When a known setting is close, the warning names it ("Did you
+mean").</li><li><strong>From a newer release:</strong> update the proxy with <code>maple-proxy update</code> (or your package manager), then restart
+it. Until then the setting has no effect.</li></ul>
+<p>In more detail: every key is checked at every depth, so a name inside a provider, a model or a budget is found
+too. A list entry is named by its <code>id</code> (or <code>name</code>), as in <code>providers[gw].models[kimi]</code>, or by its position from
+0 when it has neither. The <code>harness:</code> section belongs to Maple Harness and is not checked by the proxy.</p>
 <h2 id="signing-in">Signing in <a class="anchor" href="#signing-in" aria-label="Link to this heading">#</a></h2>
 <p><strong>Copilot sign-in never finishes.</strong> Open the link it printed and enter the code within ten minutes, then run
 <code>maple-harness auth login github-copilot</code> again. A <code>403</code> means the account has no Copilot seat, or the grant
@@ -107,11 +126,23 @@ server's own limit (for example llama.cpp's <code>-n</code>) works too.</p>
 task they are able to do. Maple Harness answers once with a nudge to start step by step, and says so
 ("continuing — the model declined a task it can do"). If the model declines again it tells you which model it
 is and suggests a stronger one with <code>/model &lt;name&gt;</code> (or pinning models with <code>auto_model_map</code>, see
-<a href="models.html">Choose a model</a>). With <code>/model auto</code>, a model that declined is skipped for the rest of the session.</p>
+<a href="models.html">Choose a model</a>). With <code>/model auto harness</code>, a model that declined is skipped for the rest of the session.</p>
 <p><strong>Auto keeps picking a model that declines.</strong> Auto avoids models known to decline long tasks and remembers ones
 that do (<code>maple-harness doctor</code> lists them; <code>maple-harness cleanup --declines --yes</code> forgets them). To choose
 yourself, use <code>/model &lt;name&gt;</code>, pin models with <code>auto_model_map</code>, or add patterns to <code>auto_avoid</code> in <code>config.yaml</code>.
 A model you choose yourself is never blocked by any of this.</p>
+<p><strong>The provider refuses a model name, and the error asks "are id and alias swapped?".</strong> A model's <code>id</code> is the
+name the proxy sends to the provider, so it must be the provider's own name for the model; its <code>alias</code> is your
+short name for it. When a provider refuses a model as unknown or not allowed, and the model's <code>alias</code> looks like
+the provider's real name (it is in the provider's model list, or failing that it has a dot or slash, as
+<code>global.vendor.model</code> does, and the <code>id</code> has neither), the error and the proxy's log say so. Swap the two values
+in <code>config.yaml</code> or on the setup page (<strong>Providers</strong>, the provider's models). The provider's card on the setup
+page shows the same warning once it has read the provider's model list. See
+<a href="proxy-settings.html#providers-and-models">Providers and models</a>.</p>
+<figure>
+<img class="shot shot-light" src="../img/docs/setup-provider-swapped-light.webp" alt="A provider card on the setup page: the model coder is not in this provider&#x27;s model list, but its alias global.acmecloud.coder-2 is: are id and alias swapped?" width="846" height="203" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/setup-provider-swapped-dark.webp" alt="A provider card on the setup page: the model coder is not in this provider&#x27;s model list, but its alias global.acmecloud.coder-2 is: are id and alias swapped?" width="846" height="203" loading="lazy" decoding="async">
+<figcaption>The gateway lists the model as global.acmecloud.coder-2, which the config has as the alias. A demo setup with a stand-in gateway.</figcaption>
+</figure>
 <p><strong>Detect models finds nothing.</strong> The address must include the API prefix (<code>/v1</code>, or <code>/api/v1</code> for Lemonade),
 and the server must be running. Choose the matching type in the picker so its usual address is filled in.</p>
 <p><strong>Find local models finds nothing.</strong> It only asks this computer (127.0.0.1 and ::1), on each server's usual port,
@@ -141,8 +172,8 @@ then ends with that answer printed again after <code>» final answer:</code> on 
 <p>Type <code>/cost</code>. It shows what the session has spent, the last few requests with how much of each was served from
 the provider's cache, and where the input goes. A request marked "low cache hit" or "model changed" is where the
 cache was lost: a new model starts with a cold cache. To keep it, use <code>/model fixed</code> (or pick a model and leave
-<code>/model auto</code> off), and try a lower reasoning effort with <code>/effort low</code> on models that think a lot. Long histories
-already keep their model in <code>/model auto</code>.</p>
+<code>/model auto harness</code> off), and try a lower reasoning effort with <code>/effort low</code> on models that think a lot. Long histories
+already keep their model in <code>/model auto harness</code>.</p>
 <h3 id="the-agent-keeps-retrying-the-same-failing-command">The agent keeps retrying the same failing command <a class="anchor" href="#the-agent-keeps-retrying-the-same-failing-command" aria-label="Link to this heading">#</a></h3>
 <p>When the same problem fails again and again, Maple Harness steps in. After three similar failures it adds a note
 to the result telling the model to stop trying variations, say what it is assuming, check that with a cheap
@@ -203,7 +234,7 @@ service.</li><li><a href="herdr.html#if-the-pane-does-not-pick-it-up">Use it wit
 <a href="../docs/license.html">Licence</a> · <a href="../index.html">Home</a> · <a href="https://github.com/kinncj/maple-harness-dist/releases" rel="noopener">Releases</a></p>
 <p class="sig">Made with <span role="img" aria-label="love">❤️</span> by Kinn Coelho Juliao in Ottawa, eh — fuelled by double-doubles, bud. <span role="img" aria-label="maple leaf">🍁</span></p></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#the-proxy">The proxy</a></li><li><a href="#signing-in">Signing in</a></li><li><a href="#models">Models</a></li><li><a href="#cost">Cost</a><ol><li><a href="#a-run-cost-more-than-i-expected">A run cost more than I expected</a></li><li><a href="#the-agent-keeps-retrying-the-same-failing-command">The agent keeps retrying the same failing command</a></li></ol></li><li><a href="#installing-and-updating">Installing and updating</a></li><li><a href="#remote-control">Remote control</a></li><li><a href="#the-shell-sandbox">The shell sandbox</a></li><li><a href="#disk-space">Disk space</a></li><li><a href="#more-help-on-other-pages">More help on other pages</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#the-proxy">The proxy</a><ol><li><a href="#a-setting-in-configyaml-is-not-known">A setting in config.yaml is not known</a></li></ol></li><li><a href="#signing-in">Signing in</a></li><li><a href="#models">Models</a></li><li><a href="#cost">Cost</a><ol><li><a href="#a-run-cost-more-than-i-expected">A run cost more than I expected</a></li><li><a href="#the-agent-keeps-retrying-the-same-failing-command">The agent keeps retrying the same failing command</a></li></ol></li><li><a href="#installing-and-updating">Installing and updating</a></li><li><a href="#remote-control">Remote control</a></li><li><a href="#the-shell-sandbox">The shell sandbox</a></li><li><a href="#disk-space">Disk space</a></li><li><a href="#more-help-on-other-pages">More help on other pages</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../docs/site.js?v=158a6821" defer></script>

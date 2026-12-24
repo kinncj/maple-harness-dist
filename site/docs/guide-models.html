@@ -67,8 +67,10 @@ terminal).</p>
 <figcaption><strong>Concurrency</strong> before a measurement: pick the server, optionally a speed floor, then <strong>Measure</strong>. A demo setup.</figcaption>
 </figure></li></ol>
 <h3 id="3-choose-a-model-in-the-agent">3. Choose a model in the agent <a class="anchor" href="#3-choose-a-model-in-the-agent" aria-label="Link to this heading">#</a></h3>
-<ol class="steps"><li><p>In a session, <code>/model</code> lists every model the proxy serves; pick one.</p></li><li><p><code>/model auto</code> chooses a model for each message from your current provider, and says what it chose and why. It
-stays within that provider: moving between a cloud model and a local one stays your call, with <code>/model &lt;name&gt;</code>.</p>
+<ol class="steps"><li><p>In a session, <code>/model</code> lists every model the proxy serves; pick one.</p></li><li><p><code>/model auto</code> switches to the proxy's own auto, which picks heavy, medium or light for each request (set it up in
+step 4). <code>/model auto harness</code> has the agent choose a model for each message from your current provider instead,
+and say what it chose and why. It stays within that provider: moving between a cloud model and a local one stays
+your call, with <code>/model &lt;name&gt;</code>.</p>
 <figure>
 <img class="shot shot-light" src="../img/docs/tui-model-auto-light.webp" alt="The /model list in Maple Harness: auto (Maple), auto-heavy (Maple), auto-light (Maple) and auto-medium (Maple) with their Maple auto descriptions, the Copilot models, a local model, and Copilot Auto (github-copilot) selected, described as Copilot Auto (Copilot picks the model each turn)" width="1000" height="304" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/tui-model-auto-dark.webp" alt="The /model list in Maple Harness: auto (Maple), auto-heavy (Maple), auto-light (Maple) and auto-medium (Maple) with their Maple auto descriptions, the Copilot models, a local model, and Copilot Auto (github-copilot) selected, described as Copilot Auto (Copilot picks the model each turn)" width="1000" height="304" loading="lazy" decoding="async">
 <figcaption>The <code>/model</code> list. The rows marked "(Maple)" at the top are the proxy's own auto names. A demo setup with a stand-in Copilot service.</figcaption>

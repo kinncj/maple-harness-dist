@@ -28,9 +28,9 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/agents-crew-and-runs.html">Agents &amp; automation</a></li><li>Agents</li><li aria-current="page">Background agents: out on the ice while you talk</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Agents &amp; automation</span><span class="eb">Agents</span><span class="rt" title="Estimated at about 220 words a minute">10 min read</span></p>
+<p class="eyebrow"><span class="eb">Agents &amp; automation</span><span class="eb">Agents</span><span class="rt" title="Estimated at about 220 words a minute">12 min read</span></p>
 <h1 id="background-agents-out-on-the-ice-while-you-talk">Background agents: out on the ice while you talk <a class="anchor" href="#background-agents-out-on-the-ice-while-you-talk" aria-label="Link to this heading">#</a></h1>
-<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#what-you-see">What you see</a></li><li><a href="#talking-to-an-agent">Talking to an agent</a></li><li><a href="#stopping-agents">Stopping agents</a></li><li><a href="#when-you-quit-with-agents-out">When you quit with agents out</a></li><li><a href="#after-a-restart">After a restart</a></li><li><a href="#settings">Settings</a></li><li><a href="#technical-details">Technical details</a><ol><li><a href="#the-tools-the-model-uses">The tools the model uses</a></li><li><a href="#how-a-report-reaches-the-model">How a report reaches the model</a></li><li><a href="#safety">Safety</a></li></ol></li><li><a href="#see-also">See also</a></li></ol></details>
+<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#what-you-see">What you see</a></li><li><a href="#talking-to-an-agent">Talking to an agent</a></li><li><a href="#keep-talking-while-they-work">Keep talking while they work</a></li><li><a href="#stopping-agents">Stopping agents</a></li><li><a href="#when-you-quit-with-agents-out">When you quit with agents out</a></li><li><a href="#after-a-restart">After a restart</a></li><li><a href="#settings">Settings</a></li><li><a href="#technical-details">Technical details</a><ol><li><a href="#the-tools-the-model-uses">The tools the model uses</a></li><li><a href="#how-a-report-reaches-the-model">How a report reaches the model</a></li><li><a href="#safety">Safety</a></li></ol></li><li><a href="#see-also">See also</a></li></ol></details>
 
 <p class="lede">Since 3.0 an agent the model starts in the background keeps working after the turn ends. You can go on talking
 to the main agent, or leave it idle, and each background agent's report comes back later on its own: it lands in
@@ -63,12 +63,28 @@ where a dialog does not fit). Press <strong>m</strong> to write to it:</p>
 message at the end. Its new report comes back like the first one.</li></ul>
 <p>The view's title says <code>talking to explore</code> while you write, so it is never mistaken for the main input. Enter
 sends, Esc drops what you wrote.</p>
-<p>A <code>/get-shit-done</code> run's step is the exception: a message stops the step and the run starts it again with your
-words, and only while it works. A step that has ended takes no messages; give the run guidance with
+<p>A <code>/get-shit-done</code> run's step that builds (stubs, plan, code, debug, fix) takes a message the same way: it reads it
+at its next tool round and carries on, no restart. If it is between rounds and cannot take it right then, the run
+starts that step again with your words instead, so nothing you send is lost. Steps that check the work take no
+messages, and a step that has ended takes none either; give the run guidance with
 <code>/get-shit-done resume &lt;run&gt; &lt;what to do differently&gt;</code> instead. Stopping a step (<code>x</code>, then <code>y</code>) stops only that
 step: the run carries on from what it did.</p>
 <p>The main agent can do the same with its tools (below), so "check that edge case too" can go to the agent that
 already knows the code.</p>
+<h2 id="keep-talking-while-they-work">Keep talking while they work <a class="anchor" href="#keep-talking-while-they-work" aria-label="Link to this heading">#</a></h2>
+<p>You do not have to open the tray to change course. Just keep typing to the main agent, the way you would lean over
+to a teammate who already sent the rookies out.</p>
+<ul><li><p><strong>What happens.</strong> When what you write changes or adds to work a background agent is doing, the main agent passes
+it on right away with <code>agent_message</code>. It does not wait for the agent to finish.</p></li><li><p><strong>What it keeps.</strong> If it is a lasting decision or a preference ("we always use the fake clock in tests"), the
+main agent also saves it to <a href="whats-inside.html#in-plain-words">its memory</a> with <code>remember</code>. One-off details stay out of your notes.</p></li><li><p><strong>What it tells you.</strong> A short reply: what it passed on, to whom, and what that changes.</p>
+<div class="codeblock"><pre><code class="language-text">you:   actually, keep the retries at three, not five
+maple: Passed to coder (a2), who is writing the retry loop: three tries, not five. It picks that up at its next step.
+       Saved to memory: retries stay at three.</code></pre></div></li><li><p><strong>When it is not sure.</strong> If your message could mean two designs, it asks one short question first, then passes
+your answer on too.</p></li><li><p><strong>When they are done.</strong> Each agent's report lands in the conversation, and the main agent tells you what came back.</p></li></ul>
+<p>In ask mode, a message to one of this session's own subagents while it works does not ask you first: it stays inside
+your session and starts nothing new. A message to a working step of a <code>/get-shit-done</code> run asks you in ask mode (the
+step is a program of its own) and goes ahead in auto and yolo mode. A message to another Maple session, a herdr agent
+or a pane still asks, and so does one that would start a finished agent again.</p>
 <div class="callout c-note" role="note"><p class="callout-t"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span>What can be resumed</span></p><p>An agent <strong>you</strong> stopped is not resumed; start a new one instead. Only the newest 20 finished agents keep their
 conversation for resuming (each up to 2 MB of text); older ones say so.</p></div>
 <p>Those limits are chosen, not measured. Those 20 are saved with the session, so
@@ -124,7 +140,7 @@ nothing exits or goes idle with work still out.</p>
 <h3 id="the-tools-the-model-uses">The tools the model uses <a class="anchor" href="#the-tools-the-model-uses" aria-label="Link to this heading">#</a></h3>
 <p>The same four tools that reach other agents on your machine reach this session's own agents, by their id (<code>a3</code>),
 by <code>name#id</code> (<code>tester#a3</code>), or by a name only one agent has:</p>
-<div class="tablewrap"><table><thead><tr><th>Tool</th><th>On one of this session's agents</th></tr></thead><tbody><tr><td><code>agent_read</code></td><td>Its state, its transcript so far, and its report once finished. On a background command or monitor (<code>bg_1</code>, <code>mon_1</code>): its last output lines</td></tr><tr><td><code>agent_wait</code></td><td>Waits until it finishes, with a timeout (default 5 minutes, at most 30). <code>targets</code> waits for whichever of several finishes first. A report returned here does not arrive again as a message</td></tr><tr><td><code>agent_message</code></td><td>Steers a running agent, or resumes a finished one in the background with its whole conversation (also one saved before a restart)</td></tr><tr><td><code>agent_stop</code></td><td>Stops it cleanly, with an optional reason kept in its transcript; no report follows. Also stops a background command or monitor. In ask mode it asks you first, as <code>kill_shell</code> does (a rule allowing <code>agent_stop</code> lets it through)</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>Tool</th><th>On one of this session's agents</th></tr></thead><tbody><tr><td><code>agent_read</code></td><td>Its state, its transcript so far, and its report once finished. On a background command or monitor (<code>bg_1</code>, <code>mon_1</code>): its last output lines</td></tr><tr><td><code>agent_wait</code></td><td>Waits until it finishes, with a timeout (default 5 minutes, at most 30). <code>targets</code> waits for whichever of several finishes first. A report returned here does not arrive again as a message</td></tr><tr><td><code>agent_message</code></td><td>Steers a running agent, or resumes a finished one in the background with its whole conversation (also one saved before a restart). On a working <code>/get-shit-done</code> step that builds: read at its next tool round, and its reply says whether the step took it there or starts again with it</td></tr><tr><td><code>agent_stop</code></td><td>Stops it cleanly, with an optional reason kept in its transcript; no report follows. Also stops a background command or monitor. In ask mode it asks you first, as <code>kill_shell</code> does (a rule allowing <code>agent_stop</code> lets it through)</td></tr></tbody></table></div>
 <p>Only the main agent can stop or message this session's agents: a subagent may read the others, never stop or
 restart them, and never targets itself.</p>
 <h3 id="how-a-report-reaches-the-model">How a report reaches the model <a class="anchor" href="#how-a-report-reaches-the-model" aria-label="Link to this heading">#</a></h3>
@@ -135,7 +151,16 @@ runs are read at its next step.</p>
 <ul><li>A background agent has the same permissions as before: every tool call that would ask you still asks, in the
 terminal or on your phone, labelled with the agent's name, even after the turn that started it has ended. The
 tools that act outside the session (typing into a pane or another agent, starting one, a monitor) ask in auto and
-yolo mode too, as they do for the main agent.</li><li>A turn started by a report is held in auto mode, like a turn another agent's message starts: its tool calls still
+yolo mode too, as they do for the main agent.</li><li><code>agent_message</code> to one of this session's own subagents at work runs without asking in ask and auto mode, since
+nothing leaves the session; to a working step of its own run that builds, it runs without asking in auto and yolo
+mode, and asks in ask mode. The words are passed on quoted, so nothing in them reads as a message from someone
+else. It asks as before
+when one of your rules names <code>agent_message</code> (an ask or deny rule decides), when a PermissionRequest hook is set
+up (it answers first, as for any question), in a held turn or one from elsewhere, past the eighth such message in
+one turn, and for anything else: another session, a herdr agent, a pane, or a finished agent the message would
+start again.
+If the agent finishes between that check and the message going out, the message is not sent, and the model is
+told to send it again so you are asked.</li><li>A turn started by a report is held in auto mode, like a turn another agent's message starts: its tool calls still
 ask you, and your own allow rules still apply. In <strong>yolo</strong> mode it is not held: YOLO means nothing asks, so the
 turn, and any agent it starts, runs as your own turns do. A turn another agent's message starts, an A2A request
 and a scheduled job stay held in every mode, and so does the turn that reports on work one of those started.</li><li>An agent started during such a held turn (or while serving <a href="a2a.html">A2A</a>) stays held for its whole life, even
@@ -155,7 +180,7 @@ page sends, and the agent reads it as from you on that device ("Message from the
 <a href="../docs/license.html">Licence</a> · <a href="../index.html">Home</a> · <a href="https://github.com/kinncj/maple-harness-dist/releases" rel="noopener">Releases</a></p>
 <p class="sig">Made with <span role="img" aria-label="love">❤️</span> by Kinn Coelho Juliao in Ottawa, eh — fuelled by double-doubles, bud. <span role="img" aria-label="maple leaf">🍁</span></p></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#what-you-see">What you see</a></li><li><a href="#talking-to-an-agent">Talking to an agent</a></li><li><a href="#stopping-agents">Stopping agents</a></li><li><a href="#when-you-quit-with-agents-out">When you quit with agents out</a></li><li><a href="#after-a-restart">After a restart</a></li><li><a href="#settings">Settings</a></li><li><a href="#technical-details">Technical details</a><ol><li><a href="#the-tools-the-model-uses">The tools the model uses</a></li><li><a href="#how-a-report-reaches-the-model">How a report reaches the model</a></li><li><a href="#safety">Safety</a></li></ol></li><li><a href="#see-also">See also</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#what-you-see">What you see</a></li><li><a href="#talking-to-an-agent">Talking to an agent</a></li><li><a href="#keep-talking-while-they-work">Keep talking while they work</a></li><li><a href="#stopping-agents">Stopping agents</a></li><li><a href="#when-you-quit-with-agents-out">When you quit with agents out</a></li><li><a href="#after-a-restart">After a restart</a></li><li><a href="#settings">Settings</a></li><li><a href="#technical-details">Technical details</a><ol><li><a href="#the-tools-the-model-uses">The tools the model uses</a></li><li><a href="#how-a-report-reaches-the-model">How a report reaches the model</a></li><li><a href="#safety">Safety</a></li></ol></li><li><a href="#see-also">See also</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../docs/site.js?v=158a6821" defer></script>

@@ -49,13 +49,13 @@ and escalation stay off until you turn them on, and every change applies from th
 <p>The setup page shots below come from a demo setup with a stand-in Copilot service; your models and figures will be
 your own.</p>
 <h3 id="1-ask-for-auto">1. Ask for auto <a class="anchor" href="#1-ask-for-auto" aria-label="Link to this heading">#</a></h3>
-<ol class="steps"><li><p>In Maple Harness, type <code>/model</code> and pick <strong>auto (Maple)</strong>, the proxy's own auto. The status bar then reads
-<code>model: auto (Maple)</code>.</p>
+<ol class="steps"><li><p>In Maple Harness, type <code>/model auto</code>, or type <code>/model</code> and pick <strong>auto (Maple)</strong>, the proxy's own auto. The
+status bar then reads <code>model: auto (Maple)</code>, and, once the proxy has answered, the model that answered.</p>
 <figure>
 <img class="shot shot-light" src="../img/docs/guide-auto-harness-model-light.webp" alt="The /model list in Maple Harness with auto (Maple) selected at the top, described as Maple auto: the proxy judges each request and sends it to auto-heavy, auto-medium or auto-light; below it auto-heavy, auto-light and auto-medium (Maple) with the model each uses, then the Copilot, cloud and local models" width="1000" height="318" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/guide-auto-harness-model-dark.webp" alt="The /model list in Maple Harness with auto (Maple) selected at the top, described as Maple auto: the proxy judges each request and sends it to auto-heavy, auto-medium or auto-light; below it auto-heavy, auto-light and auto-medium (Maple) with the model each uses, then the Copilot, cloud and local models" width="1000" height="318" loading="lazy" decoding="async">
 <figcaption><strong>auto (Maple)</strong> in the <code>/model</code> list. The three rows under it fix the weight yourself. (a demo setup with a stand-in Copilot service)</figcaption>
 </figure>
-<p>Typing <code>/model auto</code> is the agent's own choice instead, among your current provider's models; see
+<p><code>/model auto harness</code> is the agent's own choice instead, among your current provider's models; see
 <a href="models.html#automatic-choice">Automatic choice</a>. To start every session on the proxy's auto, set
 <code>harness.default_model: auto</code>.</p></li><li><p>In another tool, ask for the model <code>auto</code> at the proxy's address: <code>http://127.0.0.1:11535/v1</code> for tools that speak
 the OpenAI API, <code>http://127.0.0.1:11537</code> for the Anthropic API. For Claude Code:</p>

@@ -28,7 +28,7 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/guides.html">Guides</a></li><li>Agents and runs</li><li aria-current="page">Steer a run while it works</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Guides</span><span class="eb">Agents and runs</span><span class="rt" title="Estimated at about 220 words a minute">7 min read</span></p>
+<p class="eyebrow"><span class="eb">Guides</span><span class="eb">Agents and runs</span><span class="rt" title="Estimated at about 220 words a minute">8 min read</span></p>
 <h1 id="steer-a-run-while-it-works">Steer a run while it works <a class="anchor" href="#steer-a-run-while-it-works" aria-label="Link to this heading">#</a></h1>
 <details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#step-by-step">Step by step</a><ol><li><a href="#1-see-where-it-stands">1. See where it stands</a></li><li><a href="#2-watch-one-step">2. Watch one step</a></li><li><a href="#3-give-a-step-a-nudge">3. Give a step a nudge</a></li><li><a href="#4-keep-talking-to-your-session">4. Keep talking to your session</a></li><li><a href="#5-answer-its-questions">5. Answer its questions</a></li><li><a href="#6-carry-it-on-with-guidance">6. Carry it on with guidance</a></li><li><a href="#7-stop-it-or-keep-it-going-when-you-leave">7. Stop it, or keep it going when you leave</a></li><li><a href="#8-throw-it-away-and-start-fresh">8. Throw it away and start fresh</a></li><li><a href="#9-from-your-phone">9. From your phone</a></li><li><a href="#10-when-it-ends">10. When it ends</a></li></ol></li><li><a href="#recipes-to-copy">Recipes to copy</a></li><li><a href="#what-you-get">What you get</a></li><li><a href="#learn-more">Learn more</a></li></ol></details>
 
@@ -67,10 +67,12 @@ happen. <code>Esc</code> closes it; the step carries on.</p>
 </figure></li></ol>
 <h3 id="3-give-a-step-a-nudge">3. Give a step a nudge <a class="anchor" href="#3-give-a-step-a-nudge" aria-label="Link to this heading">#</a></h3>
 <ol class="steps"><li><p>On a step that builds (<code>stubs</code>, <code>plan</code>, <code>code</code>, <code>debug</code>, <code>fix</code>), press <code>m</code>, type your note and press <code>Enter</code>. The
-step starts again with your words. <code>Esc</code> drops the note.</p>
+step reads it at its next tool round and carries on with it, no restart, and its view says
+<code>↘ taken at its next tool round</code>. If it is between rounds and cannot take it then, the run starts the step again
+with your words instead (<code>↻</code> in its view): either way, your note is never lost. <code>Esc</code> drops the note.</p>
 <figure>
 <img class="shot shot-light" src="../img/docs/gsd-walk-step-message-light.webp" alt="The architect&#x27;s plan step open in its dialog, its first action a read_file of main.go, and a message being typed at the bottom: keep the printing in main.go and the counting in count.go; the subtitle says Enter sends and the step starts again with your words, Esc drops it, and the border reads Enter send, Esc drop it" width="1000" height="550" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/gsd-walk-step-message-dark.webp" alt="The architect&#x27;s plan step open in its dialog, its first action a read_file of main.go, and a message being typed at the bottom: keep the printing in main.go and the counting in count.go; the subtitle says Enter sends and the step starts again with your words, Esc drops it, and the border reads Enter send, Esc drop it" width="1000" height="550" loading="lazy" decoding="async">
-<figcaption>A note for the plan step: Enter sends it, and the step starts again with it. A demo setup with a scripted model.</figcaption>
+<figcaption>A note for the plan step: Enter sends it. A demo setup with a scripted model.</figcaption>
 </figure></li><li><p>Steps that check the work (the tester's review, the reviewers) take no messages: the work is judged on its own
 merits, not on what you hoped it would show. Their dialog says so, and offers only <code>x</code> to stop.</p></li><li><p>For guidance that should reach every later step, not just this one, stop and resume the run with it
 (<a href="#6-carry-it-on-with-guidance">step 6</a>).</p></li></ol>
@@ -83,7 +85,12 @@ outright.</p>
 <figure>
 <img class="shot shot-light" src="../img/docs/tui-steer-queue-light.webp" alt="A turn running: files read one by one, then ↳ steering keep the handler in its own function, ⏎ queued then run go vet and ⏎ queued and add a line to the CHANGELOG, with the answer streaming; above the box the line checklist 0/3 · now: Add GET /healthz to cmd/api/main.go and ⏎ 2 queued, and the box title reading Enter steers · Ctrl+G queue over a message being typed" width="1000" height="550" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/tui-steer-queue-dark.webp" alt="A turn running: files read one by one, then ↳ steering keep the handler in its own function, ⏎ queued then run go vet and ⏎ queued and add a line to the CHANGELOG, with the answer streaming; above the box the line checklist 0/3 · now: Add GET /healthz to cmd/api/main.go and ⏎ 2 queued, and the box title reading Enter steers · Ctrl+G queue over a message being typed" width="1000" height="550" loading="lazy" decoding="async">
 <figcaption>One message steered into the turn, two queued for after it. A demo setup with a scripted model.</figcaption>
-</figure></li><li><p><code>/queue</code> lists what is waiting; <code>/queue edit N</code>, <code>/queue rm N</code> and <code>/queue clear</code> change it.</p></li></ol>
+</figure></li><li><p><code>/queue</code> lists what is waiting; <code>/queue edit N</code>, <code>/queue rm N</code> and <code>/queue clear</code> change it.</p></li><li><p>Something for the run's step at work? Just say it to your session: "tell the coder to keep the printing in
+main.go". The main agent passes it to that step with <code>agent_message</code>, which reaches it at its next tool round,
+saves it to memory if it is a lasting decision, and tells you in a line what it passed on, to whom, and whether
+the step took it right there or starts again with it. In ask mode you are asked first, as for any message the
+main agent sends; in auto and yolo mode it goes straight to the step. See
+<a href="background-agents.html#keep-talking-while-they-work">Keep talking while they work</a>.</p></li></ol>
 <h3 id="5-answer-its-questions">5. Answer its questions <a class="anchor" href="#5-answer-its-questions" aria-label="Link to this heading">#</a></h3>
 <ol class="steps"><li><p>Before a run starts, the grill asks what your request and the code leave open, one question at a time, its
 recommendation first. Pick with the arrow keys and <code>Enter</code>, or type your own answer under <strong>Other</strong>.</p>
@@ -158,7 +165,8 @@ given. <a href="guide-proof.html#6-read-the-report">See how a run proves its wor
 <span class="t-k">maple-harness</span> gsd status checkout-retry
 <span class="t-k">maple-harness</span> gsd report checkout-retry &gt; report.md</code></pre></div>
 <h2 id="what-you-get">What you get <a class="anchor" href="#what-you-get" aria-label="Link to this heading">#</a></h2>
-<ul><li>A run you can look into at any moment, from the terminal, a shell or your phone.</li><li>One sentence to the right step at the right time, instead of a run that guesses.</li><li>Stop, carry on or start over, with nothing finished ever lost by accident.</li></ul>
+<ul><li>A run you can look into at any moment, from the terminal, a shell or your phone.</li><li>One sentence to the right step at the right time, instead of a run that guesses: typed into the step, or just
+said to your session, which passes it on.</li><li>Stop, carry on or start over, with nothing finished ever lost by accident.</li></ul>
 <h2 id="learn-more">Learn more <a class="anchor" href="#learn-more" aria-label="Link to this heading">#</a></h2>
 <ul class="cards-grid"><li><a href="get-shit-done.html#follow-stop-and-resume-runs">Get shit done</a> Every command to follow, stop, resume and discard.</li><li><a href="get-shit-done-walkthrough.html">A run, start to finish</a> One run followed step by step, stuck moments included.</li><li><a href="guide-proof.html">See how a run proves its work</a> Status lines, the report, and mutants in full.</li><li><a href="commands.html#steer-or-queue-while-it-works">Commands and keys</a> Steering and queueing, key by key.</li><li><a href="guide-ship.html">Next: From a run to a merged pull request</a> Ship a proven run, and let the steward keep it green.</li></ul>
 </article>

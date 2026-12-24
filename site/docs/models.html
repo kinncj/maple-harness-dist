@@ -28,7 +28,7 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/index.html">Quick start</a></li><li aria-current="page">Choose a model</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Quick start</span><span class="rt" title="Estimated at about 220 words a minute">15 min read</span></p>
+<p class="eyebrow"><span class="eb">Quick start</span><span class="rt" title="Estimated at about 220 words a minute">16 min read</span></p>
 <h1 id="choose-a-model">Choose a model <a class="anchor" href="#choose-a-model" aria-label="Link to this heading">#</a></h1>
 <details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#automatic-choice">Automatic choice</a><ol><li><a href="#auto-in-other-tools-through-the-proxy">Auto in other tools, through the proxy</a></li></ol></li><li><a href="#copilot-auto">Copilot Auto</a></li><li><a href="#copilot-fusion">Copilot Fusion</a></li><li><a href="#a-default-model">A default model</a></li><li><a href="#effort-and-thinking">Effort and thinking</a></li><li><a href="#see-also">See also</a></li></ol></details>
 
@@ -38,22 +38,24 @@ your Anthropic key can call, and whatever your own model servers have loaded.</p
 <p>Switch models at any time inside the agent:</p>
 <div class="codeblock"><pre><code class="language-text">/model              pick from a list
 /model gpt-4.1      switch directly
-/model auto         let the agent choose for each message</code></pre></div>
+/model auto         Maple's auto on the proxy: heavy, medium or light for each request
+/model auto harness let the agent choose a model for each message</code></pre></div>
 <p>Which models appear depends on what you have configured: the ones your Copilot plan allows, the ones your
 Anthropic key can call, and whatever your local servers have loaded. The agent also shows how much of the
 model's context is used, in the status bar. <code>/context</code> shows the figures.</p>
 <section class="panel panel-plain" aria-labelledby="in-plain-words"><p class="panel-tag" aria-hidden="true">The short version</p>
 <h2 id="in-plain-words">In plain words <a class="anchor" href="#in-plain-words" aria-label="Link to this heading">#</a></h2>
-<ul><li><strong>What it is.</strong> Which model answers your messages. <code>/model</code> in the agent shows the list and switches.</li><li><strong>Let it choose.</strong> <code>/model auto</code> picks a heavier or lighter model for each message from the same provider, and
-says what it picked and why.</li><li><strong>On the setup page.</strong> <strong>Models &amp; routing</strong>, <strong>Auto mode</strong>, chooses what <code>auto</code> means for every tool that uses
+<ul><li><strong>What it is.</strong> Which model answers your messages. <code>/model</code> in the agent shows the list and switches.</li><li><strong>Let Maple choose.</strong> <code>/model auto</code> switches to the proxy's <code>auto</code>, which sends each request to its heavy, medium
+or light model. When the proxy serves no <code>auto</code>, it is the agent's own choice below.</li><li><strong>Let the agent choose.</strong> <code>/model auto harness</code> picks a heavier or lighter model for each message from the same
+provider, and says what it picked and why.</li><li><strong>On the setup page.</strong> <strong>Models &amp; routing</strong>, <strong>Auto mode</strong>, chooses what <code>auto</code> means for every tool that uses
 the proxy. Without a choice it follows your provider's own ranking.</li></ul></section>
 <h2 id="automatic-choice">Automatic choice <a class="anchor" href="#automatic-choice" aria-label="Link to this heading">#</a></h2>
-<p><code>/model auto</code> chooses a model for each message from your current provider's own ranking of its models, and
-tells you what it chose and why. For example, the status bar reads <code>gpt-4.1 (auto: heavy)</code> and the first
+<p><code>/model auto harness</code> chooses a model for each message from your current provider's own ranking of its models, and
+tells you what it chose and why. (<code>/model auto</code> is the same when the proxy serves no <code>auto</code> of its own.) For example, the status bar reads <code>gpt-4.1 (auto: heavy)</code> and the first
 message prints a line such as <code>model: auto → gpt-4.1 (heavy; no powerful model on this account; used
 versatile)</code>.</p>
-<p>This is the harness's own choice. The proxy has an <code>auto</code> of its own, with more ways to decide: see
-<a href="auto-mode.html">Auto mode</a>.</p>
+<p>This is the harness's own choice. The proxy has an <code>auto</code> of its own, with more ways to decide, and <code>/model auto</code>
+switches to it whenever the proxy serves it: see <a href="auto-mode.html">Auto mode</a>.</p>
 <p><strong>It works inside one provider at a time and never switches between them.</strong> If you are on a Copilot model,
 each message picks among Copilot's models. If you are on an Ollama model, it stays in Ollama. Moving between
 a cloud model and a local one changes cost, privacy and capability, so that stays your decision: use
@@ -97,12 +99,15 @@ nothing configured it uses the first provider in <code>config.yaml</code> that r
 fallbacks, saved with one click and used from the next request. See
 <a href="proxy.html#set-up-auto-mode">Set up auto mode</a>.</li><li><strong>See what it chose:</strong> the <code>X-Maple-Router</code> and <code>X-Maple-Served-By</code> response headers, the <code>requested</code> and <code>model</code>
 columns of the usage log, and the proxy's log. See <a href="proxy.html#see-what-auto-chose">See what auto chose</a>.</li></ul>
-<p>Inside Maple Harness, typing <code>/model auto</code> is still the agent's own choice described above. The <code>/model</code> list also
-shows the proxy's names as <code>auto (Maple)</code>, <code>auto-heavy (Maple)</code>, <code>auto-medium (Maple)</code> and <code>auto-light (Maple)</code>,
-each with a description that starts "Maple auto" (see the picture under <a href="#copilot-auto">Copilot Auto</a>); picking one
-of them from the list sends every request to the proxy's auto mode under that name, and the status bar then reads,
-for example, <code>model: auto (Maple)</code>. To have the agent judge each message and the proxy pick the
-model, set <code>harness.auto_model_resolution: proxy</code>.</p>
+<p>Inside Maple Harness, typing <code>/model auto</code> switches to the proxy's <code>auto</code> whenever the proxy serves it; the agent's
+own choice described above is <code>/model auto harness</code>. The <code>/model</code> list also shows the proxy's names as
+<code>auto (Maple)</code>, <code>auto-heavy (Maple)</code>, <code>auto-medium (Maple)</code> and <code>auto-light (Maple)</code>, each with a description that
+starts "Maple auto" (see the picture under <a href="#copilot-auto">Copilot Auto</a>); picking one of them from the list sends
+every request to the proxy's auto mode under that name. The status bar then reads, for example, <code>model: auto (Maple)</code>,
+and once the proxy has answered, the model that answered: <code>model: auto (Maple) → glm-5</code>. Typing <code>/model auto</code> shows,
+beside <code>auto</code>, which models the proxy's heavy, medium and light stand for. To have the agent judge each message and
+the proxy pick the model, set <code>harness.auto_model_resolution: proxy</code>. The folder remembers <code>/model auto</code> as it
+remembers any model: the next session there starts on the proxy's <code>auto</code>.</p>
 <p><code>harness.default_model: auto</code> in <code>config.yaml</code> is the same as picking <code>auto (Maple)</code>: the proxy picks the model for
 each request, and <code>auto_model_resolution</code> plays no part. The first message of a session starts on the heavy model
 unless it reads as a short side job (a summary, a title); later messages, once work is under way, go to the medium
@@ -119,8 +124,8 @@ nickname in brackets when it has one:</p>
 <img class="shot shot-light" src="../img/docs/tui-model-auto-light.webp" alt="The /model list in Maple Harness: auto (Maple), auto-heavy (Maple), auto-light (Maple) and auto-medium (Maple) with their Maple auto descriptions, the Copilot models, a local model, and Copilot Auto (github-copilot) selected, described as Copilot Auto (Copilot picks the model each turn)" width="1000" height="304" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/tui-model-auto-dark.webp" alt="The /model list in Maple Harness: auto (Maple), auto-heavy (Maple), auto-light (Maple) and auto-medium (Maple) with their Maple auto descriptions, the Copilot models, a local model, and Copilot Auto (github-copilot) selected, described as Copilot Auto (Copilot picks the model each turn)" width="1000" height="304" loading="lazy" decoding="async">
 <figcaption>The <code>/model</code> list with Copilot Auto selected. The rows marked "(Maple)" at the top are the proxy's own auto names. A demo setup with a stand-in Copilot service.</figcaption>
 </figure>
-<p>It is a different thing from <code>/model auto</code>:</p>
-<div class="tablewrap"><table><thead><tr><th></th><th><code>/model auto</code></th><th>Copilot Auto</th></tr></thead><tbody><tr><td>Who chooses</td><td>Maple Harness, from your provider's own ranking and your settings</td><td>Copilot, on GitHub's side</td></tr><tr><td>Works with</td><td>any provider with a ranking, or models you ranked yourself</td><td>GitHub Copilot only</td></tr><tr><td>How to ask for it</td><td><code>/model auto</code></td><td><code>/model github-copilot/auto</code>, or that name from any tool through the proxy</td></tr></tbody></table></div>
+<p>It is a different thing from Maple's own automatic choices:</p>
+<div class="tablewrap"><table><thead><tr><th></th><th><code>/model auto</code></th><th><code>/model auto harness</code></th><th>Copilot Auto</th></tr></thead><tbody><tr><td>Who chooses</td><td>the proxy, per request, from its Auto mode settings</td><td>Maple Harness, per message, from your provider's own ranking and your settings</td><td>Copilot, on GitHub's side</td></tr><tr><td>Works with</td><td>any provider the proxy's auto is set up with</td><td>any provider with a ranking, or models you ranked yourself</td><td>GitHub Copilot only</td></tr><tr><td>How to ask for it</td><td><code>/model auto</code></td><td><code>/model auto harness</code></td><td><code>/model github-copilot/auto</code>, or that name from any tool through the proxy</td></tr></tbody></table></div>
 <ul><li><strong>It is listed only when your account offers it.</strong> The proxy asks Copilot whether your account can use automatic
 selection; if not, it is not in the list. To hide it anyway, set <code>copilot_auto: off</code> on the provider (see
 <a href="proxy-settings.html#providers-and-models">Providers and models</a>).</li><li><strong>The plain name <code>auto</code> is not Copilot's.</strong> <code>auto</code> is the proxy's own <a href="proxy.html#auto-mode-at-the-proxy">auto mode</a>

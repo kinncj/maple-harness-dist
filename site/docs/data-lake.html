@@ -28,7 +28,7 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/your-data.html">Your data</a></li><li aria-current="page">The Maple data lake (DuckLake)</li></ol></div><div class="mset m-teams"><ol><li><a href="../docs/teams-and-hubs.html">Docs</a></li><li><a href="../docs/your-data.html">Your data</a></li><li aria-current="page">The Maple data lake (DuckLake)</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Your data</span><span class="rt" title="Estimated at about 220 words a minute">13 min read</span></p>
+<p class="eyebrow"><span class="eb">Your data</span><span class="rt" title="Estimated at about 220 words a minute">14 min read</span></p>
 <h1 id="the-maple-data-lake-ducklake">The Maple data lake (DuckLake) <a class="anchor" href="#the-maple-data-lake-ducklake" aria-label="Link to this heading">#</a></h1>
 <details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#what-ducklake-is">What DuckLake is</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#on-one-machine">On one machine</a><ol><li><a href="#let-the-proxy-keep-it-current">Let the proxy keep it current</a></li><li><a href="#query-it">Query it</a></li></ol></li><li><a href="#for-a-team-postgresql-and-a-shared-lake">For a team: PostgreSQL and a shared lake</a><ol><li><a href="#what-the-move-does">What the move does</a></li><li><a href="#try-it-by-hand-first">Try it by hand first</a></li><li><a href="#the-kubernetes-cronjobs">The Kubernetes CronJobs</a></li><li><a href="#credentials">Credentials</a></li><li><a href="#read-only-access-for-analysts">Read-only access for analysts</a></li></ol></li><li><a href="#maintenance">Maintenance</a></li><li><a href="#the-lake-on-the-setup-page">The lake on the setup page</a></li><li><a href="#time-travel-and-snapshots">Time travel and snapshots</a></li><li><a href="#hubs-every-proxys-data-in-one-lake">Hubs: every proxy's data in one lake</a></li><li><a href="#backups">Backups</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ol></details>
 
@@ -163,7 +163,9 @@ SQL the proxy writes for you. Generate it, put it in the sample's <code>sql/</co
 with the job's connection string in the <code>maple-lake</code> Secret and <code>MAPLE_LAKE_DATA_PATH</code> set to the volume's folder or
 your bucket. For Docker Compose, see <a href="docker.html">Run the proxy in Docker</a>.</p>
 <p>Add <code>--s3</code> to both when <code>MAPLE_LAKE_DATA_PATH</code> is an <code>s3://</code> address. Generate both files again after you upgrade the
-proxy. The job runs exactly what you can run yourself:</p>
+proxy. The SQL moves usage, events and what child hubs sent; it carries no prompts. For a lake with the prompts
+beside each cost, run <code>maple-proxy usage lake --source postgres</code> itself on a schedule, where the proxy's
+<code>config.yaml</code> and storage key are (<a href="#time-travel-and-snapshots">prompts in the lake</a>). The job runs exactly what you can run yourself:</p>
 <div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">duckdb</span> <span class="t-f">-bail</span> <span class="t-f">-c</span> <span class="t-s">".read move.sql"</span>        <span class="t-c"># hourly</span>
 <span class="t-k">duckdb</span> <span class="t-f">-bail</span> <span class="t-f">-c</span> <span class="t-s">".read maintain.sql"</span>    <span class="t-c"># daily</span></code></pre></div>
 <p>The jobs need to reach DuckDB's extension site the first time they load an extension (the SQL loads <code>postgres</code> and
@@ -252,6 +254,21 @@ string.</p>
 <p><code>AT (TIMESTAMP =&gt; TIMESTAMPTZ '2026-10-01 00:00:00+00')</code> reads the lake as it was at a time instead. Use it to
 reproduce a report exactly as it was first run, or to see what a late batch changed. Snapshots older than
 <code>--expire-days</code> are gone after the next upkeep.</p>
+<p>The lake the proxy keeps on its own machine also holds the <a href="guide-sessions.html#take-the-prompts-with-you">prompt excerpts</a>
+when the proxy keeps them, in <code>main.prompts</code> and the <code>maple.usage_with_prompts</code> view. When the prompts are deleted
+or locked, and when the daily clean-up deletes excerpts older than the usage log keeps, the proxy expires every older snapshot and removes the files only they used, so no snapshot brings a
+prompt back. <strong>Time travel then starts again from that moment, for usage too:</strong> a report of usage as it was before
+the deletion can no longer be read from the lake. The Sessions page says so before it deletes. With prompts kept,
+the lake looks back in time as far as the last of these, the daily clean-up included; a lake that never held a
+prompt keeps its snapshots as <code>--expire-days</code> says.</p>
+<p>In storage mode central, <code>maple-proxy usage lake --source postgres</code> puts the prompts into the lake it loads, opened
+with the storage key in memory (they stay encrypted in PostgreSQL). When prompts are deleted or locked, the lake
+drops them, and its older snapshots, at its next run. Until then the Sessions page says <strong>Purge pending</strong> and names
+the command; run it again where the lake is kept, with the same flags as before:</p>
+<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">maple-proxy</span> usage lake <span class="t-f">--source</span> postgres <span class="t-f">--dsn-env</span> MAPLE_PG_DSN <span class="t-f">--catalog</span> maple.ducklake <span class="t-f">--data</span> ./lake-data</code></pre></div>
+<p>The SQL that <code>--emit-sql</code> prints, as the Kubernetes CronJob runs it, moves usage only and carries no prompts. For a
+lake with prompts, run <code>maple-proxy usage lake --source postgres</code> on a schedule instead, where the proxy's
+<code>config.yaml</code> and storage key are.</p>
 <h2 id="hubs-every-proxys-data-in-one-lake">Hubs: every proxy's data in one lake <a class="anchor" href="#hubs-every-proxys-data-in-one-lake" aria-label="Link to this heading">#</a></h2>
 <p>A hub keeps the usage the proxies below it send up (see <a href="chaining.html#usage-from-below">Usage from below</a>), and its
 lake takes both: its own lines with <code>source</code> <code>local</code> and the ones sent up with <code>source</code> <code>child</code>. On a top hub with two

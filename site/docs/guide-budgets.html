@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://img.shields.io; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-BF8lQhtgeVCXDlPr5OC9tiAB7YDSzscaFtbbCEHELko='; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>No surprise bills · Maple Harness docs</title>
-<meta name="description" content="Decide how much each account may spend, in requests, AI units or dollars, and what happens when it is spent: a warning, a fallback, or a polite no. See where you stand, get warned before a limit where">
+<meta name="description" content="Decide how much each account may spend, in requests, AI units, dollars or tokens, and what happens when it is spent: a warning, a fallback, or a polite no. See where you stand, get warned before a lim">
 <meta name="theme-color" content="#E4572E">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../docs/docs.css?v=f919a0db">
@@ -28,11 +28,11 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/guides.html">Guides</a></li><li>Cost and reliability</li><li aria-current="page">No surprise bills</li></ol></div><div class="mset m-teams"><ol><li><a href="../docs/teams-and-hubs.html">Docs</a></li><li><a href="../docs/guides.html">Guides</a></li><li>Cost and reliability</li><li aria-current="page">No surprise bills</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Guides</span><span class="eb">Cost and reliability</span><span class="rt" title="Estimated at about 220 words a minute">6 min read</span></p>
+<p class="eyebrow"><span class="eb">Guides</span><span class="eb">Cost and reliability</span><span class="rt" title="Estimated at about 220 words a minute">8 min read</span></p>
 <h1 id="no-surprise-bills">No surprise bills <a class="anchor" href="#no-surprise-bills" aria-label="Link to this heading">#</a></h1>
-<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#step-by-step">Step by step</a><ol><li><a href="#1-a-daily-limit-for-a-provider">1. A daily limit for a provider</a></li><li><a href="#2-a-monthly-dollar-budget">2. A monthly dollar budget</a></li><li><a href="#3-see-where-you-stand">3. See where you stand</a></li><li><a href="#4-get-warned-where-you-will-notice">4. Get warned where you will notice</a></li><li><a href="#5-a-budget-for-each-person-and-team">5. A budget for each person and team</a></li><li><a href="#6-in-the-agent">6. In the agent</a></li></ol></li><li><a href="#recipes-to-copy">Recipes to copy</a></li><li><a href="#what-you-get">What you get</a></li><li><a href="#learn-more">Learn more</a></li></ol></details>
+<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#step-by-step">Step by step</a><ol><li><a href="#1-a-daily-limit-for-a-provider">1. A daily limit for a provider</a></li><li><a href="#2-a-monthly-dollar-budget">2. A monthly dollar budget</a></li><li><a href="#3-see-where-you-stand">3. See where you stand</a></li><li><a href="#4-get-warned-where-you-will-notice">4. Get warned where you will notice</a></li><li><a href="#5-a-budget-for-each-person-and-team">5. A budget for each person and team</a></li><li><a href="#6-a-token-budget">6. A token budget</a></li><li><a href="#7-in-the-agent">7. In the agent</a></li></ol></li><li><a href="#recipes-to-copy">Recipes to copy</a></li><li><a href="#what-you-get">What you get</a></li><li><a href="#learn-more">Learn more</a></li></ol></details>
 
-<p class="lede">Decide how much each account may spend, in requests, AI units or dollars, and what happens when it is spent: a
+<p class="lede">Decide how much each account may spend, in requests, AI units, dollars or tokens, and what happens when it is spent: a
 warning, a fallback, or a polite no. See where you stand, get warned before a limit where you will notice, and give
 each person on a shared proxy a budget of their own. The only surprise left should be a good one.</p>
 <section class="panel panel-plain" aria-labelledby="in-plain-words"><p class="panel-tag" aria-hidden="true">The short version</p>
@@ -40,9 +40,9 @@ each person on a shared proxy a budget of their own. The only surprise left shou
 <ul><li><strong>What you will do.</strong> Set a daily limit for a provider on the setup page's <strong>Costs &amp; budgets</strong>, add a monthly dollar
 budget for an account priced in dollars, and read the <strong>Alerts</strong> card. On a shared proxy, give people and teams their
 own budgets.</li><li><strong>Why you want it.</strong> A long unattended run, a chatty tool or a teammate's loop cannot run up a bill past what you
-chose. With a fallback set, work moves on to another model instead of stopping.</li><li><strong>Two kinds of figures.</strong> AI units are what the provider reported for each request. Dollars are Maple's estimate at
-the provider's list prices, for the requests through this proxy, and always say so; the provider's console is the
-authority on your bill.</li><li><strong>If you set nothing,</strong> nothing changes: no limits, no alerts, no banners.</li></ul></section>
+chose. With a fallback set, work moves on to another model instead of stopping.</li><li><strong>Three kinds of figures.</strong> AI units and tokens are what the provider reported for each request. Dollars are
+Maple's estimate at the provider's list prices, or at your own price for a model, for the requests through this
+proxy, and always say so; the provider's console is the authority on your bill.</li><li><strong>If you set nothing,</strong> nothing changes: no limits, no alerts, no banners.</li></ul></section>
 <h2 id="step-by-step">Step by step <a class="anchor" href="#step-by-step" aria-label="Link to this heading">#</a></h2>
 <h3 id="1-a-daily-limit-for-a-provider">1. A daily limit for a provider <a class="anchor" href="#1-a-daily-limit-for-a-provider" aria-label="Link to this heading">#</a></h3>
 <ol class="steps"><li>Open the setup page (<code>http://127.0.0.1:11539</code>), then <strong>Costs &amp; budgets</strong> (in the <strong>Watch</strong> group), and press
@@ -109,7 +109,38 @@ more a day until a date, or $500 that never resets. The <strong>People</strong> 
 <figcaption>A rolling 7-day window and a temporary increase for alice, a lifetime budget for bob. A demo setup.</figcaption>
 </figure></li><li><p><strong>A pace</strong>, with <strong>Rate limits</strong> in the same editor: requests a minute, input tokens a minute, and requests at once.</p></li></ol>
 <p>A spent budget refuses that person's (or team's) requests with a <code>429</code> <code>budget_exceeded</code>; other people carry on.</p>
-<h3 id="6-in-the-agent">6. In the agent <a class="anchor" href="#6-in-the-agent" aria-label="Link to this heading">#</a></h3>
+<h3 id="6-a-token-budget">6. A token budget <a class="anchor" href="#6-a-token-budget" aria-label="Link to this heading">#</a></h3>
+<p>For an account that reports no AI units and has no list price, such as a company gateway, or when your allowance is
+given in tokens, give the account, one of its models, a person or a team a limit in tokens:</p>
+<ol class="steps"><li>On <strong>Costs &amp; budgets</strong>, find <strong>Token budgets and your prices</strong> and press <strong>Set a token budget</strong> under the account.</li><li>Choose <strong>For</strong> (the whole account, or one model), the <strong>Period</strong> (an hour, a UTC day, a week from Monday, a month,
+or a rolling window of the last hours or days), the <strong>Most tokens</strong>, and <strong>What counts</strong>: everything (the default),
+input only, or output only. A token read from the provider's cache counts as a tenth of one unless you change
+<strong>A cache read counts as</strong>.</li><li>Press <strong>Save token budget</strong>. It applies from the next request.
+<figure>
+<img class="shot shot-light" src="../img/docs/costs-token-budget-light.webp" alt="Token budgets and your prices on Costs &amp; budgets. The account gateway: The whole account, 1,632 of 20M tokens used, a UTC day; 20M left, with a bar; Counts input, output and cache writes (cache reads at 0.1); Resets Dec 25, 00:00 UTC; and Remove. Model coder-large: 776 of 2M tokens used, the last 5 hours; Counts output tokens; Use leaves the window an hour at a time. Below, Add another token budget and Your prices (2 models)." width="846" height="630" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/costs-token-budget-dark.webp" alt="Token budgets and your prices on Costs &amp; budgets. The account gateway: The whole account, 1,632 of 20M tokens used, a UTC day; 20M left, with a bar; Counts input, output and cache writes (cache reads at 0.1); Resets Dec 25, 00:00 UTC; and Remove. Model coder-large: 776 of 2M tokens used, the last 5 hours; Counts output tokens; Use leaves the window an hour at a time. Below, Add another token budget and Your prices (2 models)." width="846" height="630" loading="lazy" decoding="async">
+<figcaption>A daily token budget on a gateway account, and a rolling 5-hour one on its large model. A demo setup.</figcaption>
+</figure></li></ol>
+<p>At the limit, the account (or the model) is passed over: with a <a href="guide-fallbacks.html">fallback</a> set, the next model
+takes over; without one, the caller gets a <code>429</code> <code>budget_exceeded</code> that says when it resets, and Maple Harness can
+<a href="limit-resets.html">wait for the reset</a>. A rolling window frees up as use leaves it. Each budget warns at 80% and 100%
+like the others; a daily, weekly or monthly one also says, after three days of usage, when it runs out at your recent
+rate (estimated). On <strong>People &amp; teams</strong>, a person's or team's <strong>Edit</strong> has <strong>Token budgets</strong> too.</p>
+<p>While a request runs, what it may use (its input and its <code>max_tokens</code>) is held against the budget, so requests sent
+together can't all slip past a nearly spent one: the extras get a <code>429</code> that says to try again shortly. Rerank,
+images, audio, files, batches and pass-through requests are held the same way. When a provider sends no usage (a
+stream you stopped early, or a gateway that never reports it), Maple counts its own estimate from the length of the
+request and the answer, marked in the usage log as <code>input_tokens_estimated</code> and <code>output_tokens_estimated</code>. A provider
+whose answers keep coming without usage gets a note on its card on <strong>Providers</strong>: turn on usage in its server or
+gateway (for an OpenAI-compatible one, usage in streamed answers, <code>stream_options.include_usage</code>) so budgets count
+what it really used.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">budgets:</span>
+<span class="t-k">    - provider:</span> gateway
+<span class="t-k">      tokens:</span>
+          - {period: day, max_tokens: <span class="t-n">20000000</span>}
+          - {model: kimi-k2, period: rolling, hours: <span class="t-n">5</span>, max_tokens: <span class="t-n">2000000</span>, counts: output}</code></pre></div>
+<p>From a terminal, <code>maple-proxy usage budgets</code> lists every token budget with what it used, what is left and when it
+resets.</p>
+<h3 id="7-in-the-agent">7. In the agent <a class="anchor" href="#7-in-the-agent" aria-label="Link to this heading">#</a></h3>
 <ul><li><code>/cost</code> shows what the session has spent so far, its subagents included.</li><li><strong>Cost preview</strong> (<code>harness.cost_preview: large</code> or <code>on</code>; off by default) says before a message is sent about what its
 first request is likely to cost, and <code>harness.cost_preview_confirm_above</code> asks before sending anything above an amount
 you choose.</li><li>On Copilot Fusion, <code>harness.fusion_turn_budget</code> moves the rest of a High or Max turn to Fusion Standard past an
@@ -147,12 +178,30 @@ amount: see <a href="guide-copilot.html">Use your GitHub Copilot account everywh
 <span class="t-k">      windows:</span>
         - {days: <span class="t-n">7</span>, usd: <span class="t-n">40</span>}
         - {period: lifetime, usd: <span class="t-n">500</span>}</code></pre></div>
+<p><strong>A gateway with no prices: tokens, then your price for the dollars</strong></p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">providers:</span>
+<span class="t-k">  - id:</span> gateway
+<span class="t-k">    type:</span> openai-compatible
+<span class="t-k">    base_url:</span> https://llm.example.com/v1
+<span class="t-k">    models:</span>
+<span class="t-k">      - id:</span> kimi-k2
+<span class="t-k">        price:</span> {unit: usd, input: <span class="t-n">0.60</span>, output: <span class="t-n">2.50</span>}    <span class="t-c"># your price, dollars per million tokens</span>
+<span class="t-k">budgets:</span>
+<span class="t-k">  - provider:</span> gateway
+<span class="t-k">    max_usd_per_month:</span> <span class="t-n">300</span>                              <span class="t-c"># counts at your price</span>
+<span class="t-k">    tokens:</span>
+      - {period: week, max_tokens: <span class="t-n">150000000</span>}
+<span class="t-k">people:</span>
+<span class="t-k">  - id:</span> contractor-7
+<span class="t-k">    budget:</span>
+<span class="t-k">      tokens:</span>
+        - {period: day, max_tokens: <span class="t-n">5000000</span>, counts: output}</code></pre></div>
 <p><strong>Ask before any message estimated above 2 AI units</strong> (the harness's <code>config.yaml</code>)</p>
 <div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">harness:</span>
 <span class="t-k">    cost_preview:</span> <span class="t-n">on</span>
 <span class="t-k">    cost_preview_confirm_above:</span> <span class="t-n">2</span></code></pre></div>
 <h2 id="what-you-get">What you get <a class="anchor" href="#what-you-get" aria-label="Link to this heading">#</a></h2>
-<ul><li>A ceiling on every account, in requests, AI units or dollars, with work moving to a fallback when one is reached.</li><li>Warnings at 80% and 100%, on the page, in the agent and in Slack or Teams if you like, and forecasts labelled
+<ul><li>A ceiling on every account, in requests, AI units, dollars or tokens, with work moving to a fallback when one is reached.</li><li>Warnings at 80% and 100%, on the page, in the agent and in Slack or Teams if you like, and forecasts labelled
 estimated.</li><li>On a shared proxy, a budget, a dollar cap and a pace for each person and team.</li></ul>
 <h2 id="learn-more">Learn more <a class="anchor" href="#learn-more" aria-label="Link to this heading">#</a></h2>
 <ul class="cards-grid"><li><a href="dollar-budgets.html">Monthly dollar budgets</a> What counts, the forecast, Anthropic's bill beside Maple's estimate, and Max or Team credits.</li><li><a href="alerts-and-forecasts.html">Alerts and forecasts</a> Every rule, webhooks for Slack and Teams, and how forecasts are made.</li><li><a href="teams.html#budgets">Teams: budgets</a> Per person and per team, in AI units and dollars.</li><li><a href="access-control.html#budget-windows-and-temporary-increases">Budget windows and temporary increases</a> Rolling windows, temporary increases and lifetime budgets.</li><li><a href="cost.html">What /cost tells you</a> The session's spend, subagents, and the cost preview.</li><li><a href="guide-phone.html">Next: Drive a session from your phone</a> Follow a session, its runs and its agents from the couch.</li></ul>
@@ -162,7 +211,7 @@ estimated.</li><li>On a shared proxy, a budget, a dollar cap and a pace for each
 <a href="../docs/license.html">Licence</a> · <a href="../index.html">Home</a> · <a href="https://github.com/kinncj/maple-harness-dist/releases" rel="noopener">Releases</a></p>
 <p class="sig">Made with <span role="img" aria-label="love">❤️</span> by Kinn Coelho Juliao in Ottawa, eh — fuelled by double-doubles, bud. <span role="img" aria-label="maple leaf">🍁</span></p></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#step-by-step">Step by step</a><ol><li><a href="#1-a-daily-limit-for-a-provider">1. A daily limit for a provider</a></li><li><a href="#2-a-monthly-dollar-budget">2. A monthly dollar budget</a></li><li><a href="#3-see-where-you-stand">3. See where you stand</a></li><li><a href="#4-get-warned-where-you-will-notice">4. Get warned where you will notice</a></li><li><a href="#5-a-budget-for-each-person-and-team">5. A budget for each person and team</a></li><li><a href="#6-in-the-agent">6. In the agent</a></li></ol></li><li><a href="#recipes-to-copy">Recipes to copy</a></li><li><a href="#what-you-get">What you get</a></li><li><a href="#learn-more">Learn more</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#step-by-step">Step by step</a><ol><li><a href="#1-a-daily-limit-for-a-provider">1. A daily limit for a provider</a></li><li><a href="#2-a-monthly-dollar-budget">2. A monthly dollar budget</a></li><li><a href="#3-see-where-you-stand">3. See where you stand</a></li><li><a href="#4-get-warned-where-you-will-notice">4. Get warned where you will notice</a></li><li><a href="#5-a-budget-for-each-person-and-team">5. A budget for each person and team</a></li><li><a href="#6-a-token-budget">6. A token budget</a></li><li><a href="#7-in-the-agent">7. In the agent</a></li></ol></li><li><a href="#recipes-to-copy">Recipes to copy</a></li><li><a href="#what-you-get">What you get</a></li><li><a href="#learn-more">Learn more</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../docs/site.js?v=158a6821" defer></script>

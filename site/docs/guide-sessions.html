@@ -28,9 +28,9 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/guides.html">Guides</a></li><li>Cost and reliability</li><li aria-current="page">Look into a session</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Guides</span><span class="eb">Cost and reliability</span><span class="rt" title="Estimated at about 220 words a minute">6 min read</span></p>
+<p class="eyebrow"><span class="eb">Guides</span><span class="eb">Cost and reliability</span><span class="rt" title="Estimated at about 220 words a minute">10 min read</span></p>
 <h1 id="look-into-a-session">Look into a session <a class="anchor" href="#look-into-a-session" aria-label="Link to this heading">#</a></h1>
-<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#step-by-step">Step by step</a><ol><li><a href="#1-open-the-list">1. Open the list</a></li><li><a href="#2-open-one-session">2. Open one session</a></li><li><a href="#3-see-what-auto-did-for-it">3. See what auto did for it</a></li><li><a href="#4-read-it-request-by-request">4. Read it request by request</a></li><li><a href="#5-copilot-auto-and-copilot-fusion-sessions">5. Copilot Auto and Copilot Fusion sessions</a></li><li><a href="#6-from-maple-harness-the-link-at-the-end-of-cost">6. From Maple Harness: the link at the end of <code>/cost</code></a></li><li><a href="#7-in-a-terminal">7. In a terminal</a></li></ol></li><li><a href="#recipes-to-copy">Recipes to copy</a></li><li><a href="#what-you-get">What you get</a></li><li><a href="#learn-more">Learn more</a></li></ol></details>
+<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#step-by-step">Step by step</a><ol><li><a href="#1-open-the-list">1. Open the list</a></li><li><a href="#2-open-one-session">2. Open one session</a></li><li><a href="#3-see-what-auto-did-for-it">3. See what auto did for it</a></li><li><a href="#4-read-it-request-by-request">4. Read it request by request</a></li><li><a href="#5-copilot-auto-and-copilot-fusion-sessions">5. Copilot Auto and Copilot Fusion sessions</a></li><li><a href="#6-from-maple-harness-the-link-at-the-end-of-cost">6. From Maple Harness: the link at the end of <code>/cost</code></a></li><li><a href="#7-in-a-terminal">7. In a terminal</a></li></ol></li><li><a href="#see-what-was-asked">See what was asked</a><ol><li><a href="#who-asked-on-a-hub">Who asked, on a hub</a></li><li><a href="#my-sessions-for-each-developer">My sessions, for each developer</a></li><li><a href="#take-the-prompts-with-you">Take the prompts with you</a></li><li><a href="#turn-prompts-off-for-good">Turn prompts off for good</a></li></ol></li><li><a href="#recipes-to-copy">Recipes to copy</a></li><li><a href="#what-you-get">What you get</a></li><li><a href="#learn-more">Learn more</a></li></ol></details>
 
 <p class="lede">Every session that goes through the proxy gets a page of its own: what it cost, which models answered, every
 request it made, and what auto chose for it and why. Open it from the setup page, from the end of <code>/cost</code> in Maple
@@ -118,6 +118,91 @@ command lists them.</p>
 <img class="shot shot-light" src="../img/docs/guide-sessions-cli-light.webp" alt="maple-proxy usage session fcda710f, the start of a session id, piped to head -n 25: the whole id, the session&#x27;s range, 12 requests (7 client requests), 60 in, 36 out, 0.042 AI units; By model: claude-sonnet-5 and claude-opus-5 with requests and client requests; Copilot Fusion (3 turns, 12 calls, 0.042 AI units), each turn with its tier, pattern, outcome and AI units, and its calls: solver, judge with its verdict, and escalation" width="1000" height="329" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/guide-sessions-cli-dark.webp" alt="maple-proxy usage session fcda710f, the start of a session id, piped to head -n 25: the whole id, the session&#x27;s range, 12 requests (7 client requests), 60 in, 36 out, 0.042 AI units; By model: claude-sonnet-5 and claude-opus-5 with requests and client requests; Copilot Fusion (3 turns, 12 calls, 0.042 AI units), each turn with its tier, pattern, outcome and AI units, and its calls: solver, judge with its verdict, and escalation" width="1000" height="329" loading="lazy" decoding="async">
 <figcaption>One Copilot Fusion session in a terminal, named by the start of its id. A demo setup with a stand-in Copilot service.</figcaption>
 </figure>
+<h2 id="see-what-was-asked">See what was asked <a class="anchor" href="#see-what-was-asked" aria-label="Link to this heading">#</a></h2>
+<p>A cost means more when you know what it was for. A session's page can show, beside each request, the start of
+what was asked: on the request rows, on auto's latest choices, on Copilot Auto's calls and on each Copilot Fusion
+turn. Each one says where it came from.</p>
+<ul><li><strong>From your Maple Harness sessions.</strong> When Maple Harness runs on the same machine as the proxy, the page reads
+what you asked from the session itself, with nothing to turn on. It is shown on this machine's page only.</li><li><strong>From any other tool.</strong> Turn on <strong>Keep what I ask</strong> in the <strong>What was asked</strong> card at the end of the Sessions
+page (or <code>sessions.prompt_excerpts: on</code> in <code>config.yaml</code>). From then on the proxy keeps a short, one-line excerpt
+of what you asked in each request: the first 300 characters, with keys and passwords masked. It stays on this
+machine, in files only you can read, for as long as the usage log keeps its lines.</li><li><strong>On a hub, for your team.</strong> <strong>Keep people's prompts</strong> (<code>sessions.prompt_excerpts_people: on</code>) also keeps an
+excerpt of what people, team tokens and the proxies connected below asked. It is off until you, or an admin
+through single sign-on, turn it on, and every change is in the audit log with who made it. Who can read them:
+this machine's own setup page and admins. Tell your team before you turn it on.</li></ul>
+<p>Your own proxy is yours. A developer can keep their own prompts on their own proxy whether the hub keeps people's
+prompts or not: the hub's switch never changes theirs.</p>
+<figure>
+<img class="shot shot-light" src="../img/docs/guide-sessions-prompts-card-light.webp" alt="The What was asked card: a note that the start of what was asked is shown beside each request, keys and passwords masked, kept as long as the usage log keeps its lines; that Maple Harness sessions on this machine show what you asked without any of this; that the analytics copies hold the excerpts too and are deleted with them, old lake snapshots included, so the lake&#x27;s look back in time restarts from that moment, and that a backup or a copy made earlier is outside Maple&#x27;s reach; Keep what I ask and Keep people&#x27;s prompts ticked; Characters kept of each prompt, 300; Delete the prompts kept; an export format, CSV (spreadsheets), and Export the prompts" width="846" height="593" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/guide-sessions-prompts-card-dark.webp" alt="The What was asked card: a note that the start of what was asked is shown beside each request, keys and passwords masked, kept as long as the usage log keeps its lines; that Maple Harness sessions on this machine show what you asked without any of this; that the analytics copies hold the excerpts too and are deleted with them, old lake snapshots included, so the lake&#x27;s look back in time restarts from that moment, and that a backup or a copy made earlier is outside Maple&#x27;s reach; Keep what I ask and Keep people&#x27;s prompts ticked; Characters kept of each prompt, 300; Delete the prompts kept; an export format, CSV (spreadsheets), and Export the prompts" width="846" height="593" loading="lazy" decoding="async">
+<figcaption>The <strong>What was asked</strong> card at the end of the Sessions page, both switches on. A demo setup.</figcaption>
+</figure>
+<figure>
+<img class="shot shot-light" src="../img/docs/guide-sessions-asked-refund-light.webp" alt="The session refund-rounding, asked by alice (team platform): tiles with 4 requests and 0.122 AI units; By model, cloud/cloud-large and github-copilot/claude-opus-5; Maple&#x27;s auto with 2 heavy calls; its latest choices, each with Asked: and the start of the prompt, such as Now update the changelog entry for the fix (excerpt kept by the proxy); and Requests, newest first, each request followed by what was asked, such as Why does the refund total round down for orders with three items?" width="846" height="1770" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/guide-sessions-asked-refund-dark.webp" alt="The session refund-rounding, asked by alice (team platform): tiles with 4 requests and 0.122 AI units; By model, cloud/cloud-large and github-copilot/claude-opus-5; Maple&#x27;s auto with 2 heavy calls; its latest choices, each with Asked: and the start of the prompt, such as Now update the changelog entry for the fix (excerpt kept by the proxy); and Requests, newest first, each request followed by what was asked, such as Why does the refund total round down for orders with three items?" width="846" height="1770" loading="lazy" decoding="async">
+<figcaption>A session's page with what was asked beside each request and each of auto's choices. A demo setup with a stand-in Copilot service.</figcaption>
+</figure>
+<p>Keys and passwords in a prompt are masked before anything is kept:</p>
+<figure>
+<img class="shot shot-light" src="../img/docs/guide-sessions-asked-checkout-light.webp" alt="The session checkout-docs, asked by bob (team platform): 3 requests, 0.302 AI units; auto&#x27;s latest choice with Asked: Which of these need a doc comment? Use my API key [redacted] if you need it (excerpt kept by the proxy); and its three requests, each with what was asked" width="846" height="1679" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/guide-sessions-asked-checkout-dark.webp" alt="The session checkout-docs, asked by bob (team platform): 3 requests, 0.302 AI units; auto&#x27;s latest choice with Asked: Which of these need a doc comment? Use my API key [redacted] if you need it (excerpt kept by the proxy); and its three requests, each with what was asked" width="846" height="1679" loading="lazy" decoding="async">
+<figcaption>The key in bob's prompt shows as <code>[redacted]</code>: it was masked before the excerpt was written.</figcaption>
+</figure>
+<p><strong>Delete the prompts kept</strong> removes every excerpt the proxy kept, at once. An admin through single sign-on deletes
+people's prompts; this machine's own stay, as they are this machine's.</p>
+<h3 id="who-asked-on-a-hub">Who asked, on a hub <a class="anchor" href="#who-asked-on-a-hub" aria-label="Link to this heading">#</a></h3>
+<p>On a proxy with people or teams, the Sessions list has a <strong>Who</strong> column and the filters gain person and team: each
+session shows the people and teams whose requests are in it. A session's page says who asked, above its requests.
+A proxy for one person has neither, and looks as it always did.</p>
+<figure>
+<img class="shot shot-light" src="../img/docs/guide-sessions-who-light.webp" alt="The Sessions list on a hub with a Who column: e54dfeaf4f62… by local, checkout-docs by bob and team platform, refund-round… by alice and team platform, each with when it was active, its requests, tokens, cache, AI units, failures and models; a note that Who asked is each session&#x27;s people and teams, and notes on what unattributed, local and no team mean" width="846" height="993" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/guide-sessions-who-dark.webp" alt="The Sessions list on a hub with a Who column: e54dfeaf4f62… by local, checkout-docs by bob and team platform, refund-round… by alice and team platform, each with when it was active, its requests, tokens, cache, AI units, failures and models; a note that Who asked is each session&#x27;s people and teams, and notes on what unattributed, local and no team mean" width="846" height="993" loading="lazy" decoding="async">
+<figcaption>The Sessions list on a hub: who asked each session. A demo setup with two people in one team.</figcaption>
+</figure>
+<h3 id="my-sessions-for-each-developer">My sessions, for each developer <a class="anchor" href="#my-sessions-for-each-developer" aria-label="Link to this heading">#</a></h3>
+<p>A developer who signs in with single sign-on sees <strong>My sessions</strong> on their own page: their sessions of the last
+seven days, each with its cost, and, opened, its requests, auto's choices and Copilot Fusion turns. When the hub
+keeps people's prompts, their own are shown beside each request, and the page says so: "Your admin turned on
+keeping prompts". A developer sees only their own sessions and their own prompts, never anyone else's.</p>
+<h3 id="take-the-prompts-with-you">Take the prompts with you <a class="anchor" href="#take-the-prompts-with-you" aria-label="Link to this heading">#</a></h3>
+<p><strong>Export</strong> in the <strong>What was asked</strong> card downloads the excerpts as CSV, Parquet or JSON lines, one row per
+request, with its <code>request_id</code>, <code>session</code>, <code>person</code>, <code>team</code> and <code>prompt_excerpt</code>. Join them with the usage export
+on <code>request_id</code> to put each cost beside its prompt in your own tools. From a terminal on the proxy's machine:</p>
+<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-bash"><span class="t-k">maple-proxy</span> usage prompts <span class="t-f">--since</span> 2026-12-01 <span class="t-f">--format</span> csv &gt; prompts.csv
+<span class="t-k">maple-proxy</span> usage export <span class="t-f">--since</span> 2026-12-01 <span class="t-f">--format</span> csv <span class="t-f">--out</span> usage.csv</code></pre></div>
+<p>For DuckDB, <code>maple-proxy usage prompts --sql</code> prints a view, <code>maple_prompts</code>, that reads the excerpts where they are
+kept, so nothing is copied and what you delete is gone from it too. With the <code>usage</code> view from
+<code>maple-proxy usage schema --format sql</code>:</p>
+<div class="codeblock"><span class="lang">SQL</span><pre><code class="language-sql"><span class="t-k">SELECT</span> u.session, u.model, u.ai_units, p.prompt_excerpt
+<span class="t-k">FROM</span> usage u <span class="t-k">JOIN</span> maple_prompts p USING (request_id)
+<span class="t-k">ORDER</span> <span class="t-k">BY</span> u.ai_units <span class="t-k">DESC</span> <span class="t-k">LIMIT</span> <span class="t-n">20</span>;</code></pre></div>
+<p>Through single sign-on, an admin's export holds people's prompts only. Every export is in the audit log.</p>
+<p><code>maple-proxy usage export --with-prompts</code> puts them in the usage export itself, as a last column,
+<code>prompt_excerpt</code> (<a href="usage-export.html#export-to-csv-or-parquet">Export to CSV or Parquet</a>).</p>
+<p>With <code>server.usage_analytics</code> on, the daily refresh copies the excerpts into your analytics files too: a monthly
+<code>prompts-YYYY-MM.parquet</code> beside the usage months, and, with <code>duckdb</code> or <code>lake</code>, a <code>prompts</code> table and a
+<code>maple.usage_with_prompts</code> view in <code>maple_usage.duckdb</code> or the DuckLake, which is the usage table with a
+<code>prompt_excerpt</code> column:</p>
+<div class="codeblock"><span class="lang">SQL</span><pre><code class="language-sql"><span class="t-k">SELECT</span> session, model, ai_units, prompt_excerpt
+<span class="t-k">FROM</span> maple.usage_with_prompts
+<span class="t-k">WHERE</span> prompt_excerpt <span class="t-k">IS</span> <span class="t-k">NOT</span> <span class="t-k">NULL</span>
+<span class="t-k">ORDER</span> <span class="t-k">BY</span> ai_units <span class="t-k">DESC</span> <span class="t-k">LIMIT</span> <span class="t-n">20</span>;</code></pre></div>
+<p><strong>Delete the prompts kept</strong>, and the lock below, delete them from those copies as well, and so does the daily
+clean-up of excerpts older than the usage log keeps: the monthly files are made
+again, <code>maple_usage.duckdb</code> is made again from the usage log, and the lake's older snapshots are expired and their
+files removed, so time travel cannot bring a prompt back. The lake's time travel then starts again from that
+moment, for usage as well as prompts: the page asks before a delete and says so. With prompts kept in a lake, the
+lake looks back in time as far as the last of these, the daily clean-up included. Until that is done, the card says <strong>Purge pending</strong>. A
+backup or a copy made earlier, such as an export or a copy of the analytics folder, is outside Maple's reach: delete
+it yourself.</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">sessions:</span>
+<span class="t-k">  prompt_excerpts:</span> <span class="t-n">on</span>          <span class="t-c"># what you ask, through this proxy</span>
+<span class="t-k">  prompt_excerpts_people:</span> <span class="t-n">off</span>  <span class="t-c"># on a hub: what people, teams and proxies below ask</span>
+<span class="t-k">  prompt_excerpt_chars:</span> <span class="t-n">300</span>    <span class="t-c"># how much of each prompt, 80 to 2000</span></code></pre></div>
+<h3 id="turn-prompts-off-for-good">Turn prompts off for good <a class="anchor" href="#turn-prompts-off-for-good" aria-label="Link to this heading">#</a></h3>
+<p>When your rules say prompts must never be kept, set the lock in <code>config.yaml</code>:</p>
+<div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">sessions:</span>
+<span class="t-k">  prompts_disabled:</span> <span class="t-n">true</span></code></pre></div>
+<p>Then no excerpt is kept or shown, the ones already kept are deleted (from the analytics copies too), and the
+switches on the page stay off, for admins too. A DuckLake that held prompts can then look back in time only from
+that moment, for usage as well as prompts. On a hub, the lock also reaches every proxy connected below it: their pages say the hub turned
+prompts off, and remember it even while the hub cannot be reached.</p>
 <h2 id="recipes-to-copy">Recipes to copy <a class="anchor" href="#recipes-to-copy" aria-label="Link to this heading">#</a></h2>
 <p><strong>This week's sessions</strong></p>
 <div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">maple-proxy</span> usage sessions <span class="t-f">--last</span> 7d</code></pre></div>
@@ -140,7 +225,7 @@ command lists them.</p>
 <p>Both commands take the filters of <code>maple-proxy usage query</code>: <code>--last</code>, <code>--since</code>, <code>--until</code>, <code>--provider</code>, <code>--model</code>,
 <code>--auto-weight</code>, <code>--agent</code> and more (<code>maple-proxy usage sessions -h</code> lists them all).</p>
 <h2 id="what-you-get">What you get <a class="anchor" href="#what-you-get" aria-label="Link to this heading">#</a></h2>
-<ul><li>Every session at a glance, newest first, with its cost and its models.</li><li>One session request by request, with auto's reasons in words and its extra calls counted apart.</li><li>Copilot Auto's models and discount, and every call of a Copilot Fusion turn with its receipt.</li><li>The same figures as Traffic, in the browser, in a terminal and as JSON.</li></ul>
+<ul><li>Every session at a glance, newest first, with its cost and its models.</li><li>One session request by request, with auto's reasons in words and its extra calls counted apart.</li><li>Copilot Auto's models and discount, and every call of a Copilot Fusion turn with its receipt.</li><li>The same figures as Traffic, in the browser, in a terminal and as JSON.</li><li>What was asked, beside what it cost, when you choose to keep it.</li></ul>
 <h2 id="learn-more">Learn more <a class="anchor" href="#learn-more" aria-label="Link to this heading">#</a></h2>
 <ul class="cards-grid"><li><a href="proxy.html#seeing-each-session">Seeing each session</a> The Sessions page in full: the figures, the filters and how they add up to Traffic.</li><li><a href="auto-mode.html#see-what-it-did">Auto mode</a> How auto decides, its reasons, escalation and what its extra calls cost.</li><li><a href="cost.html">What /cost tells you</a> <code>/cost</code> in Maple Harness, line by line, and its link to this page.</li><li><a href="guide-copilot.html">Use your GitHub Copilot account everywhere</a> Copilot Auto, Copilot Fusion and their receipts.</li><li><a href="guide-budgets.html">Next: No surprise bills</a> Budgets, alerts and forecasts, once you know where the spend goes.</li></ul>
 </article>
@@ -149,7 +234,7 @@ command lists them.</p>
 <a href="../docs/license.html">Licence</a> · <a href="../index.html">Home</a> · <a href="https://github.com/kinncj/maple-harness-dist/releases" rel="noopener">Releases</a></p>
 <p class="sig">Made with <span role="img" aria-label="love">❤️</span> by Kinn Coelho Juliao in Ottawa, eh — fuelled by double-doubles, bud. <span role="img" aria-label="maple leaf">🍁</span></p></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#step-by-step">Step by step</a><ol><li><a href="#1-open-the-list">1. Open the list</a></li><li><a href="#2-open-one-session">2. Open one session</a></li><li><a href="#3-see-what-auto-did-for-it">3. See what auto did for it</a></li><li><a href="#4-read-it-request-by-request">4. Read it request by request</a></li><li><a href="#5-copilot-auto-and-copilot-fusion-sessions">5. Copilot Auto and Copilot Fusion sessions</a></li><li><a href="#6-from-maple-harness-the-link-at-the-end-of-cost">6. From Maple Harness: the link at the end of <code>/cost</code></a></li><li><a href="#7-in-a-terminal">7. In a terminal</a></li></ol></li><li><a href="#recipes-to-copy">Recipes to copy</a></li><li><a href="#what-you-get">What you get</a></li><li><a href="#learn-more">Learn more</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#step-by-step">Step by step</a><ol><li><a href="#1-open-the-list">1. Open the list</a></li><li><a href="#2-open-one-session">2. Open one session</a></li><li><a href="#3-see-what-auto-did-for-it">3. See what auto did for it</a></li><li><a href="#4-read-it-request-by-request">4. Read it request by request</a></li><li><a href="#5-copilot-auto-and-copilot-fusion-sessions">5. Copilot Auto and Copilot Fusion sessions</a></li><li><a href="#6-from-maple-harness-the-link-at-the-end-of-cost">6. From Maple Harness: the link at the end of <code>/cost</code></a></li><li><a href="#7-in-a-terminal">7. In a terminal</a></li></ol></li><li><a href="#see-what-was-asked">See what was asked</a><ol><li><a href="#who-asked-on-a-hub">Who asked, on a hub</a></li><li><a href="#my-sessions-for-each-developer">My sessions, for each developer</a></li><li><a href="#take-the-prompts-with-you">Take the prompts with you</a></li><li><a href="#turn-prompts-off-for-good">Turn prompts off for good</a></li></ol></li><li><a href="#recipes-to-copy">Recipes to copy</a></li><li><a href="#what-you-get">What you get</a></li><li><a href="#learn-more">Learn more</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../docs/site.js?v=158a6821" defer></script>
