@@ -182,6 +182,7 @@ html:not(.js) .tabs{display:none}
 .card h3{margin:0 0 8px;font-size:1.08rem;line-height:1.3;letter-spacing:-.01em}
 .card p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
 .card a{display:inline-flex;align-items:center;min-height:44px;font-size:.93rem;font-weight:700;margin-top:auto}
+.card ul.pts{margin:0 0 12px;padding-left:1.1em;color:var(--muted);font-size:.92rem}.card ul.pts li{margin:0 0 5px}
 
 /* check it yourself, and the measured result */
 .band{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
@@ -357,96 +358,20 @@ html:not(.js) .relx,.rel-off .relbar{display:none}
 </div>
 </div>
 
-<section id="what" aria-labelledby="what-h">
-  <div class="wrap">
-    <p class="eyebrow">How it fits together</p>
-    <h2 id="what-h">One install, three parts</h2>
-    <p class="sub">Start the proxy once. The agent, your phone and your other tools all talk to it.</p>
-    <div class="tabs" role="tablist" aria-label="Parts of Maple Harness">
-      <button type="button" role="tab" id="t-agent" aria-controls="terminal" aria-selected="true">The agent<span class="prog">maple-harness</span></button>
-      <button type="button" role="tab" id="t-proxy" aria-controls="setup" aria-selected="false" tabindex="-1">The proxy<span class="prog">maple-proxy</span></button>
-      <button type="button" role="tab" id="t-phone" aria-controls="remote" aria-selected="false" tabindex="-1">Your phone<span class="prog">remote control</span></button>
-    </div>
-
-    <h3 class="nojs-h">The agent</h3>
-    <div class="panel" id="terminal" role="tabpanel" aria-labelledby="t-agent" tabindex="0">
-      <div>
-        <h3>A coding agent in your terminal</h3>
-        <ul>
-          <li>Asks before it writes a file or runs a command. <code>deny</code> rules are absolute.</li>
-          <li>Reads Claude Code's subagents, slash commands, skills, hooks and MCP servers from the repo, so an existing project needs no second setup.</li>
-          <li>Compile errors right after each edit, from the language servers you already have.</li>
-          <li>A live status bar: context used, tokens spent, the model and your remaining allowance. Paste or drop an image into the prompt.</li>
-        </ul>
-        <a class="more" href="docs/getting-started.html">Your first session →</a>
-      </div>
-      <figure>
-        <div class="frame tilt"><img src="img/terminal.webp" width="1000" height="783" loading="lazy" alt="The terminal interface in a demo session: bash tool calls that run the tests and commit a fix, the /context report, the input box and the status bar showing mode, context, model and tokens."></div>
-        <figcaption>A demo session against a scripted model, not a real project.</figcaption>
-      </figure>
-    </div>
-
-    <h3 class="nojs-h">The proxy</h3>
-    <div class="panel" id="setup" role="tabpanel" aria-labelledby="t-proxy" tabindex="0">
-      <div>
-        <h3>Your accounts and models in one place</h3>
-        <ul>
-          <li>Sign in to GitHub Copilot in the browser, or save an Anthropic API key. Keys go in your system keyring, not a config file.</li>
-          <li>Ollama, LM Studio, oMLX, Lemonade and Unsloth are detected and probed. Any OpenAI-compatible server works.</li>
-          <li>When an account runs out, requests move on to the next account or model, mid-task.</li>
-          <li>Speaks the OpenAI and Anthropic APIs, so Claude Code, OpenCode and other tools can use your models too.</li>
-          <li>A setup page at <code>127.0.0.1:11539</code>, only on this machine, with an optional password: what's configured at a glance, <b>Find a setting</b>, and the team features only when you ask for them.</li>
-        </ul>
-        <a class="more" href="docs/proxy.html">The proxy and its setup page →</a>
-      </div>
-      <figure>
-        <div class="frame crop tilt">
-          <img class="only-light" src="img/proxy-setup-light.webp" width="1000" height="1618" loading="lazy" alt="The proxy's setup page in the light theme on a fresh install: its sidebar (Watch, Configure, Access and System, with Find anything at the top) and the first-run welcome with the beaver: three steps, signing in to Anthropic or GitHub Copilot, the Auto mode card and the addresses to copy.">
-          <img class="only-dark" src="img/proxy-setup-dark.webp" width="1000" height="1618" loading="lazy" alt="The proxy's setup page in the dark theme on a fresh install: its sidebar (Watch, Configure, Access and System, with Find anything at the top) and the first-run welcome with the beaver: three steps, signing in to Anthropic or GitHub Copilot, the Auto mode card and the addresses to copy.">
-        </div>
-        <figcaption>The setup page on a fresh install. The address shown is an example.</figcaption>
-      </figure>
-    </div>
-
-    <h3 class="nojs-h">Your phone</h3>
-    <div class="panel" id="remote" role="tabpanel" aria-labelledby="t-phone" tabindex="0">
-      <div>
-        <h3>Approve and steer from your phone</h3>
-        <ul>
-          <li>Pair with a short code that works once, or scan a QR code. Set it up with <a href="https://tailscale.com" rel="noopener">Tailscale</a> for a real HTTPS certificate.</li>
-          <li>See the exact diff before you approve a tool call. Start new sessions in folders you allowed.</li>
-          <li>Notifications when a session needs you, with no commands, paths or error text in them.</li>
-          <li>Share one session read-only: a link that lets one person watch it live, with no sending and no approvals, until the share ends.</li>
-        </ul>
-        <p class="small">Used from an iPhone on a home network.</p>
-        <a class="more" href="docs/remote-control.html">Control it from your phone →</a>
-      </div>
-      <figure>
-        <div class="phones">
-          <div class="frame"><img src="img/remote-approval-dark.webp" width="780" height="1688" loading="lazy" alt="The phone page showing an approval card for an edit to app.go with a diff of the changed line, and Allow, Always and Deny buttons."></div>
-          <div class="frame"><img src="img/remote-sessions-light.webp" width="780" height="1688" loading="lazy" alt="The phone page's session list in the light theme, showing three sessions: one needing approval, one working and one idle."></div>
-        </div>
-        <figcaption>An approval with its diff, and every shared session in one list.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
 <section id="features" aria-labelledby="features-h">
   <div class="wrap">
-    <p class="eyebrow">Highlights</p>
-    <h2 id="features-h">Why Maple</h2>
-    <p class="sub">What it does for you behind the scenes, in plain words. <a href="docs/whats-inside.html">What's inside Maple →</a></p>
+    <p class="eyebrow">Why Maple</p>
+    <h2 id="features-h">What makes Maple great</h2>
+    <p class="sub"><b>Predictable by design.</b> Maple does part of the job itself, in code, instead of asking the model, the same way every time, so the model doesn&rsquo;t spend turns or tokens on it. Eight things it does on every task, each linked to the page that shows it, with the measured results right below. <a href="docs/why-maple.html">Why choose Maple? &rarr;</a> <a href="docs/whats-inside.html#everything-in-the-box">Everything in the box &rarr;</a></p>
     <ul class="grid reveal">
-      <li class="card lead"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></span><h3>Gets shit done, and proves it</h3><p>Say what you want. Maple asks what it needs, writes the spec, writes the tests first, builds until every scenario passes on a clean copy, and has it reviewed. On a new idea or the project you already have.</p><a href="docs/get-shit-done.html">Get shit done</a></li>
-      <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg></span><h3>Keeps going when an account runs out</h3><p>Add a second account or another model. When the first runs out of quota, is rate limited or is down, the task continues on the next one, with nothing for you to do.</p><a href="docs/proxy-settings.html#fallbacks">Fallbacks</a></li>
-      <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><h3>Remembers your project</h3><p>Notes about your project, a map of your code, and search by meaning, so a new session doesn't start from scratch. The optional model for search by meaning runs inside the proxy, on your own machine.</p><a href="docs/whats-inside.html#project-memory-and-the-code-map">Memory and the code map</a></li>
-      <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><h3>Long sessions, kept in check</h3><p>Requests shaped so your provider's cache can reuse them, what leaves the model's view in a long conversation kept and searchable, and a stop when the agent keeps failing at the same thing.</p><a href="docs/whats-inside.html#long-conversations">Long conversations</a></li>
-      <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>See where your tokens go</h3><p><code>/cost</code> and the proxy's Cache tab show the cache hit rate, tokens read and written, and AI units per request. Your usage log is yours to query.</p><a href="docs/cost.html">What /cost tells you</a></li>
-      <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><h3>A control panel, not a config file</h3><p>The proxy's setup page: what's on at a glance, a search box for any setting, and team features only when you ask for them.</p><a href="docs/proxy.html#the-setup-page">The setup page</a></li>
-      <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><h3>Local and on-device models</h3><p>Your own model server, or Apple's on-device model on a Mac with no network at all (macOS 26 on Apple silicon).</p><a href="docs/endpoints.html">Connect a model server</a></li>
-      <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21.5 19"/></svg></span><h3>From one laptop to a whole team</h3><p>Share one proxy with people and budgets, chain proxies into hubs, and sign in with your company account. All off until you set it up.</p><a href="docs/teams-and-hubs.html">Share Maple with a team</a></li>
-      <li class="card" id="security"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>Careful by default</h3><p>Permission rules, file tools that refuse your keys and shell history, a contained shell, and scoped, revocable device tokens.</p><a href="docs/security.html">Security</a></li>
+      <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></span><h3>It proves its work</h3><p>And Maple does the checking itself, in code: the same checks, the same way, every run.</p><ul class="pts"><li><code>/get-shit-done</code> and the crew: tests written first and seen to fail, then built until every scenario passes.</li><li>Maple runs the whole suite on a clean copy and plants mutants to see the tests notice.</li><li>Review findings must point at a real file and line, and survive a skeptic.</li></ul><a href="docs/guide-proof.html">See how a run proves its work</a></li>
+      <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><h3>Your models, every provider, one proxy</h3><p>One local proxy for every tool, with OpenAI and Anthropic endpoints.</p><ul class="pts"><li>GitHub Copilot with <b>Copilot Fusion</b> and Copilot Auto, Claude, Bedrock, Gemini, OpenRouter, your company&rsquo;s gateway and your own GPU.</li><li><b>Fallbacks</b> move a request to your next account or model, mid-task.</li><li>Claude Code on Opus or Sonnet from your Copilot account or Anthropic key, and OpenCode, Codex CLI and more, with the same fallbacks and budgets.</li></ul><a href="docs/proxy.html">The proxy</a></li>
+      <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><h3>Routing that shows its reasoning</h3><p>Ask for <code>auto</code>, and see why it chose what it chose.</p><ul class="pts"><li><b>Auto mode</b>: rules or signals, with outcome learning from your own usage.</li><li><b>Why auto chose</b>: each request&rsquo;s weight, model and reason, in words.</li></ul><a href="docs/auto-mode.html">Auto mode</a></li>
+      <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Every token accounted for</h3><p><b>Prompt caching</b> you can see, and costs you can check.</p><ul class="pts"><li>Requests your provider&rsquo;s cache can reuse, with the reason for every miss, per tool.</li><li><code>/cost</code> request by request, budgets, alerts and forecasts; estimates labelled estimated.</li><li>Checks, mutants and CI waits run in code, not on the model&rsquo;s tokens.</li></ul><a href="docs/saving-tokens.html">Where a task&rsquo;s cost goes</a></li>
+      <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg></span><h3>It works while you sleep</h3><p>Hand off the stop condition, not every turn.</p><ul class="pts"><li><code>/goal</code> keeps going until your check passes, and can ship on its own; <code>/loop</code> and scheduled jobs come back later.</li><li>Background agents, and other agents handing Maple work over A2A.</li><li>An approval nobody answers is refused and recorded, and the run carries on.</li></ul><a href="docs/guide-maple-ships-maple.html">Maple ships Maple</a></li>
+      <li class="card" id="security"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>Careful by default</h3><p>It asks first, and your secrets stay yours.</p><ul class="pts"><li>Approvals, a <code>deny</code> that always wins (in yolo too), and a contained shell.</li><li>Keys in your system keyring; a setup page that answers only on this machine.</li><li>Releases signed with Ed25519 and post-quantum ML-DSA-65; guardrails at the proxy.</li></ul><a href="docs/security.html">Security</a></li>
+      <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><h3>Yours to shape</h3><p>Tell it once how you work, and every session follows.</p><ul class="pts"><li>Your <code>MAPLE.md</code>, project memory, a map of your code and search by meaning.</li><li>Your Claude Code subagents, commands, skills, hooks and MCP servers, as they are.</li><li>Every setting in the UI with a (?) help, and approvals from your phone.</li></ul><a href="docs/preferences.html">Your preferences and MAPLE.md</a></li>
+      <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21.5 19"/></svg></span><h3>Simple alone, ready for a company</h3><p>One laptop stays one install. A company gets hubs.</p><ul class="pts"><li>Team features stay out of sight until you choose <b>Set up more</b>.</li><li>Teams, chained hubs, single sign-on, the MCP hub and LiteLLM.</li><li>Several replicas on PostgreSQL and Redis, a Helm chart and an image on Docker Hub.</li></ul><a href="docs/which-setup.html">Which setup do I need?</a></li>
     </ul>
   </div>
 </section>
@@ -532,6 +457,81 @@ html:not(.js) .relx,.rel-off .relbar{display:none}
       </ul>
       <p class="caveat">Each tool's cost is its own count, side by side rather than converted: Maple Harness in AI units, VS Code in Copilot credits. No discount is included in either: the team checked both against GitHub's billing dashboard.</p>
       <p class="caveat">Sonnet in Maple Harness was the fastest of the four runs. One feature, one run each: a report from real work, not a benchmark.</p>
+    </div>
+  </div>
+</section>
+
+<section id="what" aria-labelledby="what-h">
+  <div class="wrap">
+    <p class="eyebrow">How it fits together</p>
+    <h2 id="what-h">One install, three parts</h2>
+    <p class="sub">Start the proxy once. The agent, your phone and your other tools all talk to it.</p>
+    <div class="tabs" role="tablist" aria-label="Parts of Maple Harness">
+      <button type="button" role="tab" id="t-agent" aria-controls="terminal" aria-selected="true">The agent<span class="prog">maple-harness</span></button>
+      <button type="button" role="tab" id="t-proxy" aria-controls="setup" aria-selected="false" tabindex="-1">The proxy<span class="prog">maple-proxy</span></button>
+      <button type="button" role="tab" id="t-phone" aria-controls="remote" aria-selected="false" tabindex="-1">Your phone<span class="prog">remote control</span></button>
+    </div>
+
+    <h3 class="nojs-h">The agent</h3>
+    <div class="panel" id="terminal" role="tabpanel" aria-labelledby="t-agent" tabindex="0">
+      <div>
+        <h3>A coding agent in your terminal</h3>
+        <ul>
+          <li>Asks before it writes a file or runs a command. <code>deny</code> rules are absolute.</li>
+          <li>Reads Claude Code's subagents, slash commands, skills, hooks and MCP servers from the repo, so an existing project needs no second setup.</li>
+          <li>Compile errors right after each edit, from the language servers you already have.</li>
+          <li>A live status bar: context used, tokens spent, the model and your remaining allowance. Paste or drop an image into the prompt.</li>
+        </ul>
+        <a class="more" href="docs/getting-started.html">Your first session →</a>
+      </div>
+      <figure>
+        <div class="frame tilt"><img src="img/terminal.webp" width="1000" height="783" loading="lazy" alt="The terminal interface in a demo session: bash tool calls that run the tests and commit a fix, the /context report, the input box and the status bar showing mode, context, model and tokens."></div>
+        <figcaption>A demo session against a scripted model, not a real project.</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="nojs-h">The proxy</h3>
+    <div class="panel" id="setup" role="tabpanel" aria-labelledby="t-proxy" tabindex="0">
+      <div>
+        <h3>Your accounts and models in one place</h3>
+        <ul>
+          <li>Sign in to GitHub Copilot in the browser, or save an Anthropic API key. Keys go in your system keyring, not a config file.</li>
+          <li>Ollama, LM Studio, oMLX, Lemonade and Unsloth are detected and probed. Any OpenAI-compatible server works.</li>
+          <li>When an account runs out, requests move on to the next account or model, mid-task.</li>
+          <li>Speaks the OpenAI and Anthropic APIs, so Claude Code runs on Opus or Sonnet from your Copilot account or Anthropic key, and OpenCode and other tools use your models too.</li>
+          <li>A setup page at <code>127.0.0.1:11539</code>, only on this machine, with an optional password: what's configured at a glance, <b>Find a setting</b>, and the team features only when you ask for them.</li>
+        </ul>
+        <a class="more" href="docs/proxy.html">The proxy and its setup page →</a>
+      </div>
+      <figure>
+        <div class="frame crop tilt">
+          <img class="only-light" src="img/proxy-setup-light.webp" width="1000" height="1618" loading="lazy" alt="The proxy's setup page in the light theme on a fresh install: its sidebar (Watch, Configure, Access and System, with Find anything at the top) and the first-run welcome with the beaver: three steps, signing in to Anthropic or GitHub Copilot, the Auto mode card and the addresses to copy.">
+          <img class="only-dark" src="img/proxy-setup-dark.webp" width="1000" height="1618" loading="lazy" alt="The proxy's setup page in the dark theme on a fresh install: its sidebar (Watch, Configure, Access and System, with Find anything at the top) and the first-run welcome with the beaver: three steps, signing in to Anthropic or GitHub Copilot, the Auto mode card and the addresses to copy.">
+        </div>
+        <figcaption>The setup page on a fresh install. The address shown is an example.</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="nojs-h">Your phone</h3>
+    <div class="panel" id="remote" role="tabpanel" aria-labelledby="t-phone" tabindex="0">
+      <div>
+        <h3>Approve and steer from your phone</h3>
+        <ul>
+          <li>Pair with a short code that works once, or scan a QR code. Set it up with <a href="https://tailscale.com" rel="noopener">Tailscale</a> for a real HTTPS certificate.</li>
+          <li>See the exact diff before you approve a tool call. Start new sessions in folders you allowed.</li>
+          <li>Notifications when a session needs you, with no commands, paths or error text in them.</li>
+          <li>Share one session read-only: a link that lets one person watch it live, with no sending and no approvals, until the share ends.</li>
+        </ul>
+        <p class="small">Used from an iPhone on a home network.</p>
+        <a class="more" href="docs/remote-control.html">Control it from your phone →</a>
+      </div>
+      <figure>
+        <div class="phones">
+          <div class="frame"><img src="img/remote-approval-dark.webp" width="780" height="1688" loading="lazy" alt="The phone page showing an approval card for an edit to app.go with a diff of the changed line, and Allow, Always and Deny buttons."></div>
+          <div class="frame"><img src="img/remote-sessions-light.webp" width="780" height="1688" loading="lazy" alt="The phone page's session list in the light theme, showing three sessions: one needing approval, one working and one idle."></div>
+        </div>
+        <figcaption>An approval with its diff, and every shared session in one list.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
