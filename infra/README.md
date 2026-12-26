@@ -17,7 +17,9 @@ own registry, secrets and databases.
 | `manifest/postgres/`, `manifest/redis/` | Single-instance samples for trying it out. Use your managed services in production. |
 | `manifest/redis-durable/` | A Redis that keeps its data (append-only file, `noeviction`, a PersistentVolumeClaim), for storage mode redis. |
 | `manifest/maple-mcp-hub/` | The MCP hub as its own single replica. |
-| `manifest/maple-lake/` | Usage history in a DuckLake: an hourly copy and a daily maintenance job (official DuckDB image). |
+| `manifest/maple-maintain/` | A daily CronJob running `maple-proxy storage maintain` (the coming months of the usage tables), as a service account of its own, with the PostgreSQL connection string only. In every `config/ha*` overlay. |
+| `manifest/maple-lake/` | Usage history in a DuckLake: an hourly copy and a daily maintenance job (official DuckDB image, pinned by digest), as a service account of their own; each installs its extensions first, in a step with no Secret. |
+| `sql/maple-roles.sql` | Two PostgreSQL roles for storage mode central: a schema owner that runs the migrations (`maple-proxy storage migrate`, or the chart's migration Job) and a runtime role for the replicas, which can add to the audit log but never change it. |
 | `config/single/` | One replica, disk mode, its state on a PersistentVolumeClaim. |
 | `config/ha-shared/` | **Recommended for several replicas.** `config/ha` with the settings kept in PostgreSQL: copied from the ConfigMap once, then edited on the setup page; every replica runs that one copy. |
 | `config/ha/` | Three replicas, central mode (PostgreSQL and Redis), settings from the ConfigMap (read-only on the setup page); replicas whose settings differ are reported, and one in the minority is taken out. |

@@ -119,8 +119,14 @@ podDisruptionBudget:
 serviceAccount:
   create: true
   name: ""
-  # Workload identity: eks.amazonaws.com/role-arn, iam.gke.io/gcp-service-account or
-  # azure.workload.identity/client-id (see the Kubernetes page of the documentation).
+  # Workload identity, for storage.postgresAuth or storage.redisAuth other than password (the database
+  # and cache roles; the lake jobs have lake.serviceAccount):
+  #   EKS (IRSA):              eks.amazonaws.com/role-arn: arn:aws:iam::<account>:role/<role>
+  #   EKS Pod Identity:        no annotation; associate the role with this service account
+  #   GKE Workload Identity:   iam.gke.io/gcp-service-account: <name>@<project>.iam.gserviceaccount.com
+  #   Azure Workload Identity: azure.workload.identity/client-id: <client id>
+  #                            (and the pod label azure.workload.identity/use: "true", in podLabels)
+  # See the Kubernetes page of the documentation, and the samples' config/cloud-identity.
   annotations: {}
 
 podAnnotations: {}
@@ -152,6 +158,93 @@ affinity: {}
 # central mode: replicas spread across nodes when this is empty.
 topologySpreadConstraints: []
 
+# central and redis modes: how the replicas reach a managed PostgreSQL and Redis ("Managed databases"
+# on the Kubernetes page). Each value set becomes the variable named beside it; empty ones are left out
+# and the proxy's defaults hold. No secret goes here: connection strings stay in existingSecret.
+storage:
+  # auto: every replica migrates the PostgreSQL schema at start. external: replicas only check that it
+  # is current and refuse to start when it is not; the migration Job below (or `maple-proxy storage
+  # migrate`) changes it. Empty: auto, or external when migrations.job.enabled. MAPLE_STORAGE_MIGRATIONS
+  migrations: ""
+  # How the proxy signs in: password (what the DSN or URL holds), aws-iam (RDS, Aurora; ElastiCache,
+  # MemoryDB), gcp-iam (Cloud SQL; Memorystore) or azure-entra (Azure Database for PostgreSQL; Azure
+  # Cache for Redis). The cloud roles come from serviceAccount's workload identity.
+  postgresAuth: ""          # MAPLE_POSTGRES_AUTH
+  redisAuth: ""             # MAPLE_REDIS_AUTH
+  # aws-iam: the region tokens are signed for (empty: AWS_REGION from the workload identity).
+  awsRegion: ""             # MAPLE_STORAGE_AWS_REGION
+  # aws-iam Redis: the ElastiCache replication group or MemoryDB cluster; serverless for ElastiCache Serverless.
+  redisIAMCache: ""         # MAPLE_REDIS_IAM_CACHE
+  redisIAMServerless: false # MAPLE_REDIS_IAM_SERVERLESS
+  # azure-entra: a user-assigned managed identity's client ID (empty: the workload identity's own).
+  azureClientId: ""         # MAPLE_STORAGE_AZURE_CLIENT_ID
+  # standalone or cluster (a Redis Cluster: storage.redis_url names one or more nodes, comma-separated).
+  redisMode: ""             # MAPLE_REDIS_MODE
+  # transaction behind PgBouncer (or another pooler) in transaction mode; empty for a direct
+  # connection or session mode.
+  postgresPooler: ""        # MAPLE_POSTGRES_POOLER
+  # true: usage queries and exports read a replica, whose connection string is existingSecret's
+  # storage.postgres_read_dsn key. MAPLE_POSTGRES_READ_DSN
+  postgresReadReplica: false
+  # rediss:// checked against your own certificate authority, and a client certificate: a Secret with
+  # ca.crt (and tls.crt and tls.key when clientCertificate is true), mounted read-only.
+  # MAPLE_REDIS_CA_FILE, MAPLE_REDIS_CERT_FILE, MAPLE_REDIS_KEY_FILE
+  redisTLS:
+    existingSecret: ""
+    clientCertificate: false
+  # mode central: the pin `maple-proxy storage rekey --incident` (or, for a rolling key change,
+  # `storage rekey status`) printed. Replicas then refuse any other record of the key change.
+  # MAPLE_STORAGE_PIN
+  pin: ""
+
+# A Job that migrates the PostgreSQL schema before each install and upgrade (a Helm hook), with a
+# role that owns the schema, so the replicas run with a role that can only use the tables
+# (storage.migrations becomes external), and a legal hold the database itself enforces against the
+# replicas. mode central only. Sample roles for both: sql/maple-roles.sql in the samples beside this
+# chart, or `maple-proxy storage migrate --create-runtime-role maple_runtime`.
+migrations:
+  job:
+    # Empty: on as soon as existingSecret is given (mode central); off otherwise, and every replica
+    # migrates at start. true or false: as you say.
+    enabled: null
+    # A Secret of its own (never existingSecret) holding the schema owner's connection string under
+    # secretKey. Giving it turns the Job on.
+    existingSecret: ""
+    secretKey: migrate_dsn
+    # The replicas' role (maple_runtime with sql/maple-roles.sql): after each migration it loses any
+    # right to change the audit log or the schema's version that default privileges gave it.
+    # MAPLE_STORAGE_RUNTIME_ROLE. Empty: left as the role script set it.
+    runtimeRole: maple_runtime
+    # The Job's identity: postgresAuth other than password signs it in with this one's workload identity.
+    serviceAccount:
+      create: true
+      # Empty: <fullname>-migrate when create is true, else the namespace's default.
+      name: ""
+      annotations: {}
+    backoffLimit: 2
+    activeDeadlineSeconds: 600
+    resources:
+      requests: {cpu: 50m, memory: 128Mi}
+      limits: {memory: 256Mi}
+  # With job.enabled: a CronJob running `maple-proxy storage maintain` with the migration Job's Secret
+  # and settings, which makes the coming months of the usage, events, audit and prompt tables
+  # (the replicas' role cannot). The proxy's own image, at the chart's version or image.digest.
+  maintain:
+    enabled: true
+    # When it runs (cron, in the cluster's time zone). Once a day keeps three months made ahead.
+    schedule: "23 3 * * *"
+    # A ServiceAccount of its own. Empty annotations: the migration Job's (its workload identity).
+    serviceAccount:
+      create: true
+      # Empty: <fullname>-maintain when create is true, else the namespace's default.
+      name: ""
+      annotations: {}
+    backoffLimit: 2
+    activeDeadlineSeconds: 600
+    resources:
+      requests: {cpu: 50m, memory: 128Mi}
+      limits: {memory: 256Mi}
+
 # Who may reach the proxy's ports. Off by default (clients differ per cluster); when on, only the
 # peers in `from` are let in (add your ingress controller and, for metrics, Prometheus).
 networkPolicy:
@@ -177,7 +270,7 @@ metrics:
 # <fullname>-postgres.
 postgres:
   enabled: false
-  image: postgres:17
+  image: postgres:17@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
   existingSecret: ""
   database: maple
   user: maple
@@ -197,7 +290,7 @@ postgres:
 #   Redis or Valkey that keeps the same settings on a persistent disk, and back up its data folder.
 redis:
   enabled: false
-  image: redis:7
+  image: redis:7@sha256:19f8c410eb398a34e767a57c9fd37cb9fb6e8c7b34439db8e8b856d861c10669
   existingSecret: ""
   # In mode redis a full Redis refuses writes (noeviction): give it room for the usage it keeps
   # (storage.retention_days) and raise limits.memory with it.
@@ -237,18 +330,49 @@ mcpHub:
 # job on the official DuckDB image, running the SQL the proxy generated for this release (regenerate
 # it after an upgrade: see the Kubernetes page). Its PostgreSQL role comes from existingSecret's
 # `postgres_dsn` key: a role that reads usage and events and writes the maple_lake schema.
+# Each job first installs DuckDB's extensions into a folder of its own, in a step that holds none of
+# that Secret; the job itself then only loads them from there.
 lake:
   enabled: false
-  image: duckdb/duckdb:1.5.6
+  # The official DuckDB image, pinned by digest (the tag is there to read).
+  image: duckdb/duckdb:1.5.6@sha256:6f42e04517e2445b525d105dcfd12ef774c30d29f7e124c72daaf655fcffc0bb
   existingSecret: ""
+  # The jobs' own identity, apart from the proxy's (serviceAccount above): put the object storage
+  # role's workload identity annotation here, so only the lake jobs can write the lake's bucket.
+  #   EKS (IRSA):              eks.amazonaws.com/role-arn: arn:aws:iam::<account>:role/<role>
+  #   EKS Pod Identity:        no annotation; associate the role with this service account
+  #   GKE Workload Identity:   iam.gke.io/gcp-service-account: <name>@<project>.iam.gserviceaccount.com
+  #   Azure Workload Identity: azure.workload.identity/client-id: <client id>
+  #                            (and the pod label azure.workload.identity/use: "true", in lake.podLabels)
+  serviceAccount:
+    create: true
+    # Empty: <fullname>-lake when create is true, else the namespace's default.
+    name: ""
+    annotations: {}
+  podLabels: {}
   moveSchedule: "17 * * * *"
   maintainSchedule: "43 3 * * *"
-  # A folder on the claim below, or s3://bucket/prefix (then give credentials with valueFrom.secretKeyRef
-  # entries in lake.extraEnv, never a value written here, or none with workload identity).
+  # Where the lake's data files go, and so which SQL the jobs run:
+  #   /lake/...                       a folder on the claim below (size, storageClass)
+  #   s3://bucket/prefix/             Amazon S3 and S3-compatible storage
+  #   gs://bucket/prefix/             Google Cloud Storage (an HMAC key, as AWS_ACCESS_KEY_ID and
+  #                                   AWS_SECRET_ACCESS_KEY from a Secret in lake.extraEnv)
+  #   az://container/prefix/          Azure Blob Storage, or abfss://container@<account>.dfs.core.windows.net/prefix/
+  #                                   (Data Lake Storage); the account in lake.azureStorageAccount
+  # Object storage takes its credentials from DuckDB's credential chain: workload identity on
+  # lake.serviceAccount, or valueFrom.secretKeyRef entries in lake.extraEnv, never a value written here.
   dataPath: /lake/data
+  # Azure only: the storage account's name.
+  azureStorageAccount: ""
   size: 20Gi
   storageClass: ""
+  # The jobs' environment (credentials as valueFrom.secretKeyRef, AWS_REGION, ...).
   extraEnv: []
+  # The extension install step's environment, which never sees the jobs' Secret: an HTTPS_PROXY, say.
+  installEnv: []
+  installResources:
+    requests: {cpu: 50m, memory: 128Mi}
+    limits: {memory: 512Mi}
   resources:
     requests: {cpu: 100m, memory: 256Mi}
     limits: {memory: 2Gi}

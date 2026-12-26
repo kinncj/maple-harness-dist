@@ -75,15 +75,38 @@ services:
     <<: *proxy
     environment: {<<: *env, MAPLE_PROXY_INSTANCE: proxy-3}
 
+  # storage maintain: makes the coming months of the usage, events, audit and prompt tables. The
+  # replicas here own the tables and make them too; with storage.migrations: external (and the
+  # roles of sql/maple-roles.sql) it is the only one that can. Run it once a day from the host's
+  # cron, with the schema owner's connection string only:
+  #   23 3 * * *  cd /path/to/this/folder && MAPLE_VERSION=v4.1.0 docker compose -f compose.ha-shared.yaml run --rm maintain
+  maintain:
+    image: maple-proxy:${MAPLE_VERSION:?set MAPLE_VERSION to a release tag, such as v4.1.0}
+    profiles: [maintain]
+    command: ["storage", "maintain"]
+    restart: "no"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:mode=1777", "/data:mode=1777"]
+    depends_on:
+      postgres: {condition: service_healthy}
+    environment:
+      MAPLE_STORAGE_MODE: central
+      MAPLE_POSTGRES_MIGRATE_DSN: $${secret:storage/postgres_dsn}
+    secrets:
+      - source: postgres_dsn
+        target: /run/secrets/maple/storage.postgres_dsn
+
   lb:
-    image: caddy:2
+    image: caddy:2@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
     restart: unless-stopped
     ports: ["127.0.0.1:8080:8080", "127.0.0.1:8081:8081"]
     volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro"]
     depends_on: [proxy-1, proxy-2, proxy-3]
 
   postgres:
-    image: postgres:17
+    image: postgres:17@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
     restart: unless-stopped
     environment:
       POSTGRES_USER: maple
@@ -97,7 +120,7 @@ services:
       retries: 20
 
   redis:
-    image: redis:7
+    image: redis:7@sha256:19f8c410eb398a34e767a57c9fd37cb9fb6e8c7b34439db8e8b856d861c10669
     restart: unless-stopped
     secrets: [redis_password]
     # The password goes into a config file in memory, never onto the command line (where a process

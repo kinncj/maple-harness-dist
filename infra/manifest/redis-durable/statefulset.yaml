@@ -23,7 +23,7 @@ spec:
       securityContext: {runAsNonRoot: true, runAsUser: 999, fsGroup: 999, seccompProfile: {type: RuntimeDefault}}
       containers:
         - name: redis
-          image: redis:7
+          image: redis:7@sha256:19f8c410eb398a34e767a57c9fd37cb9fb6e8c7b34439db8e8b856d861c10669
           env:
             - name: REDIS_PASSWORD
               valueFrom: {secretKeyRef: {name: redis, key: password}}

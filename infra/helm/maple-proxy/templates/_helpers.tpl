@@ -51,6 +51,29 @@ app.kubernetes.io/component: {{ .component }}
 {{- end -}}
 {{- end -}}
 
+{{- define "maple.lakeServiceAccountName" -}}
+{{- if .Values.lake.serviceAccount.create -}}
+{{- default (printf "%s-lake" (include "maple.fullname" .)) .Values.lake.serviceAccount.name -}}
+{{- else -}}
+{{- default "default" .Values.lake.serviceAccount.name -}}
+{{- end -}}
+{{- end -}}
+
+{{/* Where the lake's data files are, from lake.dataPath: local (a folder on the lake's claim), s3,
+     gcs or azure (object storage; credentials from DuckDB's credential chain). */}}
+{{- define "maple.lakeStore" -}}
+{{- $p := lower (trim .Values.lake.dataPath) -}}
+{{- if or (hasPrefix "s3://" $p) (hasPrefix "r2://" $p) -}}s3
+{{- else if or (hasPrefix "gs://" $p) (hasPrefix "gcs://" $p) -}}gcs
+{{- else if or (hasPrefix "az://" $p) (hasPrefix "azure://" $p) (hasPrefix "abfss://" $p) (hasPrefix "abfs://" $p) -}}azure
+{{- else if contains "://" $p -}}
+{{- fail (printf "lake.dataPath %q: a folder on the lake's claim, or s3://, gs:// or az:// (abfss://) object storage" .Values.lake.dataPath) -}}
+{{- else if not (or (eq $p "/lake") (hasPrefix "/lake/" $p)) -}}
+{{- fail (printf "lake.dataPath %q: a folder must be on the lake's claim, mounted at /lake (such as /lake/data)" .Values.lake.dataPath) -}}
+{{- else -}}local
+{{- end -}}
+{{- end -}}
+
 {{/* The proxy image, by digest when one is given. Without a tag: the chart's appVersion, written
      proxy-<appVersion> for a repository named maple-harness (Docker Hub, where every Maple image
      is named by a tag prefix, or a copy of it), and as is for any other (your own build). */}}
@@ -82,6 +105,118 @@ store when it is empty (central in mode central, redis in mode redis). Empty in 
 {{- else if eq .Values.mode "redis" -}}
 {{- default "redis" .Values.settings.source -}}
 {{- end -}}
+{{- end -}}
+
+{{/* Whether the migration Job runs: migrations.job.enabled when set (true or false); left empty, on
+     whenever the migrator's Secret (migrations.job.existingSecret) is given in mode central, so
+     handing the chart the second role's connection string is all the two-role setup needs. */}}
+{{- define "maple.migrateJob" -}}
+{{- $e := .Values.migrations.job.enabled -}}
+{{- if kindIs "bool" $e -}}
+{{- if $e -}}true{{- end -}}
+{{- else if and (eq .Values.mode "central") .Values.migrations.job.existingSecret -}}
+true
+{{- end -}}
+{{- end -}}
+
+{{/* storage.migrations as the replicas get it: external with the migration Job, unless set. */}}
+{{- define "maple.migrations" -}}
+{{- if .Values.storage.migrations -}}
+{{- .Values.storage.migrations -}}
+{{- else if include "maple.migrateJob" . -}}
+external
+{{- end -}}
+{{- end -}}
+
+{{/* The storage settings a central or redis replica gets as MAPLE_* variables (values.yaml storage:):
+     only those set. PostgreSQL's are left out in mode redis, which has none. */}}
+{{- define "maple.storageEnv" -}}
+{{- $st := .Values.storage -}}
+{{- $pg := eq .Values.mode "central" -}}
+{{- $mig := include "maple.migrations" . -}}
+{{- if and $pg $mig }}
+- {name: MAPLE_STORAGE_MIGRATIONS, value: {{ $mig | quote }}}
+{{- end }}
+{{- if and $pg $st.postgresAuth }}
+- {name: MAPLE_POSTGRES_AUTH, value: {{ $st.postgresAuth | quote }}}
+{{- end }}
+{{- if and $pg $st.postgresPooler }}
+- {name: MAPLE_POSTGRES_POOLER, value: {{ $st.postgresPooler | quote }}}
+{{- end }}
+{{- if and $pg $st.postgresReadReplica }}
+- name: MAPLE_POSTGRES_READ_DSN
+  valueFrom: {secretKeyRef: {name: {{ .Values.existingSecret | quote }}, key: storage.postgres_read_dsn}}
+{{- end }}
+{{- with $st.redisAuth }}
+- {name: MAPLE_REDIS_AUTH, value: {{ . | quote }}}
+{{- end }}
+{{- with $st.awsRegion }}
+- {name: MAPLE_STORAGE_AWS_REGION, value: {{ . | quote }}}
+{{- end }}
+{{- with $st.redisIAMCache }}
+- {name: MAPLE_REDIS_IAM_CACHE, value: {{ . | quote }}}
+{{- end }}
+{{- if $st.redisIAMServerless }}
+- {name: MAPLE_REDIS_IAM_SERVERLESS, value: "true"}
+{{- end }}
+{{- with $st.azureClientId }}
+- {name: MAPLE_STORAGE_AZURE_CLIENT_ID, value: {{ . | quote }}}
+{{- end }}
+{{- with $st.redisMode }}
+- {name: MAPLE_REDIS_MODE, value: {{ . | quote }}}
+{{- end }}
+{{- if and $pg $st.pin }}
+- {name: MAPLE_STORAGE_PIN, value: {{ $st.pin | quote }}}
+{{- end }}
+{{- if $st.redisTLS.existingSecret }}
+- {name: MAPLE_REDIS_CA_FILE, value: /run/secrets/redis-tls/ca.crt}
+{{- if $st.redisTLS.clientCertificate }}
+- {name: MAPLE_REDIS_CERT_FILE, value: /run/secrets/redis-tls/tls.crt}
+- {name: MAPLE_REDIS_KEY_FILE, value: /run/secrets/redis-tls/tls.key}
+{{- end }}
+{{- end }}
+{{- end -}}
+
+{{- define "maple.migrateServiceAccountName" -}}
+{{- if .Values.migrations.job.serviceAccount.create -}}
+{{- default (printf "%s-migrate" (include "maple.fullname" .)) .Values.migrations.job.serviceAccount.name -}}
+{{- else -}}
+{{- default "default" .Values.migrations.job.serviceAccount.name -}}
+{{- end -}}
+{{- end -}}
+
+{{/* The maintenance CronJob's identity (storage maintain): a ServiceAccount of its own, not a hook. */}}
+{{- define "maple.maintainServiceAccountName" -}}
+{{- if .Values.migrations.maintain.serviceAccount.create -}}
+{{- default (printf "%s-maintain" (include "maple.fullname" .)) .Values.migrations.maintain.serviceAccount.name -}}
+{{- else -}}
+{{- default "default" .Values.migrations.maintain.serviceAccount.name -}}
+{{- end -}}
+{{- end -}}
+
+{{/* The environment of `storage migrate` and `storage maintain`: only the schema owner's connection
+string from its own Secret, none of the proxy's. */}}
+{{- define "maple.migrateEnv" -}}
+{{- $st := .Values.storage -}}
+- {name: MAPLE_STORAGE_MODE, value: central}
+# Only the schema owner's connection string: none of the proxy's Secret is here.
+- name: MAPLE_POSTGRES_MIGRATE_DSN
+  valueFrom: {secretKeyRef: {name: {{ .Values.migrations.job.existingSecret | quote }}, key: {{ .Values.migrations.job.secretKey | quote }}}}
+{{- with .Values.migrations.job.runtimeRole }}
+- {name: MAPLE_STORAGE_RUNTIME_ROLE, value: {{ . | quote }}}
+{{- end }}
+{{- with $st.postgresAuth }}
+- {name: MAPLE_POSTGRES_AUTH, value: {{ . | quote }}}
+{{- end }}
+{{- with $st.postgresPooler }}
+- {name: MAPLE_POSTGRES_POOLER, value: {{ . | quote }}}
+{{- end }}
+{{- with $st.awsRegion }}
+- {name: MAPLE_STORAGE_AWS_REGION, value: {{ . | quote }}}
+{{- end }}
+{{- with $st.azureClientId }}
+- {name: MAPLE_STORAGE_AZURE_CLIENT_ID, value: {{ . | quote }}}
+{{- end }}
 {{- end -}}
 
 {{/* Checks that stop an install with a reason instead of a pod that cannot start. */}}
@@ -147,6 +282,52 @@ store when it is empty (central in mode central, redis in mode redis). Empty in 
 {{- end -}}
 {{- if and .Values.lake.enabled (not .Values.lake.existingSecret) -}}
 {{- fail "lake.enabled needs lake.existingSecret: a Secret with postgres_dsn for the lake jobs' own PostgreSQL role" -}}
+{{- end -}}
+{{- $st := .Values.storage -}}
+{{- if not (has (toString $st.migrations) (list "" "auto" "external")) -}}
+{{- fail (printf "storage.migrations must be auto or external, not %q" $st.migrations) -}}
+{{- end -}}
+{{- range $k, $v := dict "storage.postgresAuth" $st.postgresAuth "storage.redisAuth" $st.redisAuth -}}
+{{- if not (has (toString $v) (list "" "password" "aws-iam" "gcp-iam" "azure-entra")) -}}
+{{- fail (printf "%s must be password, aws-iam, gcp-iam or azure-entra, not %q" $k $v) -}}
+{{- end -}}
+{{- end -}}
+{{- if not (has (toString $st.redisMode) (list "" "standalone" "cluster")) -}}
+{{- fail (printf "storage.redisMode must be standalone or cluster, not %q" $st.redisMode) -}}
+{{- end -}}
+{{- if not (has (toString $st.postgresPooler) (list "" "session" "transaction")) -}}
+{{- fail (printf "storage.postgresPooler must be session or transaction, not %q" $st.postgresPooler) -}}
+{{- end -}}
+{{- if and (eq .Values.mode "redis") (or $st.postgresAuth $st.postgresPooler $st.postgresReadReplica (eq (toString $st.migrations) "external") (include "maple.migrateJob" .)) -}}
+{{- fail "mode redis has no PostgreSQL: storage.postgresAuth, postgresPooler, postgresReadReplica, migrations and migrations.job are for mode central" -}}
+{{- end -}}
+{{- if include "maple.migrateJob" . -}}
+{{- if ne .Values.mode "central" -}}
+{{- fail "migrations.job.enabled migrates the PostgreSQL schema: it needs mode: central" -}}
+{{- end -}}
+{{- if not .Values.migrations.job.existingSecret -}}
+{{- fail "migrations.job.enabled needs migrations.job.existingSecret: a Secret of its own with the schema owner's connection string under migrations.job.secretKey (migrate_dsn)" -}}
+{{- end -}}
+{{- if eq .Values.migrations.job.existingSecret .Values.existingSecret -}}
+{{- fail "migrations.job.existingSecret must not be the proxy's Secret: the schema owner's connection string must never reach the replicas" -}}
+{{- end -}}
+{{- if eq (toString $st.migrations) "auto" -}}
+{{- fail "with migrations.job.enabled the Job migrates the schema: leave storage.migrations empty (or external), not auto" -}}
+{{- end -}}
+{{- if .Values.postgres.enabled -}}
+{{- fail "migrations.job runs before the chart's own resources exist, so it cannot reach the sample PostgreSQL (postgres.enabled): use it with your own PostgreSQL" -}}
+{{- end -}}
+{{- end -}}
+{{- if .Values.lake.enabled -}}
+{{- $store := include "maple.lakeStore" . -}}
+{{- if and (eq $store "azure") (not .Values.lake.azureStorageAccount) -}}
+{{- fail "an Azure lake.dataPath needs lake.azureStorageAccount, the storage account's name" -}}
+{{- end -}}
+{{- range .Values.lake.installEnv -}}
+{{- if or (eq (toString .name) "MAPLE_POSTGRES_DSN") .valueFrom -}}
+{{- fail "lake.installEnv is the extension install step's environment, which holds no secret: move secrets to lake.extraEnv" -}}
+{{- end -}}
+{{- end -}}
 {{- end -}}
 {{- if and .Values.metrics.serviceMonitor.enabled (not .Values.metrics.serviceMonitor.tokenSecret.name) -}}
 {{- fail "metrics.serviceMonitor.enabled needs metrics.serviceMonitor.tokenSecret.name: the Secret holding the metrics-scope token Prometheus sends" -}}

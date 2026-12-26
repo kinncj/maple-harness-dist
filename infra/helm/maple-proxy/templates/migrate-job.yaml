@@ -1,0 +1,81 @@
+{{- if include "maple.migrateJob" . }}
+{{- $name := printf "%s-migrate" (include "maple.fullname" .) -}}
+{{- if .Values.migrations.job.serviceAccount.create }}
+# The migration Job's identity, made before it (a hook too: the chart's own objects do not exist yet).
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ include "maple.migrateServiceAccountName" . }}
+  labels:
+    {{- include "maple.componentLabels" (dict "ctx" . "component" "migrate") | nindent 4 }}
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "-10"
+    helm.sh/hook-delete-policy: before-hook-creation
+    {{- with .Values.migrations.job.serviceAccount.annotations }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+automountServiceAccountToken: false
+---
+{{- end }}
+# Migrates the PostgreSQL schema with the schema owner's role before every install and upgrade; the
+# replicas (storage.migrations: external) only check that the schema is current. The install or upgrade
+# stops here when it fails, before any replica changes.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "maple.componentLabels" (dict "ctx" . "component" "migrate") | nindent 4 }}
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "0"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: {{ .Values.migrations.job.backoffLimit }}
+  activeDeadlineSeconds: {{ .Values.migrations.job.activeDeadlineSeconds }}
+  template:
+    metadata:
+      labels:
+        {{- include "maple.componentLabels" (dict "ctx" . "component" "migrate") | nindent 8 }}
+        {{- with .Values.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      restartPolicy: Never
+      serviceAccountName: {{ include "maple.migrateServiceAccountName" . }}
+      automountServiceAccountToken: false
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: migrate
+          image: {{ include "maple.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args: ["storage", "migrate"]
+          env:
+            {{- include "maple.migrateEnv" . | nindent 12 }}
+          resources:
+            {{- toYaml .Values.migrations.job.resources | nindent 12 }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: data
+          emptyDir: {sizeLimit: 64Mi}
+        - name: tmp
+          emptyDir: {medium: Memory, sizeLimit: 16Mi}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+{{- end }}

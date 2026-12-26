@@ -18,6 +18,7 @@ resources:
   - ../../manifest/postgres
   - ../../manifest/redis
   - ../../manifest/maple-mcp-hub
+  - ../../manifest/maple-maintain
 images:
   - name: maple-proxy
     newName: registry.example.com/REPLACE-ME/maple-proxy

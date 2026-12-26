@@ -2,14 +2,16 @@
 # the data files on a volume (or S3). PostgreSQL stays the live database and keeps
 # storage.retention_days of usage; the lake keeps everything.
 #
-# The jobs run the official DuckDB image on SQL the proxy writes for you:
-#   maple-proxy usage lake --source postgres --dsn-env MAPLE_POSTGRES_DSN --catalog-dsn-env MAPLE_POSTGRES_DSN \
-#     --data-env MAPLE_LAKE_DATA_PATH --emit-sql move > sql/move.sql          # moves what PostgreSQL stored, hourly
-#   maple-proxy usage lake --catalog-dsn-env MAPLE_POSTGRES_DSN --data-env MAPLE_LAKE_DATA_PATH \
-#     --emit-sql maintain > sql/maintain.sql                                  # flushes, merges small files, expires old snapshots
-# (add --s3 to both when MAPLE_LAKE_DATA_PATH is an s3:// URL)
-# Generate both again after each upgrade of the proxy. Moving is idempotent: a run that is
-# interrupted or repeated adds nothing twice.
+# The jobs run the official DuckDB image, pinned by digest, on SQL the proxy writes for you (the first
+# line of each file in sql/ is the command that printed it):
+#   install.sql   installs DuckDB's extensions into /ext, in a first step with no Secret in its environment
+#   move.sql      moves what PostgreSQL stored, hourly; it only loads the extensions from /ext
+#   maintain.sql  flushes, merges small files, expires old snapshots; the same
+# The files here keep the lake on the volume in storage.yaml. For object storage, copy the chart's
+# files/lake/s3/, files/lake/gcs/ or files/lake/azure/ (or print them with --object-store s3, gcs or
+# azure) into sql/, set MAPLE_LAKE_DATA_PATH below, and drop the volume and storage.yaml's claim.
+# Print them again after each upgrade of the proxy. Moving is idempotent: a run that is interrupted or
+# repeated adds nothing twice.
 # Each job ends by writing its status (time, rows moved, the lake's size) into maple_lake.status,
 # which the setup page's Data tab reads.
 apiVersion: batch/v1
@@ -32,6 +34,8 @@ spec:
           labels: {app.kubernetes.io/name: maple-lake}
         spec:
           restartPolicy: Never
+          # The lake's own identity (serviceaccount.yaml): only it gets the object storage role.
+          serviceAccountName: maple-lake
           automountServiceAccountToken: false
           securityContext:
             runAsNonRoot: true
@@ -39,20 +43,43 @@ spec:
             runAsGroup: 65532
             fsGroup: 65532
             seccompProfile: {type: RuntimeDefault}
+          initContainers:
+            # The extensions, into /ext: no Secret here (add an HTTPS_PROXY if your cluster needs one).
+            - name: extensions
+              image: duckdb/duckdb:1.5.6@sha256:6f42e04517e2445b525d105dcfd12ef774c30d29f7e124c72daaf655fcffc0bb
+              command: ["duckdb", "-bail", "-c", ".read /sql/install.sql"]
+              env:
+                - name: HOME
+                  value: /work
+              resources:
+                requests: {cpu: 50m, memory: 128Mi}
+                limits: {memory: 512Mi}
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: {drop: [ALL]}
+              volumeMounts:
+                - {name: sql, mountPath: /sql, readOnly: true}
+                - {name: ext, mountPath: /ext}
+                - {name: work, mountPath: /work}
           containers:
             - name: duckdb
-              image: duckdb/duckdb:1.5.6
+              image: duckdb/duckdb:1.5.6@sha256:6f42e04517e2445b525d105dcfd12ef774c30d29f7e124c72daaf655fcffc0bb
               command: ["duckdb", "-bail", "-c", ".read /sql/move.sql"]
               env:
                 - name: HOME
                   value: /work
                 - name: MAPLE_POSTGRES_DSN
                   valueFrom: {secretKeyRef: {name: maple-lake, key: postgres_dsn}}
-                # Where the lake's data files go: a folder on the volume below, or s3://bucket/prefix.
+                # Where the lake's data files go: a folder on the volume below, or (with the matching
+                # SQL) s3://bucket/prefix/, gs://bucket/prefix/ or az://container/prefix/.
                 - name: MAPLE_LAKE_DATA_PATH
                   value: /lake/data
-                # For S3: credentials from the Secret, or none at all with workload identity (IRSA on
-                # EKS, Workload Identity on GKE): DuckDB's credential chain finds them.
+                # Azure: the storage account's name.
+                # - {name: AZURE_STORAGE_ACCOUNT, value: REPLACE-ME}
+                # For S3: credentials from the Secret, or none at all with workload identity on the
+                # maple-lake service account: DuckDB's credential chain finds them. For Google Cloud
+                # Storage, an HMAC key in the same two variables.
                 # - name: AWS_ACCESS_KEY_ID
                 #   valueFrom: {secretKeyRef: {name: maple-lake, key: aws_access_key_id}}
                 # - name: AWS_SECRET_ACCESS_KEY
@@ -67,11 +94,14 @@ spec:
                 capabilities: {drop: [ALL]}
               volumeMounts:
                 - {name: sql, mountPath: /sql, readOnly: true}
+                - {name: ext, mountPath: /ext, readOnly: true}
                 - {name: lake, mountPath: /lake}
                 - {name: work, mountPath: /work}
           volumes:
             - name: sql
               configMap: {name: maple-lake-sql}
+            - name: ext
+              emptyDir: {sizeLimit: 512Mi}
             - name: lake
               persistentVolumeClaim: {claimName: maple-lake}
             - name: work
@@ -97,6 +127,8 @@ spec:
           labels: {app.kubernetes.io/name: maple-lake}
         spec:
           restartPolicy: Never
+          # The lake's own identity (serviceaccount.yaml): only it gets the object storage role.
+          serviceAccountName: maple-lake
           automountServiceAccountToken: false
           securityContext:
             runAsNonRoot: true
@@ -104,20 +136,43 @@ spec:
             runAsGroup: 65532
             fsGroup: 65532
             seccompProfile: {type: RuntimeDefault}
+          initContainers:
+            # The extensions, into /ext: no Secret here (add an HTTPS_PROXY if your cluster needs one).
+            - name: extensions
+              image: duckdb/duckdb:1.5.6@sha256:6f42e04517e2445b525d105dcfd12ef774c30d29f7e124c72daaf655fcffc0bb
+              command: ["duckdb", "-bail", "-c", ".read /sql/install.sql"]
+              env:
+                - name: HOME
+                  value: /work
+              resources:
+                requests: {cpu: 50m, memory: 128Mi}
+                limits: {memory: 512Mi}
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: {drop: [ALL]}
+              volumeMounts:
+                - {name: sql, mountPath: /sql, readOnly: true}
+                - {name: ext, mountPath: /ext}
+                - {name: work, mountPath: /work}
           containers:
             - name: duckdb
-              image: duckdb/duckdb:1.5.6
+              image: duckdb/duckdb:1.5.6@sha256:6f42e04517e2445b525d105dcfd12ef774c30d29f7e124c72daaf655fcffc0bb
               command: ["duckdb", "-bail", "-c", ".read /sql/maintain.sql"]
               env:
                 - name: HOME
                   value: /work
                 - name: MAPLE_POSTGRES_DSN
                   valueFrom: {secretKeyRef: {name: maple-lake, key: postgres_dsn}}
-                # Where the lake's data files go: a folder on the volume below, or s3://bucket/prefix.
+                # Where the lake's data files go: a folder on the volume below, or (with the matching
+                # SQL) s3://bucket/prefix/, gs://bucket/prefix/ or az://container/prefix/.
                 - name: MAPLE_LAKE_DATA_PATH
                   value: /lake/data
-                # For S3: credentials from the Secret, or none at all with workload identity (IRSA on
-                # EKS, Workload Identity on GKE): DuckDB's credential chain finds them.
+                # Azure: the storage account's name.
+                # - {name: AZURE_STORAGE_ACCOUNT, value: REPLACE-ME}
+                # For S3: credentials from the Secret, or none at all with workload identity on the
+                # maple-lake service account: DuckDB's credential chain finds them. For Google Cloud
+                # Storage, an HMAC key in the same two variables.
                 # - name: AWS_ACCESS_KEY_ID
                 #   valueFrom: {secretKeyRef: {name: maple-lake, key: aws_access_key_id}}
                 # - name: AWS_SECRET_ACCESS_KEY
@@ -132,11 +187,14 @@ spec:
                 capabilities: {drop: [ALL]}
               volumeMounts:
                 - {name: sql, mountPath: /sql, readOnly: true}
+                - {name: ext, mountPath: /ext, readOnly: true}
                 - {name: lake, mountPath: /lake}
                 - {name: work, mountPath: /work}
           volumes:
             - name: sql
               configMap: {name: maple-lake-sql}
+            - name: ext
+              emptyDir: {sizeLimit: 512Mi}
             - name: lake
               persistentVolumeClaim: {claimName: maple-lake}
             - name: work

@@ -66,14 +66,14 @@ services:
     volumes: ["./config.yaml:/etc/maple/config.yaml:ro", "proxy-3-data:/data"]
 
   lb:
-    image: caddy:2
+    image: caddy:2@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
     restart: unless-stopped
     ports: ["127.0.0.1:8080:8080", "127.0.0.1:8081:8081"]
     volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro"]
     depends_on: [proxy-1, proxy-2, proxy-3]
 
   redis:
-    image: redis:7
+    image: redis:7@sha256:19f8c410eb398a34e767a57c9fd37cb9fb6e8c7b34439db8e8b856d861c10669
     restart: unless-stopped
     secrets: [redis_password]
     # appendonly yes + appendfsync everysec: at most about a second of writes lost on a crash.

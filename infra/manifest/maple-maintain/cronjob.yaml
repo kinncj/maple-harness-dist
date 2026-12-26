@@ -1,0 +1,53 @@
+# Runs `maple-proxy storage maintain` once a day with the schema owner's connection string only,
+# never the proxy's other secrets. A run changes nothing when the months are there. Here it takes
+# the DSN the replicas use (the sample's role owns the tables); with the two roles of
+# sql/maple-roles.sql, point it at a Secret of its own holding maple_migrator's connection string.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: maple-maintain
+spec:
+  schedule: "23 3 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 600
+      template:
+        metadata:
+          labels: {app.kubernetes.io/name: maple-maintain}
+        spec:
+          restartPolicy: Never
+          serviceAccountName: maple-maintain
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            fsGroup: 65532
+            seccompProfile: {type: RuntimeDefault}
+          containers:
+            - name: maintain
+              image: maple-proxy
+              args: ["storage", "maintain"]
+              env:
+                - {name: MAPLE_STORAGE_MODE, value: central}
+                - name: MAPLE_POSTGRES_MIGRATE_DSN
+                  valueFrom: {secretKeyRef: {name: maple-proxy, key: storage.postgres_dsn}}
+              resources:
+                requests: {cpu: 50m, memory: 128Mi}
+                limits: {memory: 256Mi}
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: {drop: [ALL]}
+              volumeMounts:
+                - {name: data, mountPath: /data}
+                - {name: tmp, mountPath: /tmp}
+          volumes:
+            - name: data
+              emptyDir: {sizeLimit: 64Mi}
+            - name: tmp
+              emptyDir: {medium: Memory, sizeLimit: 16Mi}

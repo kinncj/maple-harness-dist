@@ -56,7 +56,7 @@ services:
     stop_grace_period: 10m
 
   postgres:
-    image: postgres:17
+    image: postgres:17@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
     restart: unless-stopped
     environment:
       POSTGRES_USER: maple
@@ -70,7 +70,7 @@ services:
       retries: 20
 
   redis:
-    image: redis:7
+    image: redis:7@sha256:19f8c410eb398a34e767a57c9fd37cb9fb6e8c7b34439db8e8b856d861c10669
     restart: unless-stopped
     secrets: [redis_password]
     # The password goes into a config file in memory, never onto the command line (where a process

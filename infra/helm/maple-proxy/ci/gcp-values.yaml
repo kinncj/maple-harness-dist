@@ -1,0 +1,26 @@
+# Cloud SQL and Memorystore signed in with GKE Workload Identity, a Redis Cluster, the migration Job
+# with its own role, the lake in Cloud Storage, and the pin of the last key change.
+mode: central
+replicaCount: 3
+existingSecret: maple-proxy
+serviceAccount:
+  annotations: {iam.gke.io/gcp-service-account: "maple-proxy@REPLACE-ME.iam.gserviceaccount.com"}
+storage:
+  postgresAuth: gcp-iam
+  redisAuth: gcp-iam
+  redisMode: cluster
+  redisTLS: {existingSecret: maple-redis-tls}
+  pin: "0123456789abcdef0123456789abcdef"
+migrations:
+  job:
+    enabled: true
+    existingSecret: maple-migrate
+    runtimeRole: maple_runtime
+    serviceAccount:
+      annotations: {iam.gke.io/gcp-service-account: "maple-migrate@REPLACE-ME.iam.gserviceaccount.com"}
+lake:
+  enabled: true
+  existingSecret: maple-lake
+  dataPath: gs://REPLACE-ME-bucket/maple/
+  serviceAccount:
+    annotations: {iam.gke.io/gcp-service-account: "maple-lake@REPLACE-ME.iam.gserviceaccount.com"}

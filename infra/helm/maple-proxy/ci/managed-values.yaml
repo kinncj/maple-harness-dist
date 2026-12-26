@@ -1,0 +1,30 @@
+# Managed databases: your own PostgreSQL and Redis signed in with workload identity, the schema migrated
+# by the migration Job with its own role, and the lake in object storage under its own identity.
+mode: central
+replicaCount: 3
+existingSecret: maple-proxy
+serviceAccount:
+  annotations: {eks.amazonaws.com/role-arn: "arn:aws:iam::111122223333:role/REPLACE-ME-proxy"}
+storage:
+  postgresAuth: aws-iam
+  redisAuth: aws-iam
+  awsRegion: us-east-1
+  redisIAMCache: maple-cache
+  redisMode: cluster
+  postgresPooler: transaction
+  postgresReadReplica: true
+  redisTLS: {existingSecret: maple-redis-tls, clientCertificate: true}
+migrations:
+  job:
+    enabled: true
+    existingSecret: maple-migrate
+    serviceAccount:
+      annotations: {eks.amazonaws.com/role-arn: "arn:aws:iam::111122223333:role/REPLACE-ME-migrate"}
+lake:
+  enabled: true
+  existingSecret: maple-lake
+  dataPath: s3://REPLACE-ME-bucket/maple/
+  serviceAccount:
+    annotations: {eks.amazonaws.com/role-arn: "arn:aws:iam::111122223333:role/REPLACE-ME-lake"}
+  extraEnv:
+    - {name: AWS_REGION, value: us-east-1}

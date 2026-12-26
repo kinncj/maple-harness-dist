@@ -1,0 +1,22 @@
+# Azure Database for PostgreSQL and Azure Cache for Redis signed in with Entra workload identity, the
+# migration Job, and the lake in Azure Blob Storage.
+mode: central
+replicaCount: 3
+existingSecret: maple-proxy
+podLabels: {azure.workload.identity/use: "true"}
+serviceAccount:
+  annotations: {azure.workload.identity/client-id: "00000000-0000-0000-0000-000000000000"}
+storage:
+  postgresAuth: azure-entra
+  redisAuth: azure-entra
+  azureClientId: "00000000-0000-0000-0000-000000000000"
+migrations:
+  job:
+    enabled: true
+    existingSecret: maple-migrate
+lake:
+  enabled: true
+  existingSecret: maple-lake
+  dataPath: az://REPLACE-ME-container/maple/
+  azureStorageAccount: REPLACEME
+  podLabels: {azure.workload.identity/use: "true"}

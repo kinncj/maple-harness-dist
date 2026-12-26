@@ -105,6 +105,9 @@ spec:
             {{- end }}
             - {name: MAPLE_REDIS_URL, value: "${secret:storage/redis_url}"}
             - {name: MAPLE_STORAGE_KEY, value: "${secret:storage/key}"}
+            {{- with include "maple.storageEnv" . | trim }}
+            {{- . | nindent 12 }}
+            {{- end }}
             {{- end }}
             {{- with .Values.extraEnv }}
             {{- toYaml . | nindent 12 }}
@@ -114,6 +117,9 @@ spec:
             - {name: models, mountPath: /models}
             - {name: tmp, mountPath: /tmp}
             - {name: secrets, mountPath: /run/secrets/maple, readOnly: true}
+            {{- if and $central .Values.storage.redisTLS.existingSecret }}
+            - {name: redis-tls, mountPath: /run/secrets/redis-tls, readOnly: true}
+            {{- end }}
             {{- if and $redis (eq $source "file") }}
             - {name: config, mountPath: /data/config.yaml, subPath: config.yaml, readOnly: true}
             {{- else if $central }}
@@ -165,6 +171,10 @@ spec:
           emptyDir: {medium: Memory, sizeLimit: 64Mi}
         - name: secrets
           secret: {secretName: {{ .Values.existingSecret | quote }}}
+        {{- if and $central .Values.storage.redisTLS.existingSecret }}
+        - name: redis-tls
+          secret: {secretName: {{ .Values.storage.redisTLS.existingSecret | quote }}}
+        {{- end }}
         {{- if $central }}
         - name: config
           configMap: {name: {{ $fullname }}}

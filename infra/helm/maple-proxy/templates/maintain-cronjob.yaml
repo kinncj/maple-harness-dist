@@ -1,0 +1,83 @@
+{{- if and (include "maple.migrateJob" .) .Values.migrations.maintain.enabled }}
+{{- $m := .Values.migrations.maintain -}}
+{{- if ne (len (splitList " " (trim $m.schedule))) 5 -}}
+{{- fail (printf "migrations.maintain.schedule must be a cron line of five fields, such as \"23 3 * * *\", not %q" $m.schedule) -}}
+{{- end -}}
+{{- if $m.serviceAccount.create }}
+# The maintenance CronJob's identity: its own, with the migration Job's workload identity unless set.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ include "maple.maintainServiceAccountName" . }}
+  labels:
+    {{- include "maple.componentLabels" (dict "ctx" . "component" "maintain") | nindent 4 }}
+  {{- with (default .Values.migrations.job.serviceAccount.annotations $m.serviceAccount.annotations) }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+automountServiceAccountToken: false
+---
+{{- end }}
+# Makes the coming months of the analytics tables (storage maintain) with the schema owner's role, as
+# the migration Job does at each upgrade: the replicas (storage.migrations: external) cannot. One run
+# at a time; a run changes nothing when the months are there.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ printf "%s-maintain" (include "maple.fullname" .) }}
+  labels:
+    {{- include "maple.componentLabels" (dict "ctx" . "component" "maintain") | nindent 4 }}
+spec:
+  schedule: {{ $m.schedule | quote }}
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: {{ $m.backoffLimit }}
+      activeDeadlineSeconds: {{ $m.activeDeadlineSeconds }}
+      template:
+        metadata:
+          labels:
+            {{- include "maple.componentLabels" (dict "ctx" . "component" "maintain") | nindent 12 }}
+            {{- with .Values.podLabels }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+        spec:
+          restartPolicy: Never
+          serviceAccountName: {{ include "maple.maintainServiceAccountName" . }}
+          automountServiceAccountToken: false
+          {{- with .Values.imagePullSecrets }}
+          imagePullSecrets:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          securityContext:
+            {{- toYaml .Values.podSecurityContext | nindent 12 }}
+          containers:
+            - name: maintain
+              image: {{ include "maple.image" . }}
+              imagePullPolicy: {{ .Values.image.pullPolicy }}
+              args: ["storage", "maintain"]
+              env:
+                {{- include "maple.migrateEnv" . | nindent 16 }}
+              resources:
+                {{- toYaml $m.resources | nindent 16 }}
+              securityContext:
+                {{- toYaml .Values.securityContext | nindent 16 }}
+              volumeMounts:
+                - {name: data, mountPath: /data}
+                - {name: tmp, mountPath: /tmp}
+          volumes:
+            - name: data
+              emptyDir: {sizeLimit: 64Mi}
+            - name: tmp
+              emptyDir: {medium: Memory, sizeLimit: 16Mi}
+          {{- with .Values.nodeSelector }}
+          nodeSelector:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.tolerations }}
+          tolerations:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+{{- end }}

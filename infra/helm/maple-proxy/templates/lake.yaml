@@ -1,9 +1,12 @@
 {{- if .Values.lake.enabled }}
 {{- $name := printf "%s-lake" (include "maple.fullname" .) -}}
 {{- $root := . -}}
+{{- $store := include "maple.lakeStore" . -}}
+{{- $local := eq $store "local" -}}
 # Usage history for analysis in a DuckLake: the catalog in its own schema of the same PostgreSQL, the
-# data files on a volume (or S3). PostgreSQL stays the live database; the lake keeps everything.
-# The SQL is what `maple-proxy usage lake --emit-sql move|maintain` writes for this release.
+# data files on a volume or in object storage (S3, Google Cloud Storage, Azure). PostgreSQL stays the
+# live database; the lake keeps everything. The SQL is what `maple-proxy usage lake --emit-sql
+# install|move|maintain` writes for this release, for where lake.dataPath is ({{ $store }}).
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -11,12 +14,29 @@ metadata:
   labels:
     {{- include "maple.labels" . | nindent 4 }}
 data:
+  install.sql: |
+    {{- .Files.Get (printf "files/lake/%s/install.sql" $store) | nindent 4 }}
   move.sql: |
-    {{- .Files.Get "files/lake/move.sql" | nindent 4 }}
+    {{- .Files.Get (printf "files/lake/%s/move.sql" $store) | nindent 4 }}
   maintain.sql: |
-    {{- .Files.Get "files/lake/maintain.sql" | nindent 4 }}
+    {{- .Files.Get (printf "files/lake/%s/maintain.sql" $store) | nindent 4 }}
 ---
-{{- if not (hasPrefix "s3://" .Values.lake.dataPath) }}
+{{- if .Values.lake.serviceAccount.create }}
+# The lake jobs' own identity, apart from the proxy's: give it (and only it) the object storage role.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ include "maple.lakeServiceAccountName" . }}
+  labels:
+    {{- include "maple.componentLabels" (dict "ctx" . "component" "lake") | nindent 4 }}
+  {{- with .Values.lake.serviceAccount.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+automountServiceAccountToken: false
+---
+{{- end }}
+{{- if $local }}
 # The lake's data files, when they are kept on a volume rather than S3.
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -54,8 +74,12 @@ spec:
         metadata:
           labels:
             {{- include "maple.componentLabels" (dict "ctx" $root "component" "lake") | nindent 12 }}
+            {{- with $root.Values.lake.podLabels }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
         spec:
           restartPolicy: Never
+          serviceAccountName: {{ include "maple.lakeServiceAccountName" $root }}
           automountServiceAccountToken: false
           securityContext:
             runAsNonRoot: true
@@ -63,6 +87,27 @@ spec:
             runAsGroup: 65532
             fsGroup: 65532
             seccompProfile: {type: RuntimeDefault}
+          initContainers:
+            # Installs the pinned DuckDB release's extensions (signature-checked by DuckDB) into /ext,
+            # with nothing of the lake's Secret in its environment; the job then only loads them.
+            - name: extensions
+              image: {{ $root.Values.lake.image }}
+              command: ["duckdb", "-bail", "-c", ".read /sql/install.sql"]
+              env:
+                - {name: HOME, value: /work}
+                {{- with $root.Values.lake.installEnv }}
+                {{- toYaml . | nindent 16 }}
+                {{- end }}
+              resources:
+                {{- toYaml $root.Values.lake.installResources | nindent 16 }}
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: {drop: [ALL]}
+              volumeMounts:
+                - {name: sql, mountPath: /sql, readOnly: true}
+                - {name: ext, mountPath: /ext}
+                - {name: work, mountPath: /work}
           containers:
             - name: duckdb
               image: {{ $root.Values.lake.image }}
@@ -72,6 +117,9 @@ spec:
                 - name: MAPLE_POSTGRES_DSN
                   valueFrom: {secretKeyRef: {name: {{ $root.Values.lake.existingSecret | quote }}, key: postgres_dsn}}
                 - {name: MAPLE_LAKE_DATA_PATH, value: {{ $root.Values.lake.dataPath | quote }}}
+                {{- if eq $store "azure" }}
+                - {name: AZURE_STORAGE_ACCOUNT, value: {{ $root.Values.lake.azureStorageAccount | quote }}}
+                {{- end }}
                 {{- with $root.Values.lake.extraEnv }}
                 {{- toYaml . | nindent 16 }}
                 {{- end }}
@@ -83,14 +131,17 @@ spec:
                 capabilities: {drop: [ALL]}
               volumeMounts:
                 - {name: sql, mountPath: /sql, readOnly: true}
-                {{- if not (hasPrefix "s3://" $root.Values.lake.dataPath) }}
+                - {name: ext, mountPath: /ext, readOnly: true}
+                {{- if $local }}
                 - {name: lake, mountPath: /lake}
                 {{- end }}
                 - {name: work, mountPath: /work}
           volumes:
             - name: sql
               configMap: {name: {{ $name }}-sql}
-            {{- if not (hasPrefix "s3://" $root.Values.lake.dataPath) }}
+            - name: ext
+              emptyDir: {sizeLimit: 512Mi}
+            {{- if $local }}
             - name: lake
               persistentVolumeClaim: {claimName: {{ $name }}}
             {{- end }}

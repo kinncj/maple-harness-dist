@@ -1,0 +1,8 @@
+# storage maintain once a day: makes the coming months of the usage, events, audit and prompt tables
+# in PostgreSQL. Needed with storage.migrations: external (the replicas' role cannot make them);
+# harmless otherwise. The image is the proxy's own (the overlay's images: entry pins it).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - serviceaccount.yaml
+  - cronjob.yaml
