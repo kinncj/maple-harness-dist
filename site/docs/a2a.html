@@ -79,7 +79,9 @@ with <code>subagent</code> when a subagent asks). Answer with a data part <code>
 model is told the answer came from another program. An approval waiting in the same task comes first.</li><li>When every route is out of a provider's limit, the task stays <strong>working</strong> and waits for the reset (within
 <code>harness.limits.max_reset_wait</code>; a longer wait fails the task with the date). Its status message says until when,
 in words and as data (<code>{"limitWait": {"until"}}</code>); a task that fails for a limit carries <code>{"limitReset": {"at",
-"basis", "provider", "reason"}}</code>. See <a href="limit-resets.html">When a provider's limit runs out</a>.</li><li>Cancelling a task stops it, also while it waits for an answer.</li><li>Each caller sees only its own tasks.</li><li>Bash runs inside the sandbox by default while the agent serves, as it does while a session is shared to a phone.</li></ul>
+"basis", "provider", "reason"}}</code>. See <a href="limit-resets.html">When a provider's limit runs out</a>.</li><li><strong>Progress.</strong> A caller reads how a task is going with <code>GetTask</code> (<code>tasks/get</code> in 0.3), or follows it with a stream
+or <code>SubscribeToTask</code>. Reading a task never touches the work, so there is no status question to send: a working
+task takes a message only while it waits for an answer (above).</li><li>Cancelling a task stops it, also while it waits for an answer.</li><li>Each caller sees only its own tasks.</li><li>Bash runs inside the sandbox by default while the agent serves, as it does while a session is shared to a phone.</li></ul>
 <h3 id="who-may-approve-what">Who may approve what <a class="anchor" href="#who-may-approve-what" aria-label="Link to this heading">#</a></h3>
 <p><strong>In plain words.</strong> The calling agent can always say no. Saying yes is yours, except for what you have already
 allowed in your rules, or what you trust a caller with by granting its token.</p>

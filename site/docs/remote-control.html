@@ -495,10 +495,19 @@ device, and neither was a real iPad's hardware keyboard.</p>
 <h3 id="steer-or-queue-from-the-phone">Steer or queue from the phone <a class="anchor" href="#steer-or-queue-from-the-phone" aria-label="Link to this heading">#</a></h3>
 <p>A message you send while the session works does what it would do typed in the terminal: a correction or an addition
 ("also handle the empty list") <strong>steers</strong> the work in progress, and a next task ("then update the changelog")
-<strong>queues</strong> for after it, and a question about the work ("how's it going?") is <strong>answered beside it</strong>, on your devices
-watching, without stopping or changing the work (a shared link's messages steer or queue). To decide yourself, pick <strong>Steer</strong> or <strong>Queue</strong> above the composer while the session works
-(<strong>Auto</strong> lets the words decide; the choice resets when the turn ends), use the keys above, or start the message
-with <code>/steer</code> or <code>/queue</code>. The page says briefly whether a message was steered in or queued. A steer shows as a note
+<strong>queues</strong> for after it, and a question about the work ("how's it going?", "status update", "update?", "where are
+we") is <strong>answered beside it</strong>, on your devices watching, without stopping or changing the work. "keep plowing" while
+it works is acknowledged and nothing is sent; "status update, and also add a test" answers the question and steers
+the rest. To decide yourself, pick <strong>Steer</strong> or <strong>Queue</strong> above the composer while the session works
+(<strong>Auto</strong> lets Maple decide: a light model reads what you meant, as in the terminal; the choice resets when the turn
+ends), use the keys above, or start the message
+with <code>/steer</code> or <code>/queue</code>. <strong>Steer</strong> steers everything except a short status question ("status update", "where are we?"), which is
+still answered beside the work (steering it would end the turn with the answer); to have the work itself stop and
+report, say "stop and give me a status".</p>
+<p>Someone you shared the session with can ask for a status update the same way: "status update", "where are we?" or
+"how's it going?" is answered beside the work, for everyone watching, from the work as it stands but without what it
+cost, which a shared link never shows. Their other messages steer or queue by their words, or by the <strong>Steer</strong> or
+<strong>Queue</strong> they picked. The page says briefly whether a message was steered in or queued. A steer shows as a note
 when it is taken, and as your message, marked <em>steered in</em>, once the model has it. Steering is covered in
 <a href="commands.html#modes-and-keys">Modes and keys</a>.</p>
 <figure>
@@ -506,7 +515,7 @@ when it is taken, and as your message, marked <em>steered in</em>, once the mode
 <figcaption>A message sent from the phone while the model worked, marked <em>steered in</em> once the model had it.</figcaption>
 </figure>
 <p>Technically, <code>POST /api/messages</code> takes an optional <code>mode</code> (<code>auto</code>, the default, <code>steer</code>, <code>queue</code> or <code>chat</code>: answer it
-beside the work, in a session running in a terminal) and answers
+beside the work) and answers
 <code>"steered": true</code> when the message went into the running turn (it then has no turn of its own). The same holds for a
 session started with <code>maple-harness serve</code> and for one shared from the terminal. A terminal attached with
 <code>maple-harness attach</code> still queues what is typed in it while a turn runs.</p>
