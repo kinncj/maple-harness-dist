@@ -28,9 +28,9 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/guides.html">Guides</a></li><li>Beyond one laptop</li><li aria-current="page">Share what your team learns</li></ol></div><div class="mset m-teams"><ol><li><a href="../docs/teams-and-hubs.html">Docs</a></li><li><a href="../docs/guides.html">Guides</a></li><li>Beyond one laptop</li><li aria-current="page">Share what your team learns</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Guides</span><span class="eb">Beyond one laptop</span><span class="rt" title="Estimated at about 220 words a minute">11 min read</span></p>
+<p class="eyebrow"><span class="eb">Guides</span><span class="eb">Beyond one laptop</span><span class="rt" title="Estimated at about 220 words a minute">14 min read</span></p>
 <h1 id="share-what-your-team-learns">Share what your team learns <a class="anchor" href="#share-what-your-team-learns" aria-label="Link to this heading">#</a></h1>
-<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#step-by-step">Step by step</a><ol><li><a href="#1-find-the-projects-id">1. Find the project's id</a></li><li><a href="#2-turn-it-on-at-the-hub">2. Turn it on at the hub</a></li><li><a href="#3-propose-a-note">3. Propose a note</a></li><li><a href="#4-approve-it-as-a-person">4. Approve it, as a person</a></li><li><a href="#5-read-the-teams-notes">5. Read the team's notes</a></li><li><a href="#6-dibs-across-the-team">6. Dibs across the team</a></li><li><a href="#7-look-after-it-at-the-hub">7. Look after it at the hub</a></li><li><a href="#8-in-ci-and-containers">8. In CI and containers</a></li><li><a href="#9-join-with-your-company-account">9. Join with your company account</a></li></ol></li><li><a href="#what-you-get">What you get</a></li><li><a href="#learn-more">Learn more</a></li></ol></details>
+<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#step-by-step">Step by step</a><ol><li><a href="#1-ask-the-hub-for-the-project">1. Ask the hub for the project</a></li><li><a href="#2-accept-it-at-the-hub">2. Accept it at the hub</a></li><li><a href="#3-propose-a-note">3. Propose a note</a></li><li><a href="#4-approve-it-as-a-person">4. Approve it, as a person</a></li><li><a href="#5-read-the-teams-notes">5. Read the team's notes</a></li><li><a href="#6-dibs-across-the-team">6. Dibs across the team</a></li><li><a href="#7-look-after-it-at-the-hub">7. Look after it at the hub</a></li><li><a href="#8-in-ci-and-containers">8. In CI and containers</a></li><li><a href="#9-join-with-your-company-account">9. Join with your company account</a></li></ol></li><li><a href="#what-you-get">What you get</a></li><li><a href="#learn-more">Learn more</a></li></ol></details>
 
 <p class="lede">On a team, the things one person works out about a project are worth the same to everyone: the build command that
 actually works, the test that needs a database, the release step everyone forgets. With team memory, a note one person
@@ -38,40 +38,78 @@ shares for a project reaches their teammates' sessions in that repository, with 
 on the hub, shares a first note, and reads it from a teammate's session.</p>
 <section class="panel panel-plain" aria-labelledby="in-plain-words"><p class="panel-tag" aria-hidden="true">The short version</p>
 <h2 id="in-plain-words">In plain words <a class="anchor" href="#in-plain-words" aria-label="Link to this heading">#</a></h2>
-<ul><li><strong>What you will do.</strong> The hub's admin turns on <strong>Team memory</strong> and adds the project. A developer proposes a note with
-<code>/memory share</code>, approves it on their own machine, and their teammates' sessions find it.</li><li><strong>Why you want it.</strong> Hard-won knowledge stops living in one person's head (or one person's laptop). A teammate's
+<ul><li><strong>What you will do.</strong> Sign your laptop in to the hub once with your company account. In the repository, ask the
+hub for team memory with one command; the hub's admin presses <strong>Accept</strong>. Then you propose a note with
+<code>/memory share</code>, approve it on your own machine, and your teammates' sessions find it. No ids to copy into a chat,
+no tokens to make by hand.</li><li><strong>Why you want it.</strong> Hard-won knowledge stops living in one person's head (or one person's laptop). A teammate's
 session already knows that a release build is <code>make release</code>, before anyone has to ask in the team chat.</li><li><strong>The safe default.</strong> A person always decides. A session can only propose a note; a person approves it at their own
 machine, on its setup page or at its terminal. When nobody is there to approve, the note simply stays personal. Your
 own notes never leave your machine, and a single developer sees none of this: team memory appears only once a hub
 serves it.</li></ul>
 <div class="callout c-tip" role="note"><p class="callout-t"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Which machine is which?</span></p><p>The <strong>hub</strong> is the shared proxy your team signs in to (see <a href="teams-and-hubs.html">Teams and hubs</a>). Each developer has
 their own proxy on their laptop, chained to the hub, and Maple Harness talks only to that one. Nothing in the
-harness needs setting: <code>memory.team</code> is <code>auto</code>.</p></div></section>
+harness needs setting: <code>memory.team</code> is <code>auto</code>.</p>
+<p><strong>The easy way in: your company account.</strong> A laptop whose proxy signs in to the hub with <strong>Sign in with your
+company account</strong> (on <strong>Hubs &amp; chaining</strong>, or <code>maple-proxy chain connect --sso</code>, see <a href="#9-join-with-your-company-account">step 9</a>)
+gets team memory as you, at once: reading notes, sharing, approving and claiming work all act as the signed-in
+person. Only your proxy signs in; Maple Harness never holds the hub's credentials.</p></div></section>
 <h2 id="step-by-step">Step by step <a class="anchor" href="#step-by-step" aria-label="Link to this heading">#</a></h2>
-<h3 id="1-find-the-projects-id">1. Find the project's id <a class="anchor" href="#1-find-the-projects-id" aria-label="Link to this heading">#</a></h3>
-<ol class="steps"><li><p>In the repository, a developer runs:</p>
+<h3 id="1-ask-the-hub-for-the-project">1. Ask the hub for the project <a class="anchor" href="#1-ask-the-hub-for-the-project" aria-label="Link to this heading">#</a></h3>
+<p><strong>In plain words:</strong> every repository has a team memory id. Instead of copying it to the admin, you ask the hub for
+the project from the repository itself, and the request lands on the admin's screen with your name on it.</p>
+<ol class="steps"><li><p>In the repository, a developer can see the id with:</p>
 <div class="codeblock"><span class="lang">Shell</span><pre><code class="language-bash"><span class="t-k">maple-harness</span> memory project</code></pre></div>
 <figure>
 <img class="shot shot-light" src="../img/docs/memory-project-light.webp" alt="At a demo@demo prompt in acme-api: maple-harness memory project. Team memory project id: p_49b2a92…; from the origin remote (github.com/acme-demo-shop/acme-api): every clone of it has the same id; your hub&#x27;s admin adds this id on the setup page (Remembear, Team memory)" width="1000" height="90" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/memory-project-dark.webp" alt="At a demo@demo prompt in acme-api: maple-harness memory project. Team memory project id: p_49b2a92…; from the origin remote (github.com/acme-demo-shop/acme-api): every clone of it has the same id; your hub&#x27;s admin adds this id on the setup page (Remembear, Team memory)" width="1000" height="90" loading="lazy" decoding="async">
 <figcaption>One id for every clone of the same repository. A demo setup.</figcaption>
 </figure></li><li><p>The id comes from the repository's origin remote, so every clone has the same one. A repository without a remote,
 or cloned from another address than the team's, gets its id from <code>memory.project_ids</code> in your own config
-(<code>folder: id</code>). <code>/memory project</code> in a session says the same.</p></li><li><p>Send the id to the hub's admin.</p></li></ol>
-<h3 id="2-turn-it-on-at-the-hub">2. Turn it on at the hub <a class="anchor" href="#2-turn-it-on-at-the-hub" aria-label="Link to this heading">#</a></h3>
-<ol class="steps"><li><p>On the hub's machine, the admin opens the setup page and picks <strong>Remembear</strong> under <strong>Harness</strong>. The <strong>Team memory</strong>
-card shows on a proxy with people or teams.</p></li><li><p>Tick <strong>Team memory on</strong> (<code>memory_hub.enabled</code>).</p></li><li><p>Under <strong>Projects</strong>, give the project a label you choose (say <code>acme-api</code>) and the id, then <strong>Add project</strong>.</p></li><li><p>Say who may read its notes and who may write them, by team or by person (<code>*</code> for anyone signed in to the hub), then
-<strong>Save the projects</strong>. Writers read too. A person is named by their id on the hub; for someone who signs in with
-their company account that is usually their email, such as <code>alex@example.org</code>.</p></li><li><p>The proxies chained below the hub need nothing: they pass team memory on as they pass on model requests, with who
-is asking. <code>memory_hub.disabled: true</code> in the hub's <code>config.yaml</code> turns it off for every one of them.</p></li></ol>
+(<code>folder: id</code>). <code>/memory project</code> in a session says the same.</p></li><li><p>Ask the hub for the project, as you:</p>
+<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-bash"><span class="t-k">maple-harness</span> memory project <span class="t-f">--propose</span></code></pre></div>
+<p>It sends the folder's project id and a label to the hub as a request from you, with the repository's address
+(host and path only: never a user name, password or port) when the id was worked out from it, so the admin can
+see which repository you mean. The label is the repository's name unless you give one with <code>--label &lt;name&gt;</code>. In a session, <code>/memory project --propose</code> does the same. Nothing
+waits on you meanwhile: keep working.</p></li><li><p>See how your requests stand, and take one back:</p>
+<div class="tablewrap"><table class="ref"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code><span class="nw">maple-harness</span><wbr> <wbr>memory<wbr> <wbr>project<wbr> <wbr><span class="nw">--requests</span></code></td><td data-label="What it does">Lists your requests: waiting for the hub's admin (with the date it is dropped if nobody answers), accepted (with the label), declined (with the reason, if one was given), withdrawn or expired</td></tr><tr><td><code><span class="nw">maple-harness</span><wbr> <wbr>memory<wbr> <wbr>project<wbr> <wbr><span class="nw">--withdraw</span><wbr> <wbr>&lt;id&gt;</code></td><td data-label="What it does">Takes back a waiting request. Its id starts with <code>pr_</code></td></tr></tbody></table></div>
+<ul><li>If the hub already keeps team memory for the project, the answer says so and nothing is filed. You see its
+label if you're on its read or write list; if you're not, ask the admin to add you.</li><li>If team memory is not turned on at the hub yet, the request is filed anyway and waits for the admin, who can
+turn it on and accept it from the same card.</li><li>A request nobody answers is dropped after 30 days. You can have up to 10 waiting.</li></ul></li><li><p><strong>No terminal handy?</strong> On the hub's <strong>My access</strong> page (signed in through single sign-on), the <strong>Ask for team
+memory for a project</strong> card takes the id and a label: press <strong>Ask</strong>. Your requests are listed below it, each with
+<strong>Withdraw</strong>. Or send the id to the hub's admin the old way, and they add it by hand (step 2).</p></li></ol>
+<h3 id="2-accept-it-at-the-hub">2. Accept it at the hub <a class="anchor" href="#2-accept-it-at-the-hub" aria-label="Link to this heading">#</a></h3>
+<p><strong>In plain words:</strong> the admin sees who asked for which project, checks who may read and write, and presses
+<strong>Accept</strong>. That's the whole step.</p>
+<ol class="steps"><li><p>The admin opens the hub's setup page and picks <strong>Remembear</strong> under <strong>Harness</strong>: on the hub's machine, or anywhere
+through single sign-on. The <strong>Team memory</strong> card shows on a proxy with people or teams.</p></li><li><p>Under <strong>Asked for team memory (N)</strong>, each request shows its label and project id, who asked and their team, when,
+and the date it is dropped if nobody answers. It also shows the repository, checked against the id, when the
+developer's machine named it. The label is the developer's own word, so look at the repository before you accept.
+If none is shown, ask them which repository it is.</p></li><li><p><strong>Accept</strong> comes with the label and the access already filled in: read for the asker's team, write for the
+asker. Change any of them first if you like (<code>*</code> is anyone signed in to the hub). Accepting adds the project to
+<code>memory_hub.projects</code> with the card's usual checks, and the audit log records who accepted it. <strong>Decline</strong> takes
+an optional reason, which the asker sees in <code>--requests</code>.</p></li><li><p><strong>Team memory not on yet?</strong> The requests still show, with a note and a <strong>Turn team memory on</strong> button. <strong>Accept</strong>
+waits until team memory is on. Turning it on adds no project: each one comes in only when you accept it.</p></li><li><p>An admin signed in through single sign-on can accept and decline too: it is a team setting, under
+<code>setup_page.sso.admins_change_settings</code> (on by default).</p></li></ol>
+<p><strong>Adding a project by hand</strong> works as before: tick <strong>Team memory on</strong> (<code>memory_hub.enabled</code>), then under
+<strong>Projects</strong> give the project a label you choose (say <code>acme-api</code>) and the id, <strong>Add project</strong>, say who may read its
+notes and who may write them, by team or by person, and <strong>Save the projects</strong>. Writers read too. A person is named by
+their id on the hub; for someone who signs in with their company account that is usually their email, such as
+<code>alex@example.org</code>.</p>
+<p>The proxies chained below the hub need nothing: they pass team memory on as they pass on model requests, with who
+is asking. <code>memory_hub.disabled: true</code> in the hub's <code>config.yaml</code> turns it off for every one of them.</p>
 <h3 id="3-propose-a-note">3. Propose a note <a class="anchor" href="#3-propose-a-note" aria-label="Link to this heading">#</a></h3>
-<ol class="steps"><li><p>Once: your sessions need a token tied to you, so your proxy knows whose proposal it is. If Maple Harness has none
-yet, make one on your own machine (it is shown once) and keep it in an environment variable or your keyring:</p>
+<ol class="steps"><li><p><strong>Signed in with your company account?</strong> Nothing to do: your proxy already knows it is you.</p>
+<p><strong>Joined with a chain token instead?</strong> Once, your sessions need a token tied to you, so your proxy knows whose
+proposal it is. If Maple Harness has none yet, make one on your own machine (it is shown once) and keep it in an
+environment variable or your keyring:</p>
 <div class="codeblock"><span class="lang">Shell</span><pre><code class="language-bash"><span class="t-k">maple-proxy</span> token add harness <span class="t-f">--person</span> alice</code></pre></div>
 <p>Then point Maple Harness at it:</p>
 <div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">harness:</span>
 <span class="t-k">  proxy:</span>
 <span class="t-k">    token:</span> ${env:MAPLE_PROXY_TOKEN}</code></pre></div>
-<p>Without one, <code>/memory share</code> says how to make it.</p></li><li><p>In a session in that repository, have Maple keep the note as usual, then propose it for the team:</p>
+<p>Without one, <code>/memory share</code> says how to make it. If the hub's answer is that it <em>cannot tell who you are</em>,
+your proxy reaches it with a chain token tied to no person: sign in with your company account on <strong>Hubs &amp;
+chaining</strong> (or <code>maple-proxy chain connect --sso &lt;the hub's sign-in address&gt;</code>), and team memory acts as you, with
+no restart.</p></li><li><p>In a session in that repository, have Maple keep the note as usual, then propose it for the team:</p>
 <div class="codeblock"><pre><code class="language-text">remember that a release build needs make release, not go build
 /memory share release-build</code></pre></div>
 <figure>
@@ -202,7 +240,8 @@ jobs:</span>
 model's commands never see a variable named like a secret. The job pushes the run's branch with the job's own git
 credentials, as any job does.</p>
 <h3 id="9-join-with-your-company-account">9. Join with your company account <a class="anchor" href="#9-join-with-your-company-account" aria-label="Link to this heading">#</a></h3>
-<p>A laptop joined to the hub with your company account gets the team's notes too, with no chain token to paste.</p>
+<p><strong>In plain words:</strong> this is the recommended way in. One sign-in, and your laptop's Maple uses the hub's models and
+its team memory as you. No chain token to paste, no person token to make.</p>
 <ol class="steps"><li><p>Sign your laptop's proxy in to the hub, in a terminal, with the hub's sign-in address:</p>
 <div class="codeblock"><pre><code class="language-text">maple-proxy chain connect --sso https://sso.acme.example:12464</code></pre></div>
 <p>Open the link it prints, sign in, and enter the code. Or use the setup page: <strong>Hubs &amp; chaining</strong>, <strong>Sign in with
@@ -218,7 +257,12 @@ account</a>.</p>
 <img class="shot shot-light" src="../img/docs/tui-sso-team-notes-light.webp" alt="ben&#x27;s session on his laptop, after /memory team: Team notes for acme-api, as ben: release-build: Release builds use make release, shared by ben" width="1000" height="369" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/tui-sso-team-notes-dark.webp" alt="ben&#x27;s session on his laptop, after /memory team: Team notes for acme-api, as ben: release-build: Release builds use make release, shared by ben" width="1000" height="369" loading="lazy" decoding="async">
 <figcaption>The team's notes on the laptop that signed in with a company account. A demo setup with a scripted model.</figcaption>
 </figure></li><li><p>Sharing works as before. <code>/memory share &lt;name&gt;</code> makes a proposal, and nothing is shared until you approve it on
-your own laptop, at your terminal (<code>maple-harness memory approve</code>) or on its setup page.</p></li></ol>
+your own laptop, at your terminal (<code>maple-harness memory approve</code>) or on its setup page.</p></li><li><p>Check who team memory acts as: <code>maple-proxy chain status</code> prints a <strong>Team memory:</strong> line, such as</p>
+<div class="codeblock"><pre><code class="language-text">Team memory: Team memory acts as alex (alex@example.com), through your company sign-in at hub.</code></pre></div>
+<p>The <strong>Hubs &amp; chaining</strong> card shows the same line under the sign-in. With <code>--format json</code>, the <code>team_memory</code>
+object has <code>via</code> (<code>sign-in</code> or <code>chain</code>), <code>hub</code>, <code>person</code>, <code>email</code> and <code>note</code>.</p></li></ol>
+<p>A laptop first joined with a chain token and later signed in with the company account to the same hub switches
+team memory to the sign-in at once, with no restart.</p>
 <h2 id="what-you-get">What you get <a class="anchor" href="#what-you-get" aria-label="Link to this heading">#</a></h2>
 <ul><li>What one person learns about a project, in their teammates' sessions, with who shared it.</li><li>Sharing that is always a person's choice, made at their own machine, for exactly the words they read.</li><li>Work claimed once across the team, and handoffs that travel between people.</li></ul>
 <h2 id="learn-more">Learn more <a class="anchor" href="#learn-more" aria-label="Link to this heading">#</a></h2>
@@ -229,7 +273,7 @@ your own laptop, at your terminal (<code>maple-harness memory approve</code>) or
 <a href="../docs/license.html">Licence</a> · <a href="../index.html">Home</a> · <a href="https://github.com/kinncj/maple-harness-dist/releases" rel="noopener">Releases</a></p>
 <p class="sig">Made with <span role="img" aria-label="love">❤️</span> by Kinn Coelho Juliao in Ottawa, eh — fuelled by double-doubles, bud. <span role="img" aria-label="maple leaf">🍁</span></p></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#step-by-step">Step by step</a><ol><li><a href="#1-find-the-projects-id">1. Find the project's id</a></li><li><a href="#2-turn-it-on-at-the-hub">2. Turn it on at the hub</a></li><li><a href="#3-propose-a-note">3. Propose a note</a></li><li><a href="#4-approve-it-as-a-person">4. Approve it, as a person</a></li><li><a href="#5-read-the-teams-notes">5. Read the team's notes</a></li><li><a href="#6-dibs-across-the-team">6. Dibs across the team</a></li><li><a href="#7-look-after-it-at-the-hub">7. Look after it at the hub</a></li><li><a href="#8-in-ci-and-containers">8. In CI and containers</a></li><li><a href="#9-join-with-your-company-account">9. Join with your company account</a></li></ol></li><li><a href="#what-you-get">What you get</a></li><li><a href="#learn-more">Learn more</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#step-by-step">Step by step</a><ol><li><a href="#1-ask-the-hub-for-the-project">1. Ask the hub for the project</a></li><li><a href="#2-accept-it-at-the-hub">2. Accept it at the hub</a></li><li><a href="#3-propose-a-note">3. Propose a note</a></li><li><a href="#4-approve-it-as-a-person">4. Approve it, as a person</a></li><li><a href="#5-read-the-teams-notes">5. Read the team's notes</a></li><li><a href="#6-dibs-across-the-team">6. Dibs across the team</a></li><li><a href="#7-look-after-it-at-the-hub">7. Look after it at the hub</a></li><li><a href="#8-in-ci-and-containers">8. In CI and containers</a></li><li><a href="#9-join-with-your-company-account">9. Join with your company account</a></li></ol></li><li><a href="#what-you-get">What you get</a></li><li><a href="#learn-more">Learn more</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../docs/site.js?v=158a6821" defer></script>

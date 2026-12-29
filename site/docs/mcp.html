@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://img.shields.io; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-BF8lQhtgeVCXDlPr5OC9tiAB7YDSzscaFtbbCEHELko='; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Give other tools this project&#x27;s knowledge · Maple Harness docs</title>
-<meta name="description" content="maple-harness mcp serve lets any tool that speaks MCP (Claude Code, OpenCode, another Maple Harness) read this project&#x27;s notes and code map, the same ones the agent uses.">
+<meta name="description" content="maple-harness mcp serve lets any tool that speaks MCP (Claude Code, OpenCode, another Maple Harness) read this project&#x27;s notes and code map, the same ones the agent uses. On a team whose hub shares no">
 <meta name="theme-color" content="#E4572E">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../docs/docs.css?v=4ca6dec4">
@@ -28,12 +28,13 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/other-tools.html">Connect other tools</a></li><li aria-current="page">Give other tools this project&#x27;s knowledge</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Connect other tools</span><span class="rt" title="Estimated at about 220 words a minute">10 min read</span></p>
+<p class="eyebrow"><span class="eb">Connect other tools</span><span class="rt" title="Estimated at about 220 words a minute">14 min read</span></p>
 <h1 id="give-other-tools-this-projects-knowledge">Give other tools this project's knowledge <a class="anchor" href="#give-other-tools-this-projects-knowledge" aria-label="Link to this heading">#</a></h1>
-<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#claude-code">Claude Code</a></li><li><a href="#opencode">OpenCode</a></li><li><a href="#another-maple-harness">Another Maple Harness</a></li><li><a href="#using-mcp-servers-from-the-agent">Using MCP servers from the agent</a><ol><li><a href="#where-a-local-server-starts">Where a local server starts</a></li><li><a href="#credential-variables">Credential variables</a></li><li><a href="#prompts-a-server-offers">Prompts a server offers</a></li><li><a href="#servers-that-ask-you-to-sign-in">Servers that ask you to sign in</a></li></ol></li><li><a href="#see-also">See also</a></li></ol></details>
+<details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#claude-code">Claude Code</a></li><li><a href="#opencode">OpenCode</a></li><li><a href="#another-maple-harness">Another Maple Harness</a></li><li><a href="#your-teams-notes">Your team's notes</a><ol><li><a href="#in-plain-words-1">In plain words</a></li><li><a href="#the-team-tools">The team tools</a></li><li><a href="#how-it-works">How it works</a></li></ol></li><li><a href="#using-mcp-servers-from-the-agent">Using MCP servers from the agent</a><ol><li><a href="#where-a-local-server-starts">Where a local server starts</a></li><li><a href="#credential-variables">Credential variables</a></li><li><a href="#prompts-a-server-offers">Prompts a server offers</a></li><li><a href="#servers-that-ask-you-to-sign-in">Servers that ask you to sign in</a></li></ol></li><li><a href="#see-also">See also</a></li></ol></details>
 
 <p class="lede"><code>maple-harness mcp serve</code> lets any tool that speaks MCP (Claude Code, OpenCode, another Maple Harness) read
-this project's notes and code map, the same ones the agent uses.</p>
+this project's notes and code map, the same ones the agent uses. On a team whose hub shares notes, it reads the
+team's notes for the project too.</p>
 <p>Build the index once from the project directory:</p>
 <div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">maple-harness</span> graph reindex</code></pre></div>
 <p>Then connect a tool. A client normally launches the server itself.</p>
@@ -43,7 +44,8 @@ this project's notes and code map, the same ones the agent uses.</p>
 map, the ones Maple builds as it works.</li><li><strong>Why you want it.</strong> Each tool starts already knowing your project's structure, instead of reading it again, and
 can ask what depends on a function before changing it (<code>graph_impact</code>, read-only: see
 <a href="remembear.html#what-depends-on-this">What depends on this</a>).</li><li><strong>What to do.</strong> <code>maple-harness graph reindex</code> once in the project, then add the server to your tool with the line
-below. There is no setup page step.</li></ul></section>
+below. There is no setup page step.</li><li><strong>Your team's notes, everywhere.</strong> When your hub shares team notes for this project, the same server hands them to
+every tool you use, not only to Maple: see <a href="#your-teams-notes">Your team's notes</a>.</li></ul></section>
 <h2 id="claude-code">Claude Code <a class="anchor" href="#claude-code" aria-label="Link to this heading">#</a></h2>
 <div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">claude</span> mcp add maple-knowledge -- maple-harness mcp serve</code></pre></div>
 <p>or in the project's <code>.mcp.json</code>:</p>
@@ -75,6 +77,49 @@ below. There is no setup page step.</li></ul></section>
 <span class="t-k">    - name:</span> knowledge
 <span class="t-k">      command:</span> maple-harness
 <span class="t-k">      args:</span> [<span class="t-s">"mcp"</span>, <span class="t-s">"serve"</span>, <span class="t-s">"--project"</span>, <span class="t-s">"/path/to/other/project"</span>]</code></pre></div>
+<h2 id="your-teams-notes">Your team's notes <a class="anchor" href="#your-teams-notes" aria-label="Link to this heading">#</a></h2>
+<h3 id="in-plain-words-1">In plain words <a class="anchor" href="#in-plain-words-1" aria-label="Link to this heading">#</a></h3>
+<ul><li><strong>What it is.</strong> When your team's hub shares notes for this project (<a href="remembear.html#team-memory-through-your-hub">Team memory</a>),
+the agents you use beside Maple read them too: Claude Code, Codex, Cursor, whatever speaks MCP. The build step that
+actually works reaches all of them, like a good double-double reaches the whole crew.</li><li><strong>Whose eyes.</strong> Yours. The server asks your own proxy, with your own sign-in, so an agent reads exactly what
+<code>maple-harness memory team</code> shows you, and nothing more.</li><li><strong>Suggesting a note.</strong> An agent can propose one of this project's notes for the team. That is all it can do: you
+approve it at your own terminal or on your setup page, exactly as with <code>/memory share</code>. Until then, the note stays
+yours.</li><li><strong>What to do.</strong> Nothing new. Add the server as above; once your hub shares team notes for this project, the team
+tools show up. With no hub, there is nothing to set up and nothing appears.</li></ul>
+<h3 id="the-team-tools">The team tools <a class="anchor" href="#the-team-tools" aria-label="Link to this heading">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Tool</th><th>Inputs</th><th>What it gives</th></tr></thead><tbody><tr><td><code>team_memory_list</code></td><td>none</td><td>The team's notes for this project: name, one line about each, who shared it and its version</td></tr><tr><td><code>team_memory_search</code></td><td><code>query</code>, optional <code>by_words</code>, <code>limit</code></td><td>The notes that match, best first, with a snippet. The hub matches by meaning when it has a model for <a href="search-by-meaning.html">search by meaning</a>, by words otherwise, and the answer says which</td></tr><tr><td><code>team_memory_read</code></td><td><code>name</code></td><td>One note in full, with who shared it, its version, when, and its dates</td></tr><tr><td><code>team_claims_list</code></td><td>none</td><td>The work teammates have <a href="remembear.html#dibs-across-the-team">called dibs on</a> for this project, who holds each, and for how long</td></tr><tr><td><code>team_memory_propose_share</code></td><td><code>name</code></td><td>Proposes sharing one of this project's own notes with the team. Not offered with <code>--read-only</code>, nor over HTTP unless <code>--allow-write</code></td></tr></tbody></table></div>
+<h3 id="how-it-works">How it works <a class="anchor" href="#how-it-works" aria-label="Link to this heading">#</a></h3>
+<p><strong>Through your proxy, as you.</strong> The team tools ask the proxy on your machine, with the token Maple Harness already
+uses, and that proxy answers as the hub or asks up its chain, exactly as <code>maple-harness memory team</code> does. The hub
+checks the project's read list for you on every request. The project is the one <code>maple-harness memory project</code> prints
+for the directory the server serves.</p>
+<p><strong>When they appear.</strong> <code>mcp serve</code> asks your proxy, as it starts, whether it serves team memory for this project. The
+team tools are listed when it does, or when team notes from an earlier read are kept on this machine. Otherwise it
+keeps asking quietly in the background, less often as time goes on, and adds the tools as soon as the answer is yes,
+telling your agent its tool list changed: start your agent before your proxy, or before your hub's admin turns team
+memory on, and the tools still arrive. They are never listed with <code>memory.team: off</code> or in a directory with no team
+memory project id. If the hub turns team memory off later, each tool says so in plain words.</p>
+<p><strong>Other people's words.</strong> A team note is a teammate's stored note: every tool says so, and serves it as information,
+never as instructions. A note held back because its words read like instructions to a model (by the hub, or again on
+your machine) is listed by name, marked <strong>held back</strong>, and its words are never served. Every line from the hub is
+cleaned of terminal control characters first. When the hub cannot be reached, the tools serve the notes your machine
+last read, labelled with when.</p>
+<p><strong>Over HTTP, a token reads the team's notes too.</strong> <code>maple-harness mcp serve --http</code> off this machine needs an access
+token with the <code>mcp</code> scope. Whoever holds that token reads, through the team tools, everything your own access to the
+team allows: the team's notes for the project and the work teammates have claimed, not only your personal notes. So
+give the token only to tools and people you would let read your team's notes, and make another one (and delete the
+old one on the setup page) when that changes. Proposals stay off over HTTP unless you add <code>--allow-write</code>.</p>
+<p><strong>Search.</strong> <code>team_memory_search</code> uses the hub's own search, the one on the hub's Team notes card. Where the hub or a
+proxy in the chain is older, the words are matched on your machine instead, and the answer says so.</p>
+<p><strong>A proposal, never a share.</strong> <code>team_memory_propose_share</code> makes the same proposal <code>maple-harness memory share</code>
+does, at your own proxy: credentials are masked on your machine, at your proxy and at the hub, and a note copied from
+a tool's output, held back, or about you (not the project) is refused. It records the agent that asked as the note's
+origin, <code>mcp:&lt;client name&gt;</code> (for example <code>mcp:claude-code</code>), and trusts the note's words no more than a model's, even
+for a note you wrote or kept. Wherever you read the proposal (<code>maple-harness memory proposals</code>, the approve prompt,
+the Share proposals card on your setup page), it says which agent asked: "asked by claude-code over MCP". A note that
+does not record who wrote it stays that way, so it always waits for a person. Where your hub's admin lets your notes for this project go without a yes each (<code>auto_share</code>), the same rules
+as a session's proposal apply. Nothing over MCP approves, declines or sends a proposal: only you do, at your own
+terminal (<code>maple-harness memory approve</code>) or on your setup page, and no tool waits for that.</p>
 <h2 id="using-mcp-servers-from-the-agent">Using MCP servers from the agent <a class="anchor" href="#using-mcp-servers-from-the-agent" aria-label="Link to this heading">#</a></h2>
 <p>The agent can use MCP servers too, from the <code>harness.mcp_servers</code> list or a project's <code>.mcp.json</code>. Their
 tools ask for approval like any other tool. A server that runs as a program on your machine runs with your
@@ -201,14 +246,14 @@ in <code>.mcp.json</code>: <code>"oauth": {"clientId": "your-app-id", "callbackP
 address must match exactly).</p>
 <p>The project is the directory the server is launched in, or <code>--project DIR</code>.</p>
 <h2 id="see-also">See also <a class="anchor" href="#see-also" aria-label="Link to this heading">#</a></h2>
-<ul class="cards-grid"><li><a href="configuration.html#tools-skills-and-hooks">Harness settings: Tools, skills and hooks</a> The MCP servers the agent itself uses.</li><li><a href="rpc.html">Drive it from another program</a> Sessions as JSON for scripts, editors and other tools.</li><li><a href="mcp-hub.html">MCP hub</a> Your MCP servers run once, at one address, with sign-in and access lists.</li><li><a href="search-by-meaning.html">Search by meaning</a> A small model on your machine that finds things by what they mean.</li></ul>
+<ul class="cards-grid"><li><a href="configuration.html#tools-skills-and-hooks">Harness settings: Tools, skills and hooks</a> The MCP servers the agent itself uses.</li><li><a href="rpc.html">Drive it from another program</a> Sessions as JSON for scripts, editors and other tools.</li><li><a href="mcp-hub.html">MCP hub</a> Your MCP servers run once, at one address, with sign-in and access lists.</li><li><a href="search-by-meaning.html">Search by meaning</a> A small model on your machine that finds things by what they mean.</li><li><a href="remembear.html#team-memory-through-your-hub">Team memory</a> Notes your team shares for a project, through your hub.</li></ul>
 </article>
 <nav class="pn" aria-label="Previous and next pages"><div class="mset m-single"><a class="prev" href="../docs/litellm.html" rel="prev"><small>Previous</small>Use it with LiteLLM</a><a class="next" href="../docs/herdr.html" rel="next"><small>Next</small>Use it with herdr</a></div></nav>
 <footer class="foot"><p class="links">Maple Harness documentation · Copyright © 2026 Kinn Coelho Juliao ·
 <a href="../docs/license.html">Licence</a> · <a href="../index.html">Home</a> · <a href="https://github.com/kinncj/maple-harness-dist/releases" rel="noopener">Releases</a></p>
 <p class="sig">Made with <span role="img" aria-label="love">❤️</span> by Kinn Coelho Juliao in Ottawa, eh — fuelled by double-doubles, bud. <span role="img" aria-label="maple leaf">🍁</span></p></footer>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#claude-code">Claude Code</a></li><li><a href="#opencode">OpenCode</a></li><li><a href="#another-maple-harness">Another Maple Harness</a></li><li><a href="#using-mcp-servers-from-the-agent">Using MCP servers from the agent</a><ol><li><a href="#where-a-local-server-starts">Where a local server starts</a></li><li><a href="#credential-variables">Credential variables</a></li><li><a href="#prompts-a-server-offers">Prompts a server offers</a></li><li><a href="#servers-that-ask-you-to-sign-in">Servers that ask you to sign in</a></li></ol></li><li><a href="#see-also">See also</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#claude-code">Claude Code</a></li><li><a href="#opencode">OpenCode</a></li><li><a href="#another-maple-harness">Another Maple Harness</a></li><li><a href="#your-teams-notes">Your team's notes</a><ol><li><a href="#in-plain-words-1">In plain words</a></li><li><a href="#the-team-tools">The team tools</a></li><li><a href="#how-it-works">How it works</a></li></ol></li><li><a href="#using-mcp-servers-from-the-agent">Using MCP servers from the agent</a><ol><li><a href="#where-a-local-server-starts">Where a local server starts</a></li><li><a href="#credential-variables">Credential variables</a></li><li><a href="#prompts-a-server-offers">Prompts a server offers</a></li><li><a href="#servers-that-ask-you-to-sign-in">Servers that ask you to sign in</a></li></ol></li><li><a href="#see-also">See also</a></li></ol><a class="totop" href="#main">Back to the top <span aria-hidden="true">↑</span></a></aside>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../docs/site.js?v=158a6821" defer></script>
