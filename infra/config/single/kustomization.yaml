@@ -2,8 +2,8 @@
 # Settings are edited on the setup page (kubectl -n maple port-forward deploy/maple-proxy 11539)
 # and kept on the volume.
 #
-#   kustomize edit set image maple-proxy=docker.io/kinncj/maple-harness:proxy-4.1.1   # the release you run
-#   (an image you built yourself: kustomize edit set image maple-proxy=registry.example.com/you/maple-proxy:4.1.1)
+#   kustomize edit set image maple-proxy=docker.io/kinncj/maple-harness:proxy-4.1.2   # the release you run
+#   (an image you built yourself: kustomize edit set image maple-proxy=registry.example.com/you/maple-proxy:4.1.2)
 #   kubectl apply -k .
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
@@ -16,7 +16,7 @@ images:
   - name: maple-proxy
     # The published image; its tags are proxy- and the release without a v. Pin the release you run.
     newName: docker.io/kinncj/maple-harness
-    newTag: proxy-4.1.1
+    newTag: proxy-4.1.2
 patches:
   - target: {kind: Deployment, name: maple-proxy}
     patch: |-
