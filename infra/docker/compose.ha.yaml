@@ -10,12 +10,12 @@
 #   printf 'redis://:%s@redis:6379/0' "$(cat secrets/redis_password)" > secrets/redis_url
 #   printf 'postgres://maple:%s@postgres:5432/maple?sslmode=disable' "$(cat secrets/postgres_password)" > secrets/postgres_dsn
 #   chmod 644 secrets/*      # the proxy reads them as user 65532; the folder stays private
-#   echo MAPLE_VERSION=v4.0.37 > .env   # the release TAG, WITH its leading v: the build downloads it
+#   echo MAPLE_VERSION=v4.1.1 > .env   # the release TAG, WITH its leading v: the build downloads it
 #   docker compose -f compose.ha.yaml up -d --build
 #   # With Podman, build with a BuildKit pinned by digest (BUILDX_BUILDER; the Docker page has the line)
 #
 # MAPLE_VERSION in .env reaches every docker compose command (up, exec, run, ps, logs), not only
-# the one it is written in front of. (The published image's tags have no v: the quick starts take 4.0.37.)
+# the one it is written in front of. (The published image's tags have no v: the quick starts take 4.1.1.)
 #
 # Clients use http://127.0.0.1:8080/v1 (OpenAI) with the token after "laptop=".
 # compose.ha-shared.yaml is the same, starting from a config.yaml of yours: the recommended one.
@@ -23,7 +23,7 @@ x-proxy: &proxy
   build:
     context: .
     args:
-      MAPLE_VERSION: "${MAPLE_VERSION:?set MAPLE_VERSION to a release tag with its v, such as v4.0.37}"
+      MAPLE_VERSION: "${MAPLE_VERSION:?set MAPLE_VERSION to a release tag with its v, such as v4.1.1}"
   image: "maple-proxy:${MAPLE_VERSION}"
   restart: unless-stopped
   read_only: true

@@ -11,7 +11,7 @@
 #   printf 'redis://:%s@redis:6379/0' "$(cat secrets/redis_password)" > secrets/redis_url
 #   printf 'postgres://maple:%s@postgres:5432/maple?sslmode=disable' "$(cat secrets/postgres_password)" > secrets/postgres_dsn
 #   chmod 644 secrets/*      # the proxy reads them as user 65532; the folder stays private
-#   echo MAPLE_VERSION=4.0.37 > .env   # the release WITHOUT a leading v: the image's tag is proxy-4.0.37
+#   echo MAPLE_VERSION=4.1.1 > .env   # the release WITHOUT a leading v: the image's tag is proxy-4.1.1
 #   docker compose -f compose.quickstart-central.yaml up -d
 #
 # MAPLE_VERSION in .env reaches every docker compose command (up, run, ps, logs), not only the one it
@@ -28,7 +28,7 @@
 # key it cannot read; a proxy without it keeps its previous settings and says why in docker logs.
 services:
   maple-proxy:
-    image: "docker.io/kinncj/maple-harness:proxy-${MAPLE_VERSION:?set MAPLE_VERSION to a release without the v, such as 4.0.37}"
+    image: "docker.io/kinncj/maple-harness:proxy-${MAPLE_VERSION:?set MAPLE_VERSION to a release without the v, such as 4.1.1}"
     restart: unless-stopped
     read_only: true
     cap_drop: [ALL]

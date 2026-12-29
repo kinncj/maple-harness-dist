@@ -7,8 +7,8 @@
 # that the copy in PostgreSQL is the one that counts. Moving from config/ha (settings from the
 # ConfigMap): see the Kubernetes page of the documentation, "Move from the ConfigMap".
 #
-#   The image is config/ha's (docker.io/kinncj/maple-harness:proxy-4.0.37): pin the release you run there,
-#   or here with kustomize edit set image maple-proxy=docker.io/kinncj/maple-harness:proxy-4.0.37
+#   The image is config/ha's (docker.io/kinncj/maple-harness:proxy-4.1.1): pin the release you run there,
+#   or here with kustomize edit set image maple-proxy=docker.io/kinncj/maple-harness:proxy-4.1.1
 #   kubectl apply -k .
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
