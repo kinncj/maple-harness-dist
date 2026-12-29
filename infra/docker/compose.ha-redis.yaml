@@ -15,17 +15,25 @@
 #   openssl rand -hex 24 > secrets/redis_password
 #   printf 'redis://maple:%s@redis:6379/0' "$(cat secrets/redis_password)" > secrets/redis_url
 #   cp /path/to/your/config.yaml config.yaml     # the settings to start from
+#   # a provider key it refers to (${secret:provider/openai/api_key}) is a secret file too, mounted
+#   # in EVERY replica (the provider_openai lines below): a replica without it keeps its previous
+#   # settings, or does not start, and says why in its log
+#   # printf '%s' "$OPENAI_API_KEY" > secrets/provider.openai.api_key
 #   chmod 644 secrets/*      # the proxy reads them as user 65532; the folder stays private
-#   MAPLE_VERSION=v2.3.1 docker compose -f compose.ha-redis.yaml up -d --build
+#   echo MAPLE_VERSION=v4.0.37 > .env   # the release TAG, WITH its leading v: the build downloads it
+#   docker compose -f compose.ha-redis.yaml up -d --build
 #   # With Podman, build with a BuildKit pinned by digest (BUILDX_BUILDER; the Docker page has the line)
+#
+# MAPLE_VERSION in .env reaches every docker compose command (up, exec, run, ps, logs), not only
+# the one it is written in front of. (The published image's tags have no v: the quick starts take 4.0.37.)
 #
 # Clients use http://127.0.0.1:8080/v1 (OpenAI) with the token after "laptop=".
 x-proxy: &proxy
   build:
     context: .
     args:
-      MAPLE_VERSION: ${MAPLE_VERSION:?set MAPLE_VERSION to a release tag, such as v2.3.1}
-  image: maple-proxy:${MAPLE_VERSION}
+      MAPLE_VERSION: "${MAPLE_VERSION:?set MAPLE_VERSION to a release tag with its v, such as v4.0.37}"
+  image: "maple-proxy:${MAPLE_VERSION}"
   restart: unless-stopped
   read_only: true
   cap_drop: [ALL]
@@ -49,6 +57,9 @@ x-proxy: &proxy
       target: /run/secrets/maple/storage.key
     - source: redis_url
       target: /run/secrets/maple/storage.redis_url
+    # - source: provider_openai
+    #   target: /run/secrets/maple/provider.openai.api_key
+  # A stop waits up to 10 minutes for running requests, streams included (MAPLE_SHUTDOWN_GRACE).
   stop_grace_period: 10m
 
 services:
@@ -103,3 +114,4 @@ secrets:
   storage_key: {file: ./secrets/storage_key}
   redis_password: {file: ./secrets/redis_password}
   redis_url: {file: ./secrets/redis_url}
+  # provider_openai: {file: ./secrets/provider.openai.api_key}

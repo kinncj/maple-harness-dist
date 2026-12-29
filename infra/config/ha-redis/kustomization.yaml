@@ -15,7 +15,8 @@
 # once, at the very first start (MAPLE_SETTINGS_SEED), then edited on any replica's setup page.
 # Usage analytics over PostgreSQL and the lake need config/ha-shared.
 #
-#   kustomize edit set image maple-proxy=registry.example.com/you/maple-proxy:2.3.1
+#   kustomize edit set image maple-proxy=docker.io/kinncj/maple-harness:proxy-4.0.37   # the release you run
+#   (an image you built yourself: kustomize edit set image maple-proxy=registry.example.com/you/maple-proxy:4.0.37)
 #   kubectl apply -k .
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
@@ -27,8 +28,9 @@ resources:
   - statefulset.yaml
 images:
   - name: maple-proxy
-    newName: registry.example.com/REPLACE-ME/maple-proxy
-    newTag: REPLACE-ME
+    # The published image; its tags are proxy- and the release without a v. Pin the release you run.
+    newName: docker.io/kinncj/maple-harness
+    newTag: proxy-4.0.37
 patches:
   # The StatefulSet above takes the Deployment's place.
   - patch: |-

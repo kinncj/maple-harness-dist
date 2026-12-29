@@ -101,7 +101,10 @@ DECLARE
     'maple_prompt_purges',
     'maple_budget_applied',
     'maple_usage_days',
-    'maple_usage_days_since'
+    'maple_usage_days_since',
+    'maple_team_notes',
+    'maple_team_claims',
+    'maple_team_generations'
   ];
   -- The analytics schema's tables, but its audit log (below).
   analytics text[] := ARRAY[

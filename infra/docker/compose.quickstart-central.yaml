@@ -11,16 +11,24 @@
 #   printf 'redis://:%s@redis:6379/0' "$(cat secrets/redis_password)" > secrets/redis_url
 #   printf 'postgres://maple:%s@postgres:5432/maple?sslmode=disable' "$(cat secrets/postgres_password)" > secrets/postgres_dsn
 #   chmod 644 secrets/*      # the proxy reads them as user 65532; the folder stays private
-#   MAPLE_VERSION=3.0.0 docker compose -f compose.quickstart-central.yaml up -d
+#   echo MAPLE_VERSION=4.0.37 > .env   # the release WITHOUT a leading v: the image's tag is proxy-4.0.37
+#   docker compose -f compose.quickstart-central.yaml up -d
+#
+# MAPLE_VERSION in .env reaches every docker compose command (up, run, ps, logs), not only the one it
+# is written in front of.
 #
 # Clients use http://127.0.0.1:11535/v1 (OpenAI) or http://127.0.0.1:11537 (Anthropic) with the
-# token after "laptop=" (prefixed mh_). The settings are kept in PostgreSQL, starting from the
-# defaults; to replace them with a config.yaml of yours (--force: the defaults are already stored):
+# token after "laptop=" (prefixed mh_); MAPLE_OPENAI_PORT and MAPLE_ANTHROPIC_PORT (in .env) choose
+# other ports on this machine. The settings are kept in PostgreSQL, starting from the defaults; to
+# replace them with a config.yaml of yours (--force: the defaults are already stored):
 #   docker compose -f compose.quickstart-central.yaml run --rm -v "$PWD/config.yaml:/etc/maple/import.yaml:ro" \
 #     maple-proxy storage import-config --from /etc/maple/import.yaml --force
+# A provider key that config.yaml refers to (${secret:provider/openai/api_key}) must be mounted in the
+# proxy too, before the import: uncomment the provider_openai lines below. The import warns about a
+# key it cannot read; a proxy without it keeps its previous settings and says why in docker logs.
 services:
   maple-proxy:
-    image: docker.io/kinncj/maple-harness:proxy-${MAPLE_VERSION:?set MAPLE_VERSION to a release, such as 3.0.0}
+    image: "docker.io/kinncj/maple-harness:proxy-${MAPLE_VERSION:?set MAPLE_VERSION to a release without the v, such as 4.0.37}"
     restart: unless-stopped
     read_only: true
     cap_drop: [ALL]
@@ -29,8 +37,10 @@ services:
     # write; Docker uses 1777 already.
     tmpfs: ["/tmp:mode=1777", "/data:mode=1777"]
     ports:
-      - "127.0.0.1:11535:11535"
-      - "127.0.0.1:11537:11537"
+      - "127.0.0.1:${MAPLE_OPENAI_PORT:-11535}:11535"
+      - "127.0.0.1:${MAPLE_ANTHROPIC_PORT:-11537}:11537"
+    # A model server on this machine is http://host.docker.internal:PORT from the proxy (see compose.quickstart.yaml).
+    extra_hosts: ["host.docker.internal:host-gateway"]
     depends_on:
       postgres: {condition: service_healthy}
       redis: {condition: service_started}
@@ -53,6 +63,9 @@ services:
         target: /run/secrets/maple/storage.postgres_dsn
       - source: redis_url
         target: /run/secrets/maple/storage.redis_url
+      # - source: provider_openai
+      #   target: /run/secrets/maple/provider.openai.api_key
+    # A stop waits up to 10 minutes for running requests, streams included (MAPLE_SHUTDOWN_GRACE).
     stop_grace_period: 10m
 
   postgres:
@@ -93,3 +106,4 @@ secrets:
   postgres_dsn: {file: ./secrets/postgres_dsn}
   redis_password: {file: ./secrets/redis_password}
   redis_url: {file: ./secrets/redis_url}
+  # provider_openai: {file: ./secrets/provider.openai.api_key}

@@ -1,7 +1,10 @@
 # maple-proxy in a container, built from a published release (nothing is compiled here):
 #
-#   docker buildx build --build-arg MAPLE_VERSION=v2.0.0 \
-#     --platform linux/amd64,linux/arm64 -t registry.example.com/you/maple-proxy:2.0.0 --push .
+#   docker buildx build --build-arg MAPLE_VERSION=v4.0.37 \
+#     --platform linux/amd64,linux/arm64 -t registry.example.com/you/maple-proxy:4.0.37 --push .
+#
+# MAPLE_VERSION is the release TAG, with its leading v (v4.0.37). The published image on Docker Hub
+# is tagged without it: docker.io/kinncj/maple-harness:proxy-4.0.37.
 #
 # The build stage downloads maple-proxy_linux_<arch> from the release, and refuses it unless its
 # checksum is in the release's SHA256SUMS and, for a signed release, that file's signature verifies
@@ -12,7 +15,7 @@
 #
 # For reproducible builds, pin both base images by digest (FROM image@sha256:...).
 
-# The release to package, as tagged (v2.0.0). Required: no image is built from "whatever is latest".
+# The release to package, as tagged (v4.0.37). Required: no image is built from "whatever is latest".
 ARG MAPLE_VERSION
 
 # Debian 13: its OpenSSL (3.5) checks the release's ML-DSA-65 signature as well as the Ed25519 one.

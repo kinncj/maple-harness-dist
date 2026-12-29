@@ -330,6 +330,7 @@ figure .shot.phone{max-width:min(100%,340px)}
 figure .shot-dark,[data-theme=dark] figure .shot-light{display:none}
 [data-theme=dark] figure .shot-dark{display:block}
 figcaption{margin-top:.7em;font-size:.86rem;color:var(--muted);line-height:1.5}
+figure.diagram .shot{margin:0 auto;max-width:100%;height:auto}figure.diagram .zoom{margin:0 auto}figure.diagram figcaption{text-align:center}
 .zoom{all:unset;display:block;width:fit-content;position:relative;cursor:zoom-in;border-radius:12px;max-width:100%}
 .zoom:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .zoom::after{content:"Enlarge";position:absolute;right:10px;bottom:10px;padding:3px 10px;border-radius:999px;font:700 .72rem var(--sans);color:#fff;background:rgba(20,14,11,.72);opacity:0;transition:opacity .15s}

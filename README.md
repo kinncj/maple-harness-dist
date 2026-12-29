@@ -1,9 +1,15 @@
+<p align="center">
+  <img src="site/img/ascii_logo.svg" alt="Maple Harness" width="540">
+</p>
+
 # Maple Harness — binaries
 
 <p>
-  <a href="https://github.com/kinncj/maple-harness-dist/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/kinncj/maple-harness-dist?color=c8102e"></a>
-  <a href="https://github.com/kinncj/maple-harness-dist/releases"><img alt="downloads" src="https://img.shields.io/github/downloads/kinncj/maple-harness-dist/total"></a>
-  <a href="https://github.com/kinncj/maple-harness-dist/releases/latest"><img alt="downloads@latest" src="https://img.shields.io/github/downloads/kinncj/maple-harness-dist/latest/total"></a>
+  <a href="https://github.com/kinncj/maple-harness-dist/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/v/release/kinncj/maple-harness-dist?label=release&style=for-the-badge&labelColor=43362F&color=E4572E&cacheSeconds=86400"><img alt="Latest release" src="https://img.shields.io/github/v/release/kinncj/maple-harness-dist?label=release&style=for-the-badge&labelColor=231A16&color=B23A1B&cacheSeconds=86400"></picture></a>
+  <a href="https://github-release-stats.ghostbyte.dev/kinncj/maple-harness-dist"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/kinncj/maple-harness-dist/total?label=downloads&style=for-the-badge&labelColor=43362F&color=E4572E&cacheSeconds=86400"><img alt="Total downloads" src="https://img.shields.io/github/downloads/kinncj/maple-harness-dist/total?label=downloads&style=for-the-badge&labelColor=231A16&color=B23A1B&cacheSeconds=86400"></picture></a>
+  <a href="https://github.com/kinncj/maple-harness-dist/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/kinncj/maple-harness-dist/latest/total?label=latest%20release&style=for-the-badge&labelColor=43362F&color=E4572E&cacheSeconds=86400"><img alt="Downloads of the latest release" src="https://img.shields.io/github/downloads/kinncj/maple-harness-dist/latest/total?label=latest%20release&style=for-the-badge&labelColor=231A16&color=B23A1B&cacheSeconds=86400"></picture></a>
+  <a href="https://hub.docker.com/r/kinncj/maple-harness"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/docker/pulls/kinncj/maple-harness?label=docker%20pulls&style=for-the-badge&labelColor=43362F&color=E4572E&cacheSeconds=86400"><img alt="Docker pulls" src="https://img.shields.io/docker/pulls/kinncj/maple-harness?label=docker%20pulls&style=for-the-badge&labelColor=231A16&color=B23A1B&cacheSeconds=86400"></picture></a>
+  <a href="https://github.com/sponsors/kinncj" title="Sponsor Maple Harness on GitHub"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/sponsors/kinncj?label=sponsors&style=for-the-badge&labelColor=43362F&color=E4572E&cacheSeconds=86400"><img alt="GitHub Sponsors" src="https://img.shields.io/github/sponsors/kinncj?label=sponsors&style=for-the-badge&labelColor=231A16&color=B23A1B&cacheSeconds=86400"></picture></a>
 </p>
 
 <!-- This file is the template for the README of the public binaries repository,

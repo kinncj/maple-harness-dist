@@ -124,7 +124,10 @@ html:not(.js) #copy{display:none}
 .hero .small{margin:14px auto 0;max-width:820px}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:30px 0 26px}
 .dl-badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:-14px 0 22px}
-.dl-badges img{display:block;height:20px}
+.dl-badges img{display:block;height:28px}
+.dl-badges .b-dark{display:none}
+:root[data-theme=dark] .dl-badges .b-light{display:none}:root[data-theme=dark] .dl-badges .b-dark{display:block}
+@media (prefers-color-scheme:dark){html:not(.js) .dl-badges .b-light{display:none}html:not(.js) .dl-badges .b-dark{display:block}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;text-decoration:none;border-radius:14px;padding:0 24px;border:2px solid var(--accent);min-height:50px;transition:transform .15s,box-shadow .2s,background-color .15s}
 .btn.primary{background:linear-gradient(135deg,#CC4620,#B83C1C 60%,#A23418);color:#fff;border-color:transparent;box-shadow:0 8px 22px rgba(228,87,46,.32)}
 :root[data-theme=dark] .btn.primary{background:linear-gradient(135deg,#F06A42,#E4572E 55%,#D24E28);color:#140E0B}
@@ -345,8 +348,11 @@ html:not(.js) .relx,.rel-off .relbar{display:none}
     <a class="btn ghost" href="docs/index.html">Read the docs</a>
   </div>
   <p class="dl-badges">
-    <a href="https://github.com/kinncj/maple-harness-dist/releases" rel="noopener"><img alt="Total downloads" src="https://img.shields.io/github/downloads/kinncj/maple-harness-dist/total?label=downloads" height="20"></a>
-    <a href="https://github.com/kinncj/maple-harness-dist/releases/latest" rel="noopener"><img alt="Downloads of the latest release" src="https://img.shields.io/github/downloads/kinncj/maple-harness-dist/latest/total?label=latest%20release" height="20"></a>
+    <a href="https://github.com/kinncj/maple-harness-dist/releases/latest" rel="noopener"><img class="b-light" alt="Latest release" src="https://img.shields.io/github/v/release/kinncj/maple-harness-dist?label=release&amp;style=for-the-badge&amp;labelColor=231A16&amp;color=B23A1B&amp;cacheSeconds=86400" height="28"><img class="b-dark" alt="Latest release" src="https://img.shields.io/github/v/release/kinncj/maple-harness-dist?label=release&amp;style=for-the-badge&amp;labelColor=43362F&amp;color=E4572E&amp;cacheSeconds=86400" height="28"></a>
+    <a href="https://github-release-stats.ghostbyte.dev/kinncj/maple-harness-dist" rel="noopener" title="Downloads of every release, release by release"><img class="b-light" alt="Total downloads" src="https://img.shields.io/github/downloads/kinncj/maple-harness-dist/total?label=downloads&amp;style=for-the-badge&amp;labelColor=231A16&amp;color=B23A1B&amp;cacheSeconds=86400" height="28"><img class="b-dark" alt="Total downloads" src="https://img.shields.io/github/downloads/kinncj/maple-harness-dist/total?label=downloads&amp;style=for-the-badge&amp;labelColor=43362F&amp;color=E4572E&amp;cacheSeconds=86400" height="28"></a>
+    <a href="https://github.com/kinncj/maple-harness-dist/releases/latest" rel="noopener"><img class="b-light" alt="Downloads of the latest release" src="https://img.shields.io/github/downloads/kinncj/maple-harness-dist/latest/total?label=latest%20release&amp;style=for-the-badge&amp;labelColor=231A16&amp;color=B23A1B&amp;cacheSeconds=86400" height="28"><img class="b-dark" alt="Downloads of the latest release" src="https://img.shields.io/github/downloads/kinncj/maple-harness-dist/latest/total?label=latest%20release&amp;style=for-the-badge&amp;labelColor=43362F&amp;color=E4572E&amp;cacheSeconds=86400" height="28"></a>
+    <a href="https://hub.docker.com/r/kinncj/maple-harness" rel="noopener"><img class="b-light" alt="Docker pulls" src="https://img.shields.io/docker/pulls/kinncj/maple-harness?label=docker%20pulls&amp;style=for-the-badge&amp;labelColor=231A16&amp;color=B23A1B&amp;cacheSeconds=86400" height="28"><img class="b-dark" alt="Docker pulls" src="https://img.shields.io/docker/pulls/kinncj/maple-harness?label=docker%20pulls&amp;style=for-the-badge&amp;labelColor=43362F&amp;color=E4572E&amp;cacheSeconds=86400" height="28"></a>
+    <a href="https://github.com/sponsors/kinncj" rel="noopener" title="Sponsor Maple Harness on GitHub"><img class="b-light" alt="GitHub Sponsors" src="https://img.shields.io/github/sponsors/kinncj?label=sponsors&amp;style=for-the-badge&amp;labelColor=231A16&amp;color=B23A1B&amp;cacheSeconds=86400" height="28"><img class="b-dark" alt="GitHub Sponsors" src="https://img.shields.io/github/sponsors/kinncj?label=sponsors&amp;style=for-the-badge&amp;labelColor=43362F&amp;color=E4572E&amp;cacheSeconds=86400" height="28"></a>
   </p>
   <ul class="badges" aria-label="Works with">
     <li>GitHub Copilot</li><li>Anthropic (Claude)</li><li>Ollama</li><li>LM Studio</li><li>oMLX</li><li>Lemonade</li><li>Unsloth</li><li>Apple on-device</li>

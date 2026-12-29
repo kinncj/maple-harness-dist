@@ -1,29 +1,47 @@
 # QUICK START: the published maple-proxy image, alone, everything it keeps on one volume. Nothing is
 # built: the image is pulled from Docker Hub (3.0 and later).
 #
+# MAPLE_VERSION is the release WITHOUT a leading v (4.0.37): the image's tags are proxy-4.0.37. Put
+# it in a .env file next to this file, so every docker compose command (up, ps, logs, run) gets it:
+#
 #   mkdir -p -m 700 secrets && printf 'laptop=%s\n' "$(openssl rand -hex 24)" > secrets/proxy_tokens
 #   chmod 644 secrets/*      # the proxy reads them as user 65532; the folder stays private
-#   MAPLE_VERSION=3.0.0 docker compose -f compose.quickstart.yaml up -d
+#   echo MAPLE_VERSION=4.0.37 > .env
+#   docker compose -f compose.quickstart.yaml up -d
 #
 # Clients use http://127.0.0.1:11535/v1 (OpenAI) or http://127.0.0.1:11537 (Anthropic) with the
-# token after "laptop=" (prefixed mh_). compose.yaml is the same with an image you build yourself.
+# token after "laptop=" (prefixed mh_). MAPLE_OPENAI_PORT and MAPLE_ANTHROPIC_PORT (in .env) choose
+# other ports on this machine, for one that already runs a proxy. compose.yaml is the same with an
+# image you build yourself.
+#
+# A provider's key is a secret file too, named after the secret with "/" written as "." (the key of
+# the provider openai is provider/openai/api_key): uncomment the two provider_openai lines below,
+# and refer to it in config.yaml as ${secret:provider/openai/api_key}. A provider whose key is not
+# mounted stops the proxy at start, with the file to mount in docker logs.
 services:
   maple-proxy:
-    image: docker.io/kinncj/maple-harness:proxy-${MAPLE_VERSION:?set MAPLE_VERSION to a release, such as 3.0.0}
+    image: "docker.io/kinncj/maple-harness:proxy-${MAPLE_VERSION:?set MAPLE_VERSION to a release without the v, such as 4.0.37}"
     restart: unless-stopped
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     tmpfs: [/tmp]
     ports:
-      - "127.0.0.1:11535:11535"
-      - "127.0.0.1:11537:11537"
+      - "127.0.0.1:${MAPLE_OPENAI_PORT:-11535}:11535"
+      - "127.0.0.1:${MAPLE_ANTHROPIC_PORT:-11537}:11537"
+    # A model server on this machine (Ollama, llama.cpp, LM Studio) is http://host.docker.internal:PORT
+    # from the proxy; on Linux the server must listen on an address the container reaches (not only
+    # 127.0.0.1), and a host firewall must let the container in.
+    extra_hosts: ["host.docker.internal:host-gateway"]
     volumes:
       - maple-data:/data
     secrets:
       - source: proxy_tokens
         target: /run/secrets/maple/access.proxy_tokens
-    stop_grace_period: 2m
+      # - source: provider_openai
+      #   target: /run/secrets/maple/provider.openai.api_key
+    # A stop waits up to 10 minutes for running requests, streams included (MAPLE_SHUTDOWN_GRACE).
+    stop_grace_period: 10m
 
 volumes:
   maple-data: {}
@@ -31,3 +49,5 @@ volumes:
 secrets:
   proxy_tokens:
     file: ./secrets/proxy_tokens
+  # provider_openai:
+  #   file: ./secrets/provider.openai.api_key

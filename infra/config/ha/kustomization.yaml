@@ -7,7 +7,8 @@
 # Here the replicas compare what they run: one whose settings differ from most replicas' (a
 # half-rolled ConfigMap, a pod edited by hand) leaves the Service after two minutes.
 #
-#   kustomize edit set image maple-proxy=registry.example.com/you/maple-proxy:2.0.0
+#   kustomize edit set image maple-proxy=docker.io/kinncj/maple-harness:proxy-4.0.37   # the release you run
+#   (an image you built yourself: kustomize edit set image maple-proxy=registry.example.com/you/maple-proxy:4.0.37)
 #   kubectl apply -k .
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
@@ -21,8 +22,9 @@ resources:
   - ../../manifest/maple-maintain
 images:
   - name: maple-proxy
-    newName: registry.example.com/REPLACE-ME/maple-proxy
-    newTag: REPLACE-ME
+    # The published image; its tags are proxy- and the release without a v. Pin the release you run.
+    newName: docker.io/kinncj/maple-harness
+    newTag: proxy-4.0.37
 patches:
   - target: {kind: Deployment, name: maple-proxy}
     patch: |-
