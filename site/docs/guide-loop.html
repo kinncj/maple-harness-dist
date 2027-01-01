@@ -57,7 +57,8 @@ work, and its turns are not held.</p></li></ol>
 <ol class="steps"><li><p>Add a stop condition, and the loop removes itself:</p>
 <div class="tablewrap"><table><thead><tr><th>Option</th><th>The loop ends when</th></tr></thead><tbody><tr><td><code>--until "&lt;command&gt;"</code></td><td>The command exits 0 after one of its runs</td></tr><tr><td><code>--says "&lt;phrase&gt;"</code></td><td>One of its answers says the phrase</td></tr><tr><td><code>--max N</code></td><td>It has run N times (1 to 1000)</td></tr><tr><td><code>--budget AIU</code></td><td>Its turns have spent this many AI units</td></tr></tbody></table></div>
 <p>The options go after the interval and before the prompt. <code>--until</code> and <code>--says</code> need an interval; without one,
-you are describing a goal, and Maple says so.</p></li><li><p>Try it on a deploy whose script writes its status to a file:</p>
+you are describing a goal, and Maple says so. <code>--max</code> and <code>--budget</code> also cap a loop with no interval
+(<a href="#3-let-it-pace-itself">Let it pace itself</a>).</p></li><li><p>Try it on a deploy whose script writes its status to a file:</p>
 <div class="codeblock"><pre><code class="language-text">/loop 1m --until "grep -q done deploy/status.txt" check the staging deploy in deploy/status.txt and tell me how it is going</code></pre></div>
 <p>The first run finds it still rolling out, so the check fails and the loop carries on. A minute or so later the
 next run finds it done, the check passes, and the loop is removed:</p>
@@ -77,7 +78,9 @@ tool, and <code>/schedule</code> lists it. When there is nothing more to wait fo
 <img class="shot shot-light" src="../img/docs/tui-loop-self-paced-light.webp" alt="/loop watch the staging deploy: A self-paced loop: it runs now, and the model sets its own wake-ups; the first run reads deploy/status.txt, still rolling out, and calls wakeup with delay_seconds 60 and its reason; /schedule lists the one wake-up, next in 59s; then Back at …, eh, a held turn: its tools ask; the read again, and the deploy finished: no more wake-ups, so the loop ends here" width="1000" height="733" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/tui-loop-self-paced-dark.webp" alt="/loop watch the staging deploy: A self-paced loop: it runs now, and the model sets its own wake-ups; the first run reads deploy/status.txt, still rolling out, and calls wakeup with delay_seconds 60 and its reason; /schedule lists the one wake-up, next in 59s; then Back at …, eh, a held turn: its tools ask; the read again, and the deploy finished: no more wake-ups, so the loop ends here" width="1000" height="733" loading="lazy" decoding="async">
 <figcaption>One wake-up a minute away, listed by <code>/schedule</code>; the next look finds the deploy done and sets no other. A demo setup with a scripted model.</figcaption>
 </figure></li><li><p>One wake-up at a time: a new one replaces the one before. A wake-up set in a held turn asks you first, so a job
-cannot keep itself going unasked.</p></li><li><p>Something that prints as it goes (a log, <code>gh run watch</code>) is better watched than polled: ask the agent to watch
+cannot keep itself going unasked.</p></li><li><p>Cap it with <code>--max</code> or <code>--budget</code>, and the loop ends once either runs out: Maple refuses the wake-up that would
+go past it, says <code>Self-paced loop ended: …</code>, and the agent tells you what it found:</p>
+<div class="codeblock"><pre><code class="language-text">/loop --max 4 --budget 40 watch the CI run and tell me when it finishes</code></pre></div></li><li><p>Something that prints as it goes (a log, <code>gh run watch</code>) is better watched than polled: ask the agent to watch
 it, and a <a href="background-commands.html">monitor</a> wakes it on the lines that matter.</p></li></ol>
 <h3 id="4-ask-for-a-schedule-in-your-own-words">4. Ask for a schedule in your own words <a class="anchor" href="#4-ask-for-a-schedule-in-your-own-words" aria-label="Link to this heading">#</a></h3>
 <ol class="steps"><li><p>Say when, in plain words, and the agent makes the job. A line shows what it made:</p>

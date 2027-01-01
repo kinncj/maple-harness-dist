@@ -184,6 +184,10 @@ secrets:</p>
 your account's permissions and your disk, so on a shared machine keep the account private and consider
 encrypting the disk. Run the command from the same account and environment the service uses, so both look at the
 same configuration folder.</p>
+<p>Each configuration folder keeps its own entries in the keyring, so a second proxy with a folder of its own on the
+same machine never reads or replaces the first one's keys, even for a provider with the same id. A second folder
+you set up with an older release goes on working as it is; <code>maple-proxy secrets migrate</code> gives it keyring entries
+of its own.</p>
 <h2 id="reach-the-setup-page-from-another-machine">Reach the setup page from another machine <a class="anchor" href="#reach-the-setup-page-from-another-machine" aria-label="Link to this heading">#</a></h2>
 <p>The setup page listens on <code>127.0.0.1</code> only and refuses to listen anywhere else, so do not try to expose it. To
 use it on a server, forward the port over SSH and open it in your own browser:</p>

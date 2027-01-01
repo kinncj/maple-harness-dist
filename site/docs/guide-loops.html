@@ -103,9 +103,11 @@ green, the part is done:</p>
 <div class="codeblock"><pre><code class="language-text">/loop 10m --until "gh pr checks 123" check PR 123, answer new review comments and fix what fails</code></pre></div>
 <p>It says what it set up, when it runs next, and the <code>/schedule delete</code> that stops it. Once the check passes after
 one of its turns, it says the loop is done and removes it.</p>
-<p>These options need an interval.</p></li><li><p>No interval? The agent paces itself: it sets its own wake-up (one minute to an hour away) for when it is worth
+<p><code>--until</code> and <code>--says</code> need an interval. <code>--max</code> and <code>--budget</code> limit a self-paced loop too (step 3).</p></li><li><p>No interval? The agent paces itself: it sets its own wake-up (one minute to an hour away) for when it is worth
 looking again, and ends the loop by not setting another:</p>
-<div class="codeblock"><pre><code class="language-text">/loop watch the CI run and tell me when it finishes</code></pre></div></li></ol>
+<div class="codeblock"><pre><code class="language-text">/loop watch the CI run and tell me when it finishes</code></pre></div>
+<p>Give it <code>--max</code> or <code>--budget</code> to cap it: <code>/loop --max 4 --budget 40 watch the CI run</code> stops after four runs or
+40 AI units, whichever comes first.</p></li></ol>
 <div class="callout c-tip" role="note"><p class="callout-t"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Goal or loop?</span></p><p>Work you can push forward right now, with a check at the end: <code>/goal</code>. Work that waits on something outside the
 project (CI, a deploy, a review queue): <code>/loop</code> with an interval.</p></div>
 <h3 id="3-schedule-it-in-your-own-words-and-schedule">3. Schedule it: in your own words, and /schedule <a class="anchor" href="#3-schedule-it-in-your-own-words-and-schedule" aria-label="Link to this heading">#</a></h3>
