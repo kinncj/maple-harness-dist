@@ -1,0 +1,45 @@
+# Maple runs when someone who can write to the repository comments "/maple review" (or "/maple review security",
+# "/maple help") on a pull request, and answers there: save as .github/workflows/maple-comment.yml.
+#
+# Safe by design: the job checks out your default branch, so the review holds the pull request to your rules, not to
+# its own copy of them; the comment's text never reaches a shell (Maple reads it from the event file); only OWNER,
+# MEMBER and COLLABORATOR comments start the job here, and Maple checks write access again through GitHub's API; and a
+# fork's pull request is refused. Change the phrase in both places (the if: below and phrase:) if you change it; it
+# starts with / or @.
+name: Maple on request
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: maple-comment-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  maple:
+    if: >-
+      (github.event.issue.pull_request || github.event.pull_request) &&
+      github.event.comment.user.type != 'Bot' &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) &&
+      (github.event.comment.body == '/maple' || startsWith(github.event.comment.body, '/maple '))
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # Your default branch, for both events: a comment on a line would check out the pull request's merge.
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+      - uses: kinncj/maple-harness-dist/action@v4.1.3
+        with:
+          phrase: /maple
+          base-url: https://models.example.com/v1
+          model: your-model
+          api-key: ${{ secrets.MODELS_API_KEY }}
+          max-ai-units: "20"

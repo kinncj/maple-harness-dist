@@ -132,6 +132,26 @@ function Fail {
     exit 1
 }
 
+# Set-Executable makes a file executable off Windows: through .NET where it can (7 and newer), else /bin/chmod by its
+# path (never a chmod an alias, a function or a PATH folder could supply), and a failure stops the install.
+function Set-Executable {
+    param([string]$Path)
+    $modeType = 'System.IO.UnixFileMode' -as [type]
+    $setter = $null
+    if ($null -ne $modeType) { $setter = [System.IO.File].GetMethod('SetUnixFileMode', [type[]]@([string], $modeType)) }
+    if ($null -ne $setter) {
+        try {
+            $current = [int][System.IO.File]::GetUnixFileMode($Path)
+            [System.IO.File]::SetUnixFileMode($Path, [Enum]::ToObject($modeType, ($current -bor 0x49)))  # u+x g+x o+x
+            return
+        } catch {
+            Fail "could not make $Path executable: $($_.Exception.Message)"
+        }
+    }
+    & /bin/chmod +x -- $Path
+    if ($LASTEXITCODE -ne 0) { Fail "could not make $Path executable (/bin/chmod exited $LASTEXITCODE)" }
+}
+
 function Show-Usage {
     Write-Host @"
 Install the MapleHarness binaries.
@@ -370,6 +390,27 @@ could not download $asset from release $Version of $Repo.
         return $null
     }
 
+    # Get-InstalledVerdict <sums> <sig> <tag> <hybrid>: what a maple-harness that was installed before this
+    # download says about the signature. 'verified', 'rejected', or 'none': none installed, one that cannot
+    # be run, one that says the file is signed by a key it does not carry (exit 4), or one from before 4.0
+    # asked about a hybrid file (it cannot read one, so its "no" says nothing). A "no" from 4.0 or later
+    # is final, whatever else this machine could check, and so is its exit 3 ("a kind of file I do not
+    # know"): this installer goes on only with v1 and v2 files, which every 4.x reads.
+    function Get-InstalledVerdict([string]$sums, [string]$sig, [string]$tag, [bool]$hybrid) {
+        $h = Join-Path $InstallLocation 'maple-harness.exe'
+        if (-not (Test-Path -LiteralPath $h)) { return 'none' }
+        $rc = -1
+        try { Invoke-Native { & $h update --verify-release $sums --sig $sig --version $tag *> $null }; $rc = $LASTEXITCODE } catch { return 'none' }
+        if ($rc -eq 0) { return 'verified' }
+        if ($rc -eq 4) { return 'none' }
+        if ($hybrid) {
+            $v = "$(try { Invoke-Native { & $h version 2>$null } | Select-Object -First 1 } catch { '' })"
+            if ($v -cmatch '^[^0-9]*([0-9]{1,4})\.[0-9]' -and [int]$Matches[1] -lt 4) { return 'none' }
+        }
+        return 'rejected'
+    }
+    $rejectedByInstalled = 'the installed maple-harness rejected the signature on SHA256SUMS. Nothing has been installed.'
+
     # The openssl.exe files the probes try: the one on PATH, then Git for Windows'.
     function Get-OpenSslCandidates {
         $cands = @()
@@ -445,8 +486,18 @@ could not download $asset from release $Version of $Repo.
     $signed = $false
     $signedHow = ''
     if ($haveSig) {
+        # Read as the programs' own parser reads it, byte for byte: printable ASCII and line ends only (a
+        # carriage return only right before a line end). A file that means one thing here and another to
+        # an installed maple-harness must never get that far.
+        $sigBytes = [IO.File]::ReadAllBytes($sigPath)
+        for ($i = 0; $i -lt $sigBytes.Length; $i++) {
+            $b = $sigBytes[$i]
+            if ($b -eq 10 -or ($b -ge 32 -and $b -le 126)) { continue }
+            if ($b -eq 13 -and $i + 1 -lt $sigBytes.Length -and $sigBytes[$i + 1] -eq 10) { continue }
+            Fail 'the release signature holds bytes that do not belong in one. Nothing has been installed.'
+        }
         $sigLines = @(Get-Content -Path $sigPath)
-        $header = if ($sigLines.Count -ge 1) { $sigLines[0].Trim() } else { '' }
+        $header = if ($sigLines.Count -ge 1) { $sigLines[0] } else { '' }
         if ($header -cne 'maple-harness-release-signature v1' -and $header -cne 'maple-harness-release-signature v2') {
             Fail 'the release signature has an unexpected header. Nothing has been installed.'
         }
@@ -544,14 +595,11 @@ this installer has no release key yet (it carries a placeholder), so it cannot v
                     }
                     $signedHow = ' (Ed25519 + ML-DSA-65)'
                 } else {
-                    # An installed maple-harness from 4.0 checks both halves with its own keys; one from
-                    # before cannot read the hybrid file, and its "no" means nothing here.
-                    $existingPq = Join-Path $InstallLocation 'maple-harness.exe'
-                    $pqViaInstalled = $false
-                    if (Test-Path -LiteralPath $existingPq) {
-                        Invoke-Native { & $existingPq update --verify-release $sumsPath --sig $sigPath --version $f['tag'] *> $null }
-                        $pqViaInstalled = ($LASTEXITCODE -eq 0)
-                    }
+                    # An installed maple-harness from 4.0 checks both halves with its own keys, and its "no"
+                    # stops the install; one from before cannot read the hybrid file and says nothing here.
+                    $verdict = Get-InstalledVerdict $sumsPath $sigPath $f['tag'] $true
+                    if ($verdict -eq 'rejected') { Fail $rejectedByInstalled }
+                    $pqViaInstalled = ($verdict -eq 'verified')
                     if ($pqViaInstalled) {
                         $signedHow = ' (Ed25519 + ML-DSA-65, the second via the installed maple-harness)'
                     } elseif ($env:MAPLEHARNESS_REQUIRE_MLDSA) {
@@ -565,10 +613,9 @@ this installer has no release key yet (it carries a placeholder), so it cannot v
         } else {
             # Only an already-installed maple-harness may vouch: the one just
             # downloaded cannot vouch for itself.
-            $existing = Join-Path $InstallLocation 'maple-harness.exe'
-            if (Test-Path -LiteralPath $existing) {
-                Invoke-Native { & $existing update --verify-release $sumsPath --sig $sigPath --version $f['tag'] *> $null }
-                if ($LASTEXITCODE -ne 0) { Fail 'the installed maple-harness rejected the signature on SHA256SUMS. Nothing has been installed.' }
+            $verdict = Get-InstalledVerdict $sumsPath $sigPath $f['tag'] ([bool]$f['mldsa65'])
+            if ($verdict -eq 'rejected') { Fail $rejectedByInstalled }
+            if ($verdict -eq 'verified') {
                 $keyName = "$keyName (via the installed maple-harness)"
                 $signed = $true
             }
@@ -758,6 +805,9 @@ checksum mismatch for $asset.
     foreach ($bin in $BinaryNames) {
         $dest = Join-Path $InstallLocation "$bin.exe"
         Move-Item -LiteralPath $downloaded[$bin] -Destination $dest -Force
+        # Off Windows (PowerShell 7 on Linux or macOS, where this installer's tests run) a downloaded file is
+        # not executable, and PowerShell hands a file it cannot run to the desktop's opener. Never that.
+        if ((Test-Path variable:IsWindows) -and -not $IsWindows) { Set-Executable $dest }
         Write-Info "installed $dest"
     }
 

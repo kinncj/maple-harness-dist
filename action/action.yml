@@ -1,0 +1,136 @@
+# Maple Harness for pull requests: a GitHub Action, published from the public dist repository as
+# kinncj/maple-harness-dist/action@<release> (the release and pages workflows copy this folder there, beside the
+# installers it uses). It installs Maple with the release's own installer (the signature and checksums checked the way
+# the installer checks them), connects it to models, and reviews the pull request the job runs for: `maple-harness pr
+# run`, from the job's event, so a comment such as "/maple review" works too. It never asks anything; what it refused,
+# and why, is in the job's summary and its exit status.
+#
+# Every value below reaches a script only through an environment variable, never pasted into the script, and the
+# comment's text is read by Maple from the event file, never by a shell.
+name: Maple Harness
+description: Review a pull request with Maple Harness, from a pull request event or a comment such as /maple review.
+author: Maple Harness
+branding:
+  icon: check-circle
+  color: red
+
+inputs:
+  command:
+    description: "review (the default): review the pull request and post what holds. setup: only install Maple and connect it, for your own later steps."
+    required: false
+    default: review
+  version:
+    description: "The release to install (vX.Y.Z). Default: the release this copy of the action came with, or the latest one."
+    required: false
+    default: ""
+  require-signature:
+    description: "true: install only a release whose signature can be checked here. Default false: the installer checks the signature when it can and the checksums always."
+    required: false
+    default: "false"
+  proxy-url:
+    description: "A Maple proxy or team hub to use (https://...), with proxy-token. Leave it empty to start a proxy in the job."
+    required: false
+    default: ""
+  proxy-token:
+    description: "The access token for proxy-url (from your secrets)."
+    required: false
+    default: ""
+  base-url:
+    description: "An OpenAI-compatible endpoint for a proxy started in the job (https://.../v1), with model and api-key."
+    required: false
+    default: ""
+  api-key:
+    description: "The key for base-url (from your secrets)."
+    required: false
+    default: ""
+  model:
+    description: "The model the review uses: a model of base-url, or of the proxy at proxy-url."
+    required: false
+    default: ""
+  config:
+    description: "A whole config.yaml for a proxy started in the job, instead of base-url (keys as ${env:NAME}, set in the step's env)."
+    required: false
+    default: ""
+  proxy-address:
+    description: "Where a proxy started in the job answers (its server.openai_compat)."
+    required: false
+    default: "127.0.0.1:11535"
+  phrase:
+    description: "What a comment starts with to ask Maple: /maple review, /maple review security, /maple help."
+    required: false
+    default: "/maple"
+  lenses:
+    description: "The review's lenses, comma-separated (correctness, security, tests, regressions, rules). Default: the crew preset's."
+    required: false
+    default: ""
+  skeptics:
+    description: "How many skeptics vote on each finding (0 to 5). Default: the crew preset's."
+    required: false
+    default: ""
+  max-ai-units:
+    description: "Ask no further reviewer once the review has spent this many AI units. Empty: no limit."
+    required: false
+    default: ""
+  pr:
+    description: "The pull request to review, for an event that names none (workflow_dispatch). Default: the event's."
+    required: false
+    default: ""
+  fail-on-findings:
+    description: "true (the default): the step fails when findings to fix hold (exit status 3). false: it passes, and the review is posted all the same."
+    required: false
+    default: "true"
+  github-token:
+    description: "The token Maple posts with. Default: the job's own (it needs pull-requests: write)."
+    required: false
+    default: ${{ github.token }}
+  working-directory:
+    description: "The checkout of the repository."
+    required: false
+    default: ${{ github.workspace }}
+
+outputs:
+  exit-status:
+    description: "maple-harness pr run's exit status: 0 done, 3 findings to fix hold, 1 not a full review or not posted, 2 a usage mistake, 4 refused."
+    value: ${{ steps.review.outputs.exit-status }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install Maple Harness
+      shell: bash
+      env:
+        INPUT_VERSION: ${{ inputs.version }}
+        INPUT_COMMAND: ${{ inputs.command }}
+        INPUT_REQUIRE_SIGNATURE: ${{ inputs.require-signature }}
+        ACTION_REF: ${{ github.action_ref }}
+      run: bash "$GITHUB_ACTION_PATH/maple-action.sh" install
+
+    - name: Connect Maple to its models
+      shell: bash
+      env:
+        INPUT_COMMAND: ${{ inputs.command }}
+        INPUT_PROXY_URL: ${{ inputs.proxy-url }}
+        MAPLE_PROXY_TOKEN: ${{ inputs.proxy-token }}
+        INPUT_BASE_URL: ${{ inputs.base-url }}
+        MAPLE_ACTION_API_KEY: ${{ inputs.api-key }}
+        INPUT_MODEL: ${{ inputs.model }}
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_PROXY_ADDRESS: ${{ inputs.proxy-address }}
+      run: bash "$GITHUB_ACTION_PATH/maple-action.sh" connect
+
+    - name: Review the pull request
+      id: review
+      if: inputs.command != 'setup'
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        INPUT_PHRASE: ${{ inputs.phrase }}
+        INPUT_LENSES: ${{ inputs.lenses }}
+        INPUT_SKEPTICS: ${{ inputs.skeptics }}
+        INPUT_MAX_AI_UNITS: ${{ inputs.max-ai-units }}
+        INPUT_PR: ${{ inputs.pr }}
+        INPUT_FAIL_ON_FINDINGS: ${{ inputs.fail-on-findings }}
+        GH_TOKEN: ${{ inputs.github-token }}
+        # The config written by proxy connect names this variable; the token is never in a file.
+        MAPLE_PROXY_TOKEN: ${{ inputs.proxy-token }}
+      run: bash "$GITHUB_ACTION_PATH/maple-action.sh" review

@@ -104,7 +104,12 @@ DECLARE
     'maple_usage_days_since',
     'maple_team_notes',
     'maple_team_claims',
-    'maple_team_generations'
+    'maple_team_generations',
+    'maple_team_marks',
+    'maple_team_usage',
+    'maple_team_usage_readers',
+    'maple_team_usage_reader_keys',
+    'maple_team_vectors'
   ];
   -- The analytics schema's tables, but its audit log (below).
   analytics text[] := ARRAY[

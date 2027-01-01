@@ -25,10 +25,10 @@
 # Every release is signed. The installer checks SHA256SUMS against the
 # project's release key (built into this script, and into the binaries)
 # before it trusts a single hash in it, and refuses a signature that does not
-# match. It needs OpenSSL 3 for that; without it, an already installed
-# maple-harness can do the check; with neither (a stock Mac, OpenSSL 1.1), it
-# installs on the checksums and says so, or refuses with
-# MAPLEHARNESS_REQUIRE_SIGNATURE=1. See https://kinncj.github.io/maple-harness/docs/install.html.
+# match. It uses OpenSSL 3 for that; without it (a stock Mac, OpenSSL 1.1), the
+# perl the system ships, or an already installed maple-harness; with none of
+# them it goes on with the checksums and says so (MAPLEHARNESS_REQUIRE_SIGNATURE
+# refuses instead). See https://kinncj.github.io/maple-harness/docs/install.html.
 #
 # Environment overrides:
 #   MAPLEHARNESS_VERSION   release tag to install (default: latest)
@@ -85,8 +85,8 @@ Environment:
   MAPLEHARNESS_BIN_DIR   install directory
   MAPLEHARNESS_REPO      owner/repo to install from
   GITHUB_TOKEN           optional (avoids rate limits, or needed for a private fork)
-  MAPLEHARNESS_REQUIRE_SIGNATURE  set to refuse, rather than install on the checksums,
-                         when this machine cannot check the release signature
+  MAPLEHARNESS_REQUIRE_SIGNATURE  set to refuse a release whose signature this machine cannot
+                         check whatever the options say, and a release from before signing
   MAPLEHARNESS_RELEASE_KEYS  trusted release keys (name=base64 public key, comma
                          separated) instead of the ones built into this script
 EOF
@@ -344,6 +344,128 @@ openssl_mldsa() {
   return 1
 }
 
+# ed25519_pl prints a small perl program that verifies an Ed25519 signature (RFC 8032, 5.1.7) with the
+# two modules every perl carries (Math::BigInt, Digest::SHA): for a machine with no OpenSSL 3, which is
+# every stock Mac (its LibreSSL has no Ed25519; its /usr/bin/perl does the arithmetic). It only ever
+# verifies, with the public key built into this script; there is no secret in it. Arguments: the files of
+# the 32-byte public key, the 64-byte signature and the message. It prints one line and exits 0 only when
+# the signature is that key's over that message; S below the group order and both points decoded as the
+# RFC says, the equation checked without the cofactor (as OpenSSL does).
+ed25519_pl() {
+  cat <<'PERL_ED25519'
+# Ed25519 verification (RFC 8032, section 5.1.7) with the modules every perl carries: exit 0 and one line of
+# output only when the 64-byte signature in file 2 is the 32-byte public key in file 1's over file 3.
+use strict; use warnings;
+BEGIN { @INC = grep { !ref($_) && $_ ne '.' } @INC }
+use Math::BigInt try => 'GMP,Pari';
+use Digest::SHA qw(sha512);
+sub slurp { open(my $h, '<:raw', $_[0]) or exit 2; local $/; my $b = <$h>; close $h; defined $b ? $b : '' }
+exit 2 unless @ARGV == 3;
+my ($pub, $sig, $msg) = map { slurp($_) } @ARGV;
+exit 1 unless length($pub) == 32 && length($sig) == 64;
+my $p = Math::BigInt->new(2)->bpow(255)->bsub(19);
+my $L = Math::BigInt->new(2)->bpow(252)->badd(Math::BigInt->new('27742317777372353535851937790883648493'));
+sub mul { $_[0]->copy->bmul($_[1])->bmod($p) }
+sub add { $_[0]->copy->badd($_[1])->bmod($p) }
+sub sub_ { $_[0]->copy->bsub($_[1])->bmod($p) }
+sub pw { $_[0]->copy->bmodpow($_[1], $p) }
+sub num { Math::BigInt->new('0x' . unpack('H*', scalar reverse $_[0])) }
+my $one = Math::BigInt->new(1);
+my $d = mul(Math::BigInt->new(-121665)->bmod($p), pw(Math::BigInt->new(121666), $p->copy->bsub(2)));
+my $d2 = add($d, $d);
+my $sqrtm1 = pw(Math::BigInt->new(2), scalar $p->copy->bsub(1)->bdiv(4));
+# A point is [X, Y, Z, T] with x = X/Z, y = Y/Z, xy = T/Z.
+sub padd {
+  my ($P, $Q) = @_;
+  my $A = mul(sub_($P->[1], $P->[0]), sub_($Q->[1], $Q->[0]));
+  my $B = mul(add($P->[1], $P->[0]), add($Q->[1], $Q->[0]));
+  my $C = mul(mul($P->[3], $d2), $Q->[3]);
+  my $D = mul(add($P->[2], $P->[2]), $Q->[2]);
+  my ($E, $F, $G, $H) = (sub_($B, $A), sub_($D, $C), add($D, $C), add($B, $A));
+  [mul($E, $F), mul($G, $H), mul($F, $G), mul($E, $H)]
+}
+sub smul {
+  my ($k, $P) = @_;
+  my $R = [Math::BigInt->new(0), $one->copy, $one->copy, Math::BigInt->new(0)];
+  for my $bit (split //, substr($k->as_bin, 2)) {
+    $R = padd($R, $R);
+    $R = padd($R, $P) if $bit eq '1';
+  }
+  $R
+}
+sub decode {
+  my $s = shift;
+  my $y = num($s);
+  my $sign = $y->copy->brsft(255)->is_odd ? 1 : 0;
+  $y = $y->copy->bmod(Math::BigInt->new(2)->bpow(255));
+  return undef if $y->bcmp($p) >= 0;
+  my $y2 = mul($y, $y);
+  my ($u, $v) = (sub_($y2, $one), add(mul($d, $y2), $one));
+  my $v3 = mul(mul($v, $v), $v);
+  my $x = mul(mul($u, $v3), pw(mul($u, mul(mul($v3, $v3), $v)), scalar $p->copy->bsub(5)->bdiv(8)));
+  my $vx2 = mul($v, mul($x, $x));
+  if ($vx2->bcmp($u) == 0) { }
+  elsif ($vx2->bcmp(sub_(Math::BigInt->new(0), $u)) == 0) { $x = mul($x, $sqrtm1) }
+  else { return undef }
+  return undef if $x->is_zero && $sign;
+  $x = sub_(Math::BigInt->new(0), $x) if ($x->is_odd ? 1 : 0) != $sign;
+  [$x, $y, $one->copy, mul($x, $y)]
+}
+my $Bp = [Math::BigInt->new('15112221349535400772501151409588531511454012693041857206046113283949847762202'),
+          Math::BigInt->new('46316835694926478169428394003475163141307993866256225615783033603165251855960'), $one->copy];
+$Bp->[3] = mul($Bp->[0], $Bp->[1]);
+my $Rs = substr($sig, 0, 32);
+my $S = num(substr($sig, 32, 32));
+exit 1 unless $S->bcmp($L) < 0;
+my $A = decode($pub) or exit 1;
+my $R = decode($Rs) or exit 1;
+my $h = num(sha512($Rs . $pub . $msg))->bmod($L);
+my ($lhs, $rhs) = (smul($S, $Bp), padd($R, smul($h, $A)));
+exit 1 unless mul($lhs->[0], $rhs->[2])->bcmp(mul($rhs->[0], $lhs->[2])) == 0
+           && mul($lhs->[1], $rhs->[2])->bcmp(mul($rhs->[1], $lhs->[2])) == 0;
+print "maple-ed25519-verified\n";
+exit 0;
+PERL_ED25519
+}
+
+# perl_run <perl> <program> <pub> <sig> <msg>: 0 only when the program said the signature is good. Run
+# from the private folder the program is in, with no PERL5LIB or PERL5OPT (the program also drops "."
+# from where modules are looked for, which perls before 5.26 had).
+perl_run() {
+  local out
+  out=$(cd "$(dirname "$2")" && PERL5LIB="" PERL5OPT="" "$1" "$2" "$3" "$4" "$5" 2>/dev/null) || return 1
+  [ "$out" = "maple-ed25519-verified" ]
+}
+
+# perl_ed25519 prints the perl that can verify Ed25519 with the program above, or nothing. Proven, as
+# for OpenSSL, rather than trusted: it must accept a known signature (RFC 8032, test 2) and refuse the
+# same signature over another message. The system's own /usr/bin/perl comes before one found on PATH.
+# MAPLEHARNESS_PERL chooses the program (this script's tests), by its full path only: a bare name
+# would be looked for on PATH, and is not used.
+perl_ed25519() {
+  local cand d
+  if [ -n "${MAPLEHARNESS_PERL:-}" ]; then
+    case "$MAPLEHARNESS_PERL" in /*) ;; *) return 1 ;; esac
+    # One program, its name taken as it is written (spaces, and a * or ? that is not a pattern).
+    set -- "$MAPLEHARNESS_PERL"
+  else
+    set -- /usr/bin/perl perl
+  fi
+  d=$(mktemp -d)
+  ed25519_pl > "$d/v.pl"
+  printf '\x3d\x40\x17\xc3\xe8\x43\x89\x5a\x92\xb7\x0a\xa7\x4d\x1b\x7e\xbc\x9c\x98\x2c\xcf\x2e\xc4\x96\x8c\xc0\xcd\x55\xf1\x2a\xf4\x66\x0c' > "$d/pub"
+  printf '\x92\xa0\x09\xa9\xf0\xd4\xca\xb8\x72\x0e\x82\x0b\x5f\x64\x25\x40\xa2\xb2\x7b\x54\x16\x50\x3f\x8f\xb3\x76\x22\x23\xeb\xdb\x69\xda\x08\x5a\xc1\xe4\x3e\x15\x99\x6e\x45\x8f\x36\x13\xd0\xf1\x1d\x8c\x38\x7b\x2e\xae\xb4\x30\x2a\xee\xb0\x0d\x29\x16\x12\xbb\x0c\x00' > "$d/sig"
+  printf '\x72' > "$d/msg"; printf '\x73' > "$d/other"
+  for cand in "$@"; do
+    command -v "$cand" >/dev/null 2>&1 || continue
+    if perl_run "$cand" "$d/v.pl" "$d/pub" "$d/sig" "$d/msg" && ! perl_run "$cand" "$d/v.pl" "$d/pub" "$d/sig" "$d/other"; then
+      rm -rf "$d"; printf '%s' "$cand"; return 0
+    fi
+  done
+  rm -rf "$d"
+  return 1
+}
+
 # b64d — decode base64 from stdin. GNU and busybox take -d; older macOS releases documented only
 # -D (or --decode). Reads its input once, so a failed first try can be retried.
 b64d() {
@@ -363,12 +485,46 @@ key_id() {
 
 sig_field() { awk -F': *' -v k="$2" '$1 == k { print $2; exit }' "$1" | tr -d '\r'; }
 
+# installed_verdict <SHA256SUMS> <sigfile> <tag> <hybrid: 1 or empty> — what a maple-harness that was
+# installed before this download says about the signature, with its own keys (both halves from 4.0).
+#   0  it checked the signature, and it is good
+#   1  it checked the signature, and it is not: final, whatever else on this machine could check
+#   2  it gave no verdict: none is installed, it cannot be run, it says it does not carry this key
+#      (exit 4, from 4.1.3), or it is from before 4.0 and the file is a hybrid one, which it cannot
+#      read and answers with the same "no" as a bad signature
+# Anything else from it is a "no": a version that cannot be read is not taken for an old one.
+installed_verdict() {
+  local h="${bindir}/maple-harness" rc ver major
+  [ -x "$h" ] || return 2
+  "$h" update --verify-release "$1" --sig "$2" --version "$3" >/dev/null 2>&1 && rc=0 || rc=$?
+  # 3 (a kind of file it does not know) is no verdict only from a maple-harness older than 4.0, below: the
+  # installer reads v1 and v2 files alone, and every one from 4.0 reads both, so a 4.x that says it cannot
+  # read this file is saying no (security review 348.8).
+  case "$rc" in 0) return 0 ;; 4|126|127) return 2 ;; esac
+  if [ -n "$4" ]; then
+    ver=$("$h" version 2>/dev/null | head -n1 | tr -d '\r') || ver=""
+    # "maple-harness 3.9.2 (...)" or "v3.9.2": the first number that is followed by a dot.
+    major=$(printf '%s\n' "$ver" | sed -n 's/^[^0-9]*\([0-9][0-9]*\)\.[0-9].*$/\1/p')
+    case "$major" in ''|*[!0-9]*) ;; *) [ "${#major}" -le 4 ] && [ "$major" -lt 4 ] && return 2 ;; esac
+  fi
+  return 1
+}
+
 # verify_signature <SHA256SUMS> <sigfile> — sets SIGNED_BY and SIGNED_TAG, or
 # exits with an explanation.
 verify_signature() {
   local sums="$1" sigf="$2" header keyid tag sigb64 pqb64 line name pub pq id ossl d found="" ids
+  local hv rejected="the installed maple-harness rejected the signature on SHA256SUMS. Nothing has been installed."
   # MAPLEHARNESS_OPENSSL naming no program is a typo: refused before anything else is tried.
   if [ -n "${MAPLEHARNESS_OPENSSL:-}" ] && ! command -v "$MAPLEHARNESS_OPENSSL" >/dev/null 2>&1; then return 4; fi
+  # Read as the programs' own parser reads it, byte for byte: printable ASCII and line ends only (a
+  # carriage return only right before a line end). A file that means one thing here and another to
+  # an installed maple-harness once let half of the signature go unchecked (security review 348.8).
+  if [ -n "$(LC_ALL=C tr -d '\n -~' < "$sigf" | LC_ALL=C tr -d '\r' | LC_ALL=C tr '\000-\377' 'x')" ] \
+    || [ -n "$(LC_ALL=C tr '\r' '\001' < "$sigf" | LC_ALL=C awk '{ n = length($0); for (i = 1; i < n; i++) if (substr($0, i, 1) == "\001") { print "x"; exit } }')" ] \
+    || [ "$(LC_ALL=C tail -c 1 "$sigf" | LC_ALL=C tr '\r' 'x')" = "x" ]; then
+    err "the release signature holds bytes that do not belong in one. Nothing has been installed."
+  fi
   header=$(head -n1 "$sigf" | tr -d '\r')
   case "$header" in
     "maple-harness-release-signature v1"|"maple-harness-release-signature v2") ;;
@@ -384,12 +540,17 @@ verify_signature() {
     *) [ -z "$pqb64" ] || err "the release signature is malformed (an ML-DSA part in a v1 file). Nothing has been installed." ;;
   esac
   keyid=$(sig_field "$sigf" key); tag=$(sig_field "$sigf" tag); sigb64=$(sig_field "$sigf" sig)
+
   [ -n "$keyid" ] && [ -n "$tag" ] && [ -n "$sigb64" ] || err "the release signature is incomplete. Nothing has been installed."
   # Nothing from the file reaches the terminal or a command before it has a strict shape.
   # Lengths by ${#...} and characters by case patterns, in the C locale: no regex repeat counts,
   # which BSD (macOS) and busybox grep cap at 255.
   local LC_ALL=C
   [ "${#keyid}" -eq 16 ] && case "$keyid" in *[!0-9a-f]*) false ;; esac \
+    || err "the release signature names no valid key id. Nothing has been installed."
+  # The key line exactly: those 16 characters and nothing after them (a colon after them was cut away by the
+  # field reader above and kept by the programs' parser).
+  tr -d '\r' < "$sigf" | grep -qxF "key: $keyid" \
     || err "the release signature names no valid key id. Nothing has been installed."
   [ "${#tag}" -ge 1 ] && [ "${#tag}" -le 65 ] && case "$tag" in *[!0-9A-Za-z.+-]*|[.+-]*|v[.+-]*) false ;; esac \
     || err "the release signature names no valid release. Nothing has been installed."
@@ -465,12 +626,11 @@ KEYS
   Nothing has been installed. Do not use these files."
       fi
       # This OpenSSL cannot check ML-DSA-65. An installed maple-harness from 4.0 can (its own keys,
-      # both halves); one from before cannot read the hybrid file, and its "no" means nothing here.
-      if [ -x "${bindir}/maple-harness" ] \
-         && "${bindir}/maple-harness" update --verify-release "$sums" --sig "$sigf" --version "$tag" >/dev/null 2>&1; then
-        rm -rf "$d"; SIGNED_HOW=" (Ed25519 + ML-DSA-65, the second via the installed maple-harness)"; return 0
-      fi
+      # both halves), and its "no" stops everything; one from before cannot read the hybrid file.
       rm -rf "$d"
+      installed_verdict "$sums" "$sigf" "$tag" 1 && hv=0 || hv=$?
+      if [ "$hv" -eq 0 ]; then SIGNED_HOW=" (Ed25519 + ML-DSA-65, the second via the installed maple-harness)"; return 0; fi
+      if [ "$hv" -eq 1 ]; then err "$rejected"; fi
       if [ -n "${MAPLEHARNESS_REQUIRE_MLDSA:-}" ]; then
         err "the release's ML-DSA-65 signature cannot be checked here (OpenSSL 3.5 or newer is needed), and MAPLEHARNESS_REQUIRE_MLDSA is set.
 
@@ -484,18 +644,38 @@ KEYS
   Nothing has been installed. Do not use these files."
   fi
 
-  # No usable OpenSSL. An installed maple-harness carries the same keys and
-  # can check it — but only one that was installed before this download:
-  # the downloaded binary cannot vouch for itself.
-  if [ -x "${bindir}/maple-harness" ]; then
-    if "${bindir}/maple-harness" update --verify-release "$sums" --sig "$sigf" --version "$tag" >/dev/null 2>&1; then
-      rm -rf "$d"; SIGNED_BY="${SIGNED_BY} (via the installed maple-harness)"; return 0
+  # No usable OpenSSL (a stock Mac, an older Linux). An installed maple-harness carries the same keys
+  # and checks both halves, so it is asked first — but only one that was installed before this
+  # download: the downloaded binary cannot vouch for itself. Its "no" stops everything.
+  installed_verdict "$sums" "$sigf" "$tag" "$pqb64" && hv=0 || hv=$?
+  if [ "$hv" -eq 0 ]; then rm -rf "$d"; SIGNED_BY="${SIGNED_BY} (via the installed maple-harness)"; return 0; fi
+  if [ "$hv" -eq 1 ]; then rm -rf "$d"; err "$rejected"; fi
+
+  # None that can answer. perl checks the Ed25519 signature with the program above, and stands where
+  # an OpenSSL too old for ML-DSA-65 stands: a signature that does not match stops everything.
+  # Not with a MAPLEHARNESS_OPENSSL that names no program (a typo: refused above, as before).
+  local pl=""
+  pl=$(perl_ed25519) || pl=""
+  if [ -n "$pl" ]; then
+    printf '%s' "$SIGNED_PUB" | b64d > "$d/pub.raw" 2>/dev/null || err "the release key is not valid base64. Nothing has been installed."
+    ed25519_pl > "$d/v.pl"
+    if ! perl_run "$pl" "$d/v.pl" "$d/pub.raw" "$d/sig" "$d/msg"; then
+      rm -rf "$d"
+      err "the signature on SHA256SUMS does NOT match. The release was altered after it was signed, or is not genuine.
+
+  Nothing has been installed. Do not use these files."
     fi
     rm -rf "$d"
-    err "the installed maple-harness rejected the signature on SHA256SUMS. Nothing has been installed."
+    if [ -z "$SIGNED_PQ" ]; then SIGNED_HOW=" (Ed25519, checked with perl)"; return 0; fi
+    if [ -n "${MAPLEHARNESS_REQUIRE_MLDSA:-}" ]; then
+      err "the release's ML-DSA-65 signature cannot be checked here (OpenSSL 3.5 or newer is needed), and MAPLEHARNESS_REQUIRE_MLDSA is set.
+
+  Nothing has been installed. Install OpenSSL 3.5 or newer and run this again."
+    fi
+    SIGNED_HOW=" (Ed25519, checked with perl; the ML-DSA-65 half needs OpenSSL 3.5 or newer)"; return 0
   fi
   rm -rf "$d"
-  # Nothing here could check it: 2 where no OpenSSL 3 is present (a stock Mac's LibreSSL, OpenSSL 1.1);
+  # Nothing here could check it: 2 where no OpenSSL 3 is present (OpenSSL 1.1, LibreSSL) and no perl could;
   # 3 where an OpenSSL 3 or later failed the probe (FIPS mode without Ed25519, a broken OPENSSL_CONF, a
   # full temp folder), said as such; 4 where MAPLEHARNESS_OPENSSL names no program (a typo: refused).
   local cand
@@ -586,30 +766,27 @@ if [ -n "$sigfile" ]; then
   elif [ "$vrc" -eq 4 ]; then
     err "MAPLEHARNESS_OPENSSL names no program (${MAPLEHARNESS_OPENSSL}). Fix it or unset it, then run this again.
   Nothing has been installed."
-  elif [ "$vrc" -eq 3 ]; then
-    # Everyone must be able to install (owner, 2026-12-10): a machine whose OpenSSL cannot do Ed25519
-    # (RHEL in FIPS mode) goes on as one without OpenSSL 3 does, and says why; the attestation is still
-    # required where gh can check it.
-    [ -z "${MAPLEHARNESS_REQUIRE_SIGNATURE:-}" ] || err "the OpenSSL 3 here failed a test signature (FIPS mode, OPENSSL_CONF, a full temporary folder?), and MAPLEHARNESS_REQUIRE_SIGNATURE is set.
-  Nothing has been installed."
-    SIGNATURE_UNCHECKED=1
-    printf '%s!%s %s\n' "$RED" "$RESET" "the OpenSSL 3 here failed a test signature (FIPS mode without Ed25519, OPENSSL_CONF, or a full temporary folder), so the release signature was not checked; going on with its checksums."
-    info "Every update from now on checks the signature itself."
-  elif [ "$vrc" -ne 2 ]; then
+  elif [ "$vrc" -ne 2 ] && [ "$vrc" -ne 3 ]; then
     err "the release signature could not be checked. Nothing has been installed."
-  elif [ -n "${MAPLEHARNESS_REQUIRE_SIGNATURE:-}" ]; then
-    err "cannot check the release signature: this machine has no OpenSSL 3 (macOS's built-in one cannot),
-  no maple-harness is installed yet to do it, and MAPLEHARNESS_REQUIRE_SIGNATURE is set.
-
-  Install OpenSSL 3 (brew install openssl) and run this again.
-  Nothing has been installed."
   else
-    # Nothing here can check it: a stock Mac (its LibreSSL has no Ed25519), or an old system without
-    # OpenSSL 3. Install on the checksums, as every release before signing did, and say so. A signature
-    # that is checked and fails still stops everything above; once installed, every update checks it.
+    # Nothing here can check it: no OpenSSL 3 (or one that fails a test signature: FIPS mode without
+    # Ed25519, a broken OPENSSL_CONF), no perl with Math::BigInt and Digest::SHA, no maple-harness
+    # installed before. Everyone must be able to install (owner, 2026-12-10 and 2026-12-30): it goes on
+    # with the checksums, as every release before signing did, and says so. A signature that is
+    # checked and fails still stops everything above, as does an installed maple-harness's "no"; the
+    # attestation is still required where gh can check it; once installed, every update checks it.
+    why="this machine has no OpenSSL 3"
+    [ "$vrc" -eq 3 ] && why="the OpenSSL 3 here failed a test signature (FIPS mode without Ed25519, OPENSSL_CONF, or a full temporary folder)"
+    [ -z "${MAPLEHARNESS_REQUIRE_SIGNATURE:-}" ] || err "cannot check the release signature: ${why}, no perl that can do it
+  (perl with Math::BigInt and Digest::SHA, which macOS and most Linux systems ship), no maple-harness
+  is installed yet to do it, and MAPLEHARNESS_REQUIRE_SIGNATURE is set.
+
+  Install OpenSSL 3 or perl (brew install openssl; apt, dnf, apk, pacman or zypper install openssl or perl)
+  and run this again.
+  Nothing has been installed."
     SIGNATURE_UNCHECKED=1
-    info "the release signature could not be checked on this machine (that needs OpenSSL 3); going on with its checksums."
-    info "Every update from now on checks the signature itself. To check it here too: brew install openssl, or install OpenSSL 3."
+    printf '%s!%s %s\n' "$RED" "$RESET" "the release signature could not be checked on this machine (${why}, and no perl that can do it); going on with its checksums. They prove the download is whole, not that it came from the project."
+    info "Every update from now on checks the signature itself. To check it here too: install OpenSSL 3 or perl (brew install openssl; apt, dnf, apk, pacman or zypper install openssl or perl)."
   fi
 else
   if [ -z "$SKIP_VERIFY" ] && [ -z "${MAPLEHARNESS_RELEASE_KEYS:-}" ] && case "$RELEASE_KEYS" in *PLACEHOLDER-not-a-release-key*) true ;; *) false ;; esac; then

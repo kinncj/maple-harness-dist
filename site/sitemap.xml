@@ -25,10 +25,12 @@
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/docker.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/dollar-budgets.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/editing-tools.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/editors.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/endpoints.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/get-shit-done-walkthrough.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/get-shit-done.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/getting-started.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/github-cloud-agent.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/glossary.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guardrails.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-auto-mode.html</loc></url>
@@ -46,6 +48,7 @@
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-gsd-new-project.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-gsd-steer.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-handing-off-a-run.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-handoff-machine.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-household-hub.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-install.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-linteh-ci.html</loc></url>
@@ -59,6 +62,7 @@
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-mcp.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-models.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-phone.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-pr-action.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-presets.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-prompts.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-proof.html</loc></url>
@@ -71,10 +75,12 @@
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-sessions.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-settings.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-ship.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-specs.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-team.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-ways-to-run.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guide-work-safely.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/guides.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/headless.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/health.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/herdr.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/how-get-shit-done-works.html</loc></url>
@@ -97,10 +103,13 @@
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/metrics-and-telemetry.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/models.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/more-endpoints.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/more-folders.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/notebooks.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/notes-files-and-resources.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/observability.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/other-tools.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/plan-mode.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/plugins.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/potentially-destructive-mode.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/preferences.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/proof.html</loc></url>
@@ -113,6 +122,7 @@
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/remembear.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/remote-control.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/reviews.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/rewind.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/rpc.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/sandbox.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/saving-tokens.html</loc></url>
@@ -124,6 +134,8 @@
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/sign-in.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/single-sign-on.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/small-models.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/specs.html</loc></url>
+  <url><loc>https://kinncj.github.io/maple-harness-dist/docs/status-line-and-styles.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/subagents.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/teams-and-hubs.html</loc></url>
   <url><loc>https://kinncj.github.io/maple-harness-dist/docs/teams.html</loc></url>
