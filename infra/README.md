@@ -32,12 +32,12 @@ own registry, secrets and databases.
 | `terraform/` | Examples for AWS ECS (Fargate), Google Cloud Run and Azure Container Apps, in central mode. |
 
 From 3.0, the image is published, built from `docker/Dockerfile` for linux/amd64 and linux/arm64, signed (Sigstore
-cosign, keyless) and with an SBOM and build provenance, on Docker Hub (tags `proxy-4.1.3`, `proxy-4.1`, `proxy-latest`: the release without a leading v):
+cosign, keyless) and with an SBOM and build provenance, on Docker Hub (tags `proxy-4.1.4`, `proxy-4.1`, `proxy-latest`: the release without a leading v):
 
 ```sh
 docker pull docker.io/kinncj/maple-harness:proxy-4.1.4
 cosign verify docker.io/kinncj/maple-harness:proxy-4.1.4 \
-  --certificate-identity https://github.com/kinncj/maple-harness-dist/.github/workflows/image.yml@refs/tags/v4.1.3 \
+  --certificate-identity https://github.com/kinncj/maple-harness-dist/.github/workflows/image.yml@refs/tags/v4.1.4 \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
