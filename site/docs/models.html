@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://img.shields.io; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-BF8lQhtgeVCXDlPr5OC9tiAB7YDSzscaFtbbCEHELko='; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Choose a model · Maple Harness docs</title>
-<meta name="description" content="Pick the model that answers your messages, switch at any time with /model, or let auto choose a heavier or lighter one for each message. The list holds what you configured: the models your Copilot pla">
+<meta name="description" content="Pick the model that answers your messages, switch at any time with /model, or let auto choose a heavier or lighter one for each message. The list holds what you configured: the models your accounts ca">
 <meta name="theme-color" content="#E4572E">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../docs/docs.css?v=4ca6dec4">
@@ -33,8 +33,8 @@
 <details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#automatic-choice">Automatic choice</a><ol><li><a href="#auto-in-other-tools-through-the-proxy">Auto in other tools, through the proxy</a></li></ol></li><li><a href="#copilot-auto">Copilot Auto</a></li><li><a href="#copilot-fusion">Copilot Fusion</a></li><li><a href="#a-default-model">A default model</a></li><li><a href="#effort-and-thinking">Effort and thinking</a></li><li><a href="#see-also">See also</a></li></ol></details>
 
 <p class="lede">Pick the model that answers your messages, switch at any time with <code>/model</code>, or let <code>auto</code> choose a heavier or
-lighter one for each message. The list holds what you configured: the models your Copilot plan allows, the ones
-your Anthropic key can call, and whatever your own model servers have loaded.</p>
+lighter one for each message. The list holds what you configured: the models your accounts can call (Bedrock,
+your company's gateway, Claude, Copilot and the rest) and whatever your own model servers have loaded.</p>
 <p>Switch models at any time inside the agent:</p>
 <div class="codeblock"><pre><code class="language-text">/model              pick from a list
 /model gpt-4.1      switch directly

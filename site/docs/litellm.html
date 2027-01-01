@@ -39,8 +39,8 @@ can use the Maple proxy as one of its models.</p>
 <h2 id="in-plain-words">In plain words <a class="anchor" href="#in-plain-words" aria-label="Link to this heading">#</a></h2>
 <ul><li><strong>What it is.</strong> Two ways to combine them. Maple in front: your tools talk to Maple, and Maple sends some models'
 requests to your team's LiteLLM. LiteLLM in front: your team's LiteLLM sends some models' requests to a Maple
-proxy, which serves them from its own accounts (a GitHub Copilot seat, for example).</li><li><strong>Why you want it.</strong> Keep the gateway your team already has, and add what Maple does: Copilot accounts and
-Copilot Fusion, fallbacks between accounts, its budgets, and its usage log.</li><li><strong>What to do.</strong> For Maple in front, add a provider of type <code>litellm</code>. For LiteLLM in front, add a model in
+proxy, which serves them from its own accounts (Amazon Bedrock, a GitHub Copilot seat, a model on your own GPU).</li><li><strong>Why you want it.</strong> Keep the gateway your team already has, and add what Maple does: its accounts (Bedrock, Claude,
+Copilot and Copilot Fusion, your own model servers), fallbacks between them, its budgets, and its usage log.</li><li><strong>What to do.</strong> For Maple in front, add a provider of type <code>litellm</code>. For LiteLLM in front, add a model in
 LiteLLM's <code>config.yaml</code> whose <code>api_base</code> is the Maple proxy's address. Moving over for good? Import the LiteLLM
 config, or a running LiteLLM, with <code>maple-proxy import litellm</code>.</li></ul>
 <p>Pick your way round:</p>

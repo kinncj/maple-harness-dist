@@ -158,11 +158,11 @@ words, and every answer names the model that served it.</p>
 </figure>
 <p>See <a href="auto-mode.html#see-what-it-did">Auto mode</a>.</p>
 <h2 id="one-proxy-for-every-tool">One proxy for every tool <a class="anchor" href="#one-proxy-for-every-tool" aria-label="Link to this heading">#</a></h2>
-<p><strong>What it does.</strong> <code>maple-proxy</code> runs on your machine and holds your sign-ins: GitHub Copilot (Copilot Fusion and
-Copilot Auto included), Claude, Amazon Bedrock, your company's gateway, the clouds, and the model servers on your own
+<p><strong>What it does.</strong> <code>maple-proxy</code> runs on your machine and holds your sign-ins: Amazon Bedrock, your company's gateway,
+Claude, GitHub Copilot (Copilot Fusion and Copilot Auto included), the clouds, and the model servers on your own
 machine. It speaks the OpenAI and Anthropic APIs, so Maple Harness and the other tools you point at it share the
 same accounts, fallbacks, budgets and usage log. <a href="endpoints.html#claude-code">Claude Code</a>, for one, runs on Claude
-models (Opus, Sonnet) from your GitHub Copilot account or your Anthropic API key, or on any other model the proxy
+models (Opus, Sonnet) from Amazon Bedrock, your Anthropic API key or your GitHub Copilot account, or on any other model the proxy
 serves.</p>
 <p><strong>Why it matters.</strong> Set your models up once, in one place, and every tool you use gets the same fallbacks when an
 account runs out, the same budgets and one record of what each tool spent.</p>

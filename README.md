@@ -15,9 +15,12 @@
 <!-- This file is the template for the README of the public binaries repository,
      kinncj/maple-harness-dist. The release workflow renders v4.1.2 and pushes it. -->
 
-Pre-built binaries of **Maple Harness**: a coding agent that works with GitHub Copilot's models, Claude and
-models running on your own machine, a proxy that holds your sign-ins, and a web page for driving a session
-from your phone.
+Pre-built binaries of **Maple Harness**, the harness that gets shit done: tested, verified, shipped. A terminal coding agent for the models you actually use, cloud or
+local, all behind one local proxy that holds your sign-ins: Amazon Bedrock, your company's gateway, Claude,
+GitHub Copilot (Copilot Fusion included), Azure, Google Vertex AI, Gemini, OpenRouter and any OpenAI-compatible
+provider, and local models such as Qwen on vLLM, llama.cpp, Ollama or Lemonade. It proves its work, shows where
+your tokens go, keeps going when an account runs out, and comes with a web page for driving a session from your
+phone. Bring your own models; Maple brings the toque.
 
 This repository holds **binaries and installers only**, plus the built website. It has no source code, no issue
 tracker and no build; releases are published to it automatically. The latest is **v4.1.2**.
@@ -54,19 +57,23 @@ Platforms: macOS (Apple silicon and Intel), Linux (amd64, arm64), Windows (amd64
 
 ## Sign in and connect models
 
-Start the proxy, then sign in or add a model server:
+Start the proxy, open its setup page and connect your models under **Providers**: sign in to an account, add
+your company's gateway, or add a model server. Or from a terminal:
 
 ```sh
 maple-proxy serve                            # then open http://127.0.0.1:11539
-maple-harness auth login github-copilot      # a browser sign-in
 maple-harness auth login claude              # an Anthropic API key
+maple-harness auth login github-copilot      # a browser sign-in
 maple-harness                                # start the agent in your project
 ```
 
 - [Getting started](https://kinncj.github.io/maple-harness-dist/docs/getting-started.html)
-- [Signing in to GitHub Copilot or Claude](https://kinncj.github.io/maple-harness-dist/docs/sign-in.html)
+- [Amazon Bedrock](https://kinncj.github.io/maple-harness-dist/docs/bedrock.html)
+- [Your company's gateway](https://kinncj.github.io/maple-harness-dist/docs/company-gateway.html)
+- [Signing in to Claude, GitHub Copilot and other accounts](https://kinncj.github.io/maple-harness-dist/docs/sign-in.html)
+- [Connecting vLLM, llama.cpp, Ollama, LM Studio or any OpenAI-compatible server](https://kinncj.github.io/maple-harness-dist/docs/endpoints.html)
+- [Running local models well](https://kinncj.github.io/maple-harness-dist/docs/guide-local-models.html)
 - [Setting up the proxy](https://kinncj.github.io/maple-harness-dist/docs/proxy.html)
-- [Connecting Ollama, LM Studio or any OpenAI-compatible endpoint](https://kinncj.github.io/maple-harness-dist/docs/endpoints.html)
 - [Controlling a session from your phone](https://kinncj.github.io/maple-harness-dist/docs/remote-control.html)
 
 ## Update
