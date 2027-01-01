@@ -28,7 +28,7 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/agents-crew-and-runs.html">Agents &amp; automation</a></li><li>Crew and runs</li><li aria-current="page">Specs: where they live and what runs them</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Agents &amp; automation</span><span class="eb">Crew and runs</span><span class="rt" title="Estimated at about 220 words a minute">8 min read</span></p>
+<p class="eyebrow"><span class="eb">Agents &amp; automation</span><span class="eb">Crew and runs</span><span class="rt" title="Estimated at about 220 words a minute">9 min read</span></p>
 <h1 id="specs-where-they-live-and-what-runs-them">Specs: where they live and what runs them <a class="anchor" href="#specs-where-they-live-and-what-runs-them" aria-label="Link to this heading">#</a></h1>
 <details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#what-maple-looks-for">What Maple looks for</a></li><li><a href="#when-there-are-none">When there are none</a></li><li><a href="#cucumber">Cucumber</a><ol><li><a href="#the-interview">The interview</a></li><li><a href="#tools-by-language">Tools by language</a></li><li><a href="#your-preferences-decide-the-order">Your preferences decide the order</a></li><li><a href="#the-setup">The setup</a></li></ol></li><li><a href="#what-uses-it">What uses it</a></li><li><a href="#the-file">The file</a></li><li><a href="#changing-it">Changing it</a></li></ol></details>
 
@@ -39,7 +39,8 @@ project, <code>.mapleharness/specs.yaml</code>.</p>
 <section class="panel panel-plain" aria-labelledby="in-plain-words"><p class="panel-tag" aria-hidden="true">The short version</p>
 <h2 id="in-plain-words">In plain words <a class="anchor" href="#in-plain-words" aria-label="Link to this heading">#</a></h2>
 <ul><li><strong>Your project already has specs?</strong> Maple finds them (feature files, OpenSpec, Spec Kit, Markdown specs), sees how
-they are named and where the step definitions are, and follows that. You are asked nothing.</li><li><strong>No specs yet?</strong> The first time Maple needs to write one, it asks where they should live: <code>features/</code>, <code>specs/</code>,
+they are named, where the step definitions are and what runs them (behave, godog, Cucumber and friends, read from
+your dependency files or from the step files' own imports), and follows that. You are asked nothing.</li><li><strong>No specs yet?</strong> The first time Maple needs to write one, it asks where they should live: <code>features/</code>, <code>specs/</code>,
 <code>docs/specs/</code>, <code>.mapleharness/specs/</code>, or a folder you type. One of them is marked recommended.</li><li><strong>Nobody around?</strong> In a headless run, in yolo mode, or when the question goes unanswered, Maple takes the
 recommended folder, writes it down, and tells you so in its reply. A run never sits waiting, like a Zamboni driver
 who knows the ice won't flood itself.</li><li><strong>Cucumber, if you want it.</strong> When your specs are Gherkin and nothing runs them, Maple offers to set up a runner. A
