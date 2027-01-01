@@ -66,20 +66,20 @@ finishes running requests first; logs are one JSON object per line on standard o
 machines. Pull it, give it a token, start it: there is nothing to build. Two Compose files in <code>infra/docker</code> do this
 for you: the proxy alone, or the proxy with PostgreSQL and Redis.</p>
 <p><strong>Technical.</strong> The image is on Docker Hub with tags that start with <code>proxy-</code> and the release without a leading <code>v</code>:
-one per release (<code>kinncj/maple-harness:proxy-4.1.3</code>), one per minor release (<code>kinncj/maple-harness:proxy-4.1</code>, the
+one per release (<code>kinncj/maple-harness:proxy-4.1.4</code>), one per minor release (<code>kinncj/maple-harness:proxy-4.1</code>, the
 newest <code>4.1.x</code>) and <code>kinncj/maple-harness:proxy-latest</code> (the latest stable release); a pre-release has its own tag
 only. Each image is a
 multi-arch index (<code>linux/amd64</code>, <code>linux/arm64</code>), built by the public repository's <code>image</code> workflow from
 <code>infra/docker/Dockerfile</code> with that release's verified binaries, signed with Sigstore cosign (keyless: the certificate
 names the workflow and the tag), and has an SBOM and build provenance attached.</p>
-<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">docker</span> pull docker.io/kinncj/maple-harness:proxy-4.1.3
+<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">docker</span> pull docker.io/kinncj/maple-harness:proxy-4.1.4
 <span class="t-k">docker</span> pull docker.io/kinncj/maple-harness:proxy-latest   <span class="t-c"># the latest stable release</span></code></pre></div>
 <div class="callout c-important" role="note"><p class="callout-t"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H8l-4 4z"/><path d="M12 7v4M12 13.5v.01"/></svg><span>Pin what you deploy</span></p><p>Pin a release tag, or better its digest, in anything you deploy. <code>proxy-latest</code> moves with every stable release.</p></div>
 <p>To check the signature:</p>
-<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">cosign</span> verify docker.io/kinncj/maple-harness:proxy-4.1.3 \
+<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">cosign</span> verify docker.io/kinncj/maple-harness:proxy-4.1.4 \
   <span class="t-f">--certificate-identity</span> https://github.com/kinncj/maple-harness-dist/.github/workflows/image.yml@refs/tags/v4.1.1 \
   <span class="t-f">--certificate-oidc-issuer</span> https://token.actions.githubusercontent.com
-<span class="t-k">docker</span> buildx imagetools inspect docker.io/kinncj/maple-harness:proxy-4.1.3 <span class="t-f">--format</span> <span class="t-s">'{{ json .SBOM }}'</span> | <span class="t-k">head</span> <span class="t-f">-c</span> 300</code></pre></div>
+<span class="t-k">docker</span> buildx imagetools inspect docker.io/kinncj/maple-harness:proxy-4.1.4 <span class="t-f">--format</span> <span class="t-s">'{{ json .SBOM }}'</span> | <span class="t-k">head</span> <span class="t-f">-c</span> 300</code></pre></div>
 <div class="callout c-note" role="note"><p class="callout-t"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span>Which version to write</span></p><p><code>MAPLE_VERSION</code> names the release. For the <strong>published image</strong> (the quick starts) write it <strong>without</strong> a leading
 <code>v</code>, as its tags are: <code>4.1.1</code> pulls <code>proxy-4.1.3</code>. To <strong>build the image yourself</strong> (<code>compose.yaml</code>, the
 <code>compose.ha*.yaml</code> files, <code>--build-arg</code>) write the release <strong>tag</strong>, <strong>with</strong> its <code>v</code>: <code>v4.1.1</code>. Each Compose
@@ -90,10 +90,10 @@ file's first lines say which one it takes.</p></div>
 <span class="t-k">mkdir</span> <span class="t-f">-p</span> <span class="t-f">-m</span> 700 secrets
 <span class="t-k">printf</span> <span class="t-s">'laptop=%s\n'</span> <span class="t-s">"$(openssl rand -hex 24)"</span> &gt; secrets/proxy_tokens
 <span class="t-k">chmod</span> 644 secrets/*
-<span class="t-k">echo</span> MAPLE_VERSION=4.1.3 &gt; .env
+<span class="t-k">echo</span> MAPLE_VERSION=4.1.4 &gt; .env
 <span class="t-k">docker</span> compose <span class="t-f">-f</span> compose.quickstart.yaml up <span class="t-f">-d</span></code></pre></div>
 <p>Keep <code>MAPLE_VERSION</code> in the <code>.env</code> file next to the Compose file, as here, rather than in front of one command
-(<code>MAPLE_VERSION=4.1.3 docker compose up</code>): Compose reads <code>.env</code> for every command, so <code>docker compose ps</code>, <code>logs</code>,
+(<code>MAPLE_VERSION=4.1.4 docker compose up</code>): Compose reads <code>.env</code> for every command, so <code>docker compose ps</code>, <code>logs</code>,
 <code>exec</code> and <code>run</code> find the same service; a variable in front of <code>up</code> reaches <code>up</code> alone, and the next command stops
 with <code>set MAPLE_VERSION</code>.</p>
 <p>Your tools then use <code>http://127.0.0.1:11535/v1</code> (OpenAI) or <code>http://127.0.0.1:11537</code> (Anthropic) with the token
@@ -106,7 +106,7 @@ instead. Without Compose:</p>
   <span class="t-f">--add-host</span>=host.docker.internal:host-gateway \
   <span class="t-f">-v</span> <span class="t-s">"$PWD/secrets/proxy_tokens:/run/secrets/maple/access.proxy_tokens:ro"</span> \
   <span class="t-f">-p</span> 127.0.0.1:11535:11535 <span class="t-f">-p</span> 127.0.0.1:11537:11537 \
-  docker.io/kinncj/maple-harness:proxy-4.1.3</code></pre></div>
+  docker.io/kinncj/maple-harness:proxy-4.1.4</code></pre></div>
 <p><code>--stop-timeout 600</code> gives running requests the ten minutes the proxy waits for them when it stops (see
 <a href="#health-checks-and-stopping">Health checks and stopping</a>); <code>--add-host</code> lets it reach a model server on this
 machine (<a href="#reach-a-model-server-on-this-machine">Reach a model server on this machine</a>).</p>
@@ -120,7 +120,7 @@ machine, for trying it out.</p>
 <span class="t-k">openssl</span> rand <span class="t-f">-hex</span> 24 &gt; secrets/redis_password
 <span class="t-k">printf</span> <span class="t-s">'redis://:%s@redis:6379/0'</span> <span class="t-s">"$(cat secrets/redis_password)"</span> &gt; secrets/redis_url
 <span class="t-k">chmod</span> 644 secrets/*
-<span class="t-k">echo</span> MAPLE_VERSION=4.1.3 &gt; .env
+<span class="t-k">echo</span> MAPLE_VERSION=4.1.4 &gt; .env
 <span class="t-k">docker</span> compose <span class="t-f">-f</span> compose.quickstart-central.yaml up <span class="t-f">-d</span></code></pre></div>
 <p>The settings are kept in PostgreSQL, starting from the defaults. To replace them with a <code>config.yaml</code> of yours (the
 file's comment has the line):</p>
@@ -141,11 +141,11 @@ three proxies and a load balancer.</p>
 <p>You need Docker with Buildx. Get the samples and build, naming a published release:</p>
 <div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">git</span> clone <span class="t-f">--depth</span> 1 https://github.com/kinncj/maple-harness-dist.git
 <span class="t-k">cd</span> maple-harness-dist/infra/docker
-<span class="t-k">docker</span> buildx build <span class="t-f">--build-arg</span> MAPLE_VERSION=v4.1.3 <span class="t-f">-t</span> maple-proxy:4.1.3 <span class="t-f">--load</span> .</code></pre></div>
+<span class="t-k">docker</span> buildx build <span class="t-f">--build-arg</span> MAPLE_VERSION=v4.1.4 <span class="t-f">-t</span> maple-proxy:4.1.4 <span class="t-f">--load</span> .</code></pre></div>
 <p>For several architectures, pushed to your own registry:</p>
-<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">docker</span> buildx build <span class="t-f">--build-arg</span> MAPLE_VERSION=v4.1.3 \
+<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">docker</span> buildx build <span class="t-f">--build-arg</span> MAPLE_VERSION=v4.1.4 \
   <span class="t-f">--platform</span> linux/amd64,linux/arm64 \
-  <span class="t-f">-t</span> registry.example.com/you/maple-proxy:4.1.3 <span class="t-f">--push</span> .</code></pre></div>
+  <span class="t-f">-t</span> registry.example.com/you/maple-proxy:4.1.4 <span class="t-f">--push</span> .</code></pre></div>
 <p><code>MAPLE_VERSION</code> is required, and here it is the release <strong>tag</strong>, with its <code>v</code> (<code>v4.1.1</code>), so an image is always one
 known release. If a checksum or the signature does not
 match, the build stops with the reason and no image is made. For builds that come out the same every time, pin the
@@ -157,7 +157,7 @@ service <code>healthy</code>, and a service waiting for one does not start; and 
 by digest with a builder of your own first:</p>
 <div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">docker</span> buildx create <span class="t-f">--name</span> maple <span class="t-f">--driver</span> docker-container \
   <span class="t-f">--driver-opt</span> image=docker.io/moby/buildkit:v0.35.1@sha256:baf6138eb8c37644800c7c913fba051e840ebb9ba13eaf92d92ef9a1712d0b4c
-<span class="t-k">echo</span> MAPLE_VERSION=v4.1.3 &gt; .env
+<span class="t-k">echo</span> MAPLE_VERSION=v4.1.4 &gt; .env
 BUILDX_BUILDER=maple docker compose <span class="t-f">-f</span> compose.ha-shared.yaml up <span class="t-f">-d</span> <span class="t-f">--build</span></code></pre></div>
 <h2 id="step-2-run-one-container">Step 2: run one container <a class="anchor" href="#step-2-run-one-container" aria-label="Link to this heading">#</a></h2>
 <p>Make a token for your tools, then start it with the sample <code>compose.yaml</code>, which builds the image (so
@@ -165,7 +165,7 @@ BUILDX_BUILDER=maple docker compose <span class="t-f">-f</span> compose.ha-share
 <div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">mkdir</span> <span class="t-f">-p</span> <span class="t-f">-m</span> 700 secrets
 <span class="t-k">printf</span> <span class="t-s">'laptop=%s\n'</span> <span class="t-s">"$(openssl rand -hex 24)"</span> &gt; secrets/proxy_tokens
 <span class="t-k">chmod</span> 644 secrets/*
-<span class="t-k">echo</span> MAPLE_VERSION=v4.1.3 &gt; .env
+<span class="t-k">echo</span> MAPLE_VERSION=v4.1.4 &gt; .env
 <span class="t-k">docker</span> compose up <span class="t-f">-d</span> <span class="t-f">--build</span></code></pre></div>
 <p>Each line of <code>secrets/proxy_tokens</code> is <code>label=value</code>. The proxy adds each one as an access token with the <code>proxy</code>
 scope at start (once: a token already there is left as it is). The proxy runs as user 65532 in the container, so
@@ -189,7 +189,7 @@ others). To reach the proxy from other machines, publish them on an address of y
   <span class="t-f">--add-host</span>=host.docker.internal:host-gateway \
   <span class="t-f">-v</span> <span class="t-s">"$PWD/secrets/proxy_tokens:/run/secrets/maple/access.proxy_tokens:ro"</span> \
   <span class="t-f">-p</span> 127.0.0.1:11535:11535 <span class="t-f">-p</span> 127.0.0.1:11537:11537 \
-  maple-proxy:4.1.3</code></pre></div>
+  maple-proxy:4.1.4</code></pre></div>
 <h3 id="what-a-start-looks-like">What a start looks like <a class="anchor" href="#what-a-start-looks-like" aria-label="Link to this heading">#</a></h3>
 <p>These lines are from a real start of the binary in a sandbox set up like the container (on other ports; a few lines left out):</p>
 <div class="codeblock"><pre><code class="language-text">$ docker logs maple-proxy
@@ -264,7 +264,7 @@ addresses to <code>127.0.0.1</code>; on a machine that already runs a proxy, giv
   <span class="t-f">-e</span> MAPLE_OPENAI_LISTEN=127.0.0.1:21535 <span class="t-f">-e</span> MAPLE_ANTHROPIC_LISTEN=127.0.0.1:21537 \
   <span class="t-f">-e</span> MAPLE_WEBUI_LISTEN=127.0.0.1:21539 \
   <span class="t-f">-v</span> <span class="t-s">"$PWD/secrets/proxy_tokens:/run/secrets/maple/access.proxy_tokens:ro"</span> \
-  docker.io/kinncj/maple-harness:proxy-4.1.3</code></pre></div>
+  docker.io/kinncj/maple-harness:proxy-4.1.4</code></pre></div>
 <p>The setup page is then at <code>http://127.0.0.1:21539</code> (<code>11539</code> with the default ports, on a machine without a proxy of
 its own). Without host networking, use <code>config.yaml</code> and the CLI.</p>
 <h3 id="reach-a-model-server-on-this-machine">Reach a model server on this machine <a class="anchor" href="#reach-a-model-server-on-this-machine" aria-label="Link to this heading">#</a></h3>
@@ -350,7 +350,7 @@ share and how they behave; the same applies here. There are three samples:</p>
 <span class="t-k">printf</span> <span class="t-s">'redis://:%s@redis:6379/0'</span> <span class="t-s">"$(cat secrets/redis_password)"</span> &gt; secrets/redis_url
 <span class="t-k">cp</span> /path/to/your/config.yaml config.yaml      <span class="t-c"># the settings to start from</span>
 <span class="t-k">chmod</span> 644 secrets/*
-<span class="t-k">echo</span> MAPLE_VERSION=v4.1.3 &gt; .env             <span class="t-c"># these files build the image: the release tag, with its v</span>
+<span class="t-k">echo</span> MAPLE_VERSION=v4.1.4 &gt; .env             <span class="t-c"># these files build the image: the release tag, with its v</span>
 <span class="t-k">docker</span> compose <span class="t-f">-f</span> compose.ha-shared.yaml up <span class="t-f">-d</span> <span class="t-f">--build</span></code></pre></div>
 <p>A provider key your <code>config.yaml</code> refers to is a secret file too, mounted in <strong>every</strong> replica: the
 <code>provider_openai</code> lines of the file, as in <a href="#add-a-provider-its-key-as-a-mounted-secret">Add a provider</a>. The three

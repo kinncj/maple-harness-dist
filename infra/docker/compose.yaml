@@ -6,7 +6,7 @@
 #
 #   mkdir -p -m 700 secrets && printf 'laptop=%s\n' "$(openssl rand -hex 24)" > secrets/proxy_tokens
 #   chmod 644 secrets/*      # the proxy reads them as user 65532; the folder stays private
-#   echo MAPLE_VERSION=v4.1.3 > .env
+#   echo MAPLE_VERSION=v4.1.4 > .env
 #   docker compose up -d --build
 #   # With Podman, build with a BuildKit pinned by digest (BUILDX_BUILDER; the Docker page has the line)
 #
