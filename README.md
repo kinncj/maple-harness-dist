@@ -67,7 +67,7 @@ maple-harness auth login github-copilot      # a browser sign-in
 maple-harness                                # start the agent in your project
 ```
 
-- [Getting started](https://kinncj.github.io/maple-harness-dist/docs/getting-started.html)
+- [Install and first run](https://kinncj.github.io/maple-harness-dist/docs/guide-install.html), then [your first session](https://kinncj.github.io/maple-harness-dist/docs/guide-first-session.html)
 - [Amazon Bedrock](https://kinncj.github.io/maple-harness-dist/docs/bedrock.html)
 - [Your company's gateway](https://kinncj.github.io/maple-harness-dist/docs/company-gateway.html)
 - [Signing in to Claude, GitHub Copilot and other accounts](https://kinncj.github.io/maple-harness-dist/docs/sign-in.html)
