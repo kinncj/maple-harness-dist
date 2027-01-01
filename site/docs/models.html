@@ -28,7 +28,7 @@
 <main id="main" class="doc" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><div class="mset m-single"><ol><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/proxy.html">Models and the proxy</a></li><li>Choose a model</li><li aria-current="page">Choose a model</li></ol></div></nav>
 <article>
-<p class="eyebrow"><span class="eb">Models and the proxy</span><span class="eb">Choose a model</span><span class="rt" title="Estimated at about 220 words a minute">17 min read</span></p>
+<p class="eyebrow"><span class="eb">Models and the proxy</span><span class="eb">Choose a model</span><span class="rt" title="Estimated at about 220 words a minute">16 min read</span></p>
 <h1 id="choose-a-model">Choose a model <a class="anchor" href="#choose-a-model" aria-label="Link to this heading">#</a></h1>
 <details class="toc-inline"><summary>On this page</summary><ol><li><a href="#in-plain-words">In plain words</a></li><li><a href="#automatic-choice">Automatic choice</a><ol><li><a href="#auto-in-other-tools-through-the-proxy">Auto in other tools, through the proxy</a></li></ol></li><li><a href="#copilot-auto">Copilot Auto</a></li><li><a href="#copilot-fusion">Copilot Fusion</a></li><li><a href="#a-default-model">A default model</a></li><li><a href="#effort-and-thinking">Effort and thinking</a></li><li><a href="#see-also">See also</a></li></ol></details>
 
@@ -138,9 +138,9 @@ header and the <code>model</code> column of the usage log show the chosen model,
 <code>github-copilot/auto</code>, and <code>X-Maple-Router</code> says which models Copilot offered and whether it chose one for this
 request or the account's default model was used. With the proxy's log on, each request's line reads, for example,
 <code>github-copilot/auto→claude-sonnet-5@github-copilot</code>. See <a href="proxy.html#see-what-auto-chose">See what auto chose</a>.</li><li><strong>Its limits</strong> are those of the smallest model Copilot may choose for your account, so a long conversation is kept
-to a size every one of them can take.</li><li><strong>It relies on a part of Copilot that GitHub does not document</strong>, the same one GitHub's own editors use. It may
-change without notice. If Copilot does not say which model to use for a request, the proxy uses the model your
-account's automatic selection names by default, so the request still gets an answer.</li></ul>
+to a size every one of them can take.</li><li><strong>It uses the same automatic selection GitHub's own editors use.</strong> If Copilot does not say which model to use for
+a request, the proxy uses the model your account's automatic selection names by default, so the request still gets
+an answer.</li></ul>
 <h2 id="copilot-fusion">Copilot Fusion <a class="anchor" href="#copilot-fusion" aria-label="Link to this heading">#</a></h2>
 <p><strong>In plain words.</strong> Copilot Fusion is GitHub Copilot's newer automatic mode. Instead of you picking a model, Copilot
 plans each task: for most tasks one model does the work; for harder ones a model does the work, a second look
@@ -205,8 +205,7 @@ task can cost more than with one model. Copilot counts a review as a request of 
 apps.</li><li><strong>Copilot's discount applies</strong>, and is read from what Copilot charged (see <a href="proxy.html#discounts">Discounts</a>).</li><li><strong>Things to know:</strong> with <code>fusion_review_reads</code> off, or a tool with no read-only tools, a review sees the task's
 commands and their results, not your files. A model that took over continues from the files as they are; nothing a draft changed is undone (Copilot's
 own apps work the same way: the model that takes over is given the review's reasons and fixes what needs fixing). Fusion's limits are those of the smallest
-model it may use. Like Copilot Auto, it relies on a part of Copilot that GitHub does not document, which may change
-without notice. If Copilot cannot plan a task (it refuses, or answers in a way Maple cannot carry out), the task
+model it may use. If Copilot cannot plan a task (it refuses, or answers in a way Maple cannot carry out), the task
 goes through Copilot Auto instead of failing and is billed as Copilot Auto. It says so everywhere: Maple Harness's
 story of the turn ("Copilot could not plan it, so Copilot Auto answered"), the usage log (<code>fusion_phase</code> and
 <code>fusion_outcome</code> are <code>fallback</code>), the setup page, and <code>X-Maple-Router</code> ("in place of Copilot Fusion High, because

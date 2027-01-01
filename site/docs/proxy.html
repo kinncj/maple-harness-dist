@@ -1057,7 +1057,7 @@ network and your settings folder, and runs as you (the key is readable only by i
   <span class="t-f">-e</span> MAPLE_OPENAI_LISTEN=127.0.0.1:11535 <span class="t-f">-e</span> MAPLE_ANTHROPIC_LISTEN=127.0.0.1:11537 \
   <span class="t-f">-e</span> MAPLE_WEBUI_LISTEN=127.0.0.1:11539 \
   <span class="t-f">-v</span> <span class="t-s">"$HOME/.config/maple-harness:/data/config/maple-harness"</span> \
-  docker.io/kinncj/maple-harness:proxy-4.1.4</code></pre></div>
+  docker.io/kinncj/maple-harness:proxy-4.1.5</code></pre></div>
 <p>With host networking the image's defaults would listen on every interface: the three <code>-e</code> lines keep it on this
 machine. Stop a proxy installed as a program first, as it uses the same ports.</p>
 <p>This shares your whole settings folder with the container, sign-ins included. A container on its own network

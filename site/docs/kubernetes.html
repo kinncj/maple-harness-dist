@@ -63,14 +63,14 @@ keeps its data (no PostgreSQL), plus the MCP hub, the usage lake jobs,
 Prometheus scraping and cloud workload identity, each switched on in the values. It never holds a secret: you
 create the Secrets, the chart names them.</p>
 <p><strong>Technical.</strong> The chart is <code>oci://registry-1.docker.io/kinncj/maple-proxy</code> on Docker Hub, one version per release
-from 3.0.1 (chart <code>4.1.4</code> runs the <code>docker.io/kinncj/maple-harness:proxy-4.1.4</code> image, pinned by its digest), signed with Sigstore cosign like the image; its source is <code>infra/helm/maple-proxy</code>, with every
+from 3.0.1 (chart <code>4.1.5</code> runs the <code>docker.io/kinncj/maple-harness:proxy-4.1.5</code> image, pinned by its digest), signed with Sigstore cosign like the image; its source is <code>infra/helm/maple-proxy</code>, with every
 setting described in its <code>values.yaml</code>. It needs Kubernetes 1.30 or later.</p>
 <div class="tablewrap"><table><thead><tr><th>Values</th><th>Same as</th><th>What runs</th></tr></thead><tbody><tr><td><code>mode: disk</code> (the default)</td><td><code>config/single</code></td><td>One replica, its state on a PersistentVolumeClaim (kept when the release is uninstalled)</td></tr><tr><td><code>mode: central</code>, <code>settings.source: central</code> (the default for central)</td><td><code>config/ha-shared</code></td><td>Several replicas, settings kept in PostgreSQL, <code>config</code> copied in once</td></tr><tr><td><code>mode: central</code>, <code>settings.source: file</code></td><td><code>config/ha</code></td><td>Several replicas, <code>config</code> as the settings every replica runs, read-only on the page</td></tr><tr><td><code>mode: redis</code></td><td><code>config/ha-redis</code></td><td>Several replicas sharing one durable Redis and no PostgreSQL (<a href="#storage-mode-redis-with-helm">below</a>)</td></tr><tr><td><code>postgres.enabled</code>, <code>redis.enabled</code></td><td><code>manifest/postgres</code>, <code>manifest/redis</code> (<code>manifest/redis-durable</code> in <code>mode: redis</code>)</td><td>One PostgreSQL (central mode only) and one Redis <strong>for trying it out</strong>, each reachable only from the proxy (NetworkPolicy)</td></tr><tr><td><code>mcpHub.enabled</code></td><td><code>manifest/maple-mcp-hub</code></td><td>The MCP hub as one replica, with its own Secret (the chart refuses the proxy's), reachable from its own namespace only unless you list more (<code>mcpHub.networkPolicy.from</code>)</td></tr><tr><td><code>lake.enabled</code></td><td><code>config/ha-lake</code></td><td>The hourly and daily usage lake jobs</td></tr><tr><td><code>metrics.serviceMonitor.enabled</code></td><td><code>config/metrics</code></td><td>A ServiceMonitor with a metrics-scope token</td></tr><tr><td><code>serviceAccount.annotations</code></td><td><code>config/cloud-identity/*</code></td><td>Workload identity on EKS, GKE or AKS</td></tr><tr><td><code>networkPolicy.enabled</code></td><td></td><td>Only the peers you list reach the proxy's ports</td></tr></tbody></table></div>
 <p>One replica:</p>
 <div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">kubectl</span> create namespace maple
 <span class="t-k">printf</span> <span class="t-s">'laptop=%s\n'</span> <span class="t-s">"$(openssl rand -hex 24)"</span> &gt; proxy_tokens
 <span class="t-k">kubectl</span> <span class="t-f">-n</span> maple create secret generic maple-proxy <span class="t-f">--from-file</span>=access.proxy_tokens=./proxy_tokens
-<span class="t-k">helm</span> install maple-proxy oci://registry-1.docker.io/kinncj/maple-proxy <span class="t-f">--version</span> 4.1.4 \
+<span class="t-k">helm</span> install maple-proxy oci://registry-1.docker.io/kinncj/maple-proxy <span class="t-f">--version</span> 4.1.5 \
   <span class="t-f">-n</span> maple <span class="t-f">--set</span> existingSecret=maple-proxy
 <span class="t-k">kubectl</span> <span class="t-f">-n</span> maple rollout status deploy/maple-proxy</code></pre></div>
 <p>Several replicas with the sample databases (for trying it out; in production leave <code>postgres</code> and <code>redis</code> off and
@@ -84,7 +84,7 @@ put your managed services' addresses in the Secret):</p>
 <span class="t-k">kubectl</span> <span class="t-f">-n</span> maple create secret generic maple-proxy <span class="t-f">--from-file</span>=access.proxy_tokens=./proxy_tokens \
   <span class="t-f">--from-file</span>=storage.postgres_dsn=./postgres_dsn <span class="t-f">--from-file</span>=storage.redis_url=./redis_url \
   <span class="t-f">--from-file</span>=storage.key=./storage_key
-<span class="t-k">helm</span> install maple-proxy oci://registry-1.docker.io/kinncj/maple-proxy <span class="t-f">--version</span> 4.1.4 <span class="t-f">-n</span> maple \
+<span class="t-k">helm</span> install maple-proxy oci://registry-1.docker.io/kinncj/maple-proxy <span class="t-f">--version</span> 4.1.5 <span class="t-f">-n</span> maple \
   <span class="t-f">--set</span> mode=central <span class="t-f">--set</span> replicaCount=3 <span class="t-f">--set</span> existingSecret=maple-proxy \
   <span class="t-f">--set</span> postgres.enabled=true <span class="t-f">--set</span> postgres.existingSecret=maple-postgres \
   <span class="t-f">--set</span> redis.enabled=true <span class="t-f">--set</span> redis.existingSecret=maple-redis</code></pre></div>
@@ -93,8 +93,8 @@ put your managed services' addresses in the Secret):</p>
 central mode, PostgreSQL in storage mode redis. The release's notes (<code>helm status maple-proxy -n maple</code>) give the addresses and the setup page's port
 forward. Upgrade with <code>helm upgrade</code> and the next version; everything under <a href="#several-replicas">Several replicas</a>
 (upgrades, backups, settings) applies as written. To check the chart's signature, as for the image:</p>
-<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">cosign</span> verify docker.io/kinncj/maple-proxy:4.1.4 \
-  <span class="t-f">--certificate-identity</span> https://github.com/kinncj/maple-harness-dist/.github/workflows/image.yml@refs/tags/v4.1.4 \
+<div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">cosign</span> verify docker.io/kinncj/maple-proxy:4.1.5 \
+  <span class="t-f">--certificate-identity</span> https://github.com/kinncj/maple-harness-dist/.github/workflows/image.yml@refs/tags/v4.1.5 \
   <span class="t-f">--certificate-oidc-issuer</span> https://token.actions.githubusercontent.com</code></pre></div>
 <h3 id="storage-mode-redis-with-helm">Storage mode redis with Helm <a class="anchor" href="#storage-mode-redis-with-helm" aria-label="Link to this heading">#</a></h3>
 <p><strong>In plain words.</strong> Pick <code>mode: redis</code> when you want several replicas but do not want to run PostgreSQL, and
@@ -116,7 +116,7 @@ With the sample Redis:</p>
 <span class="t-k">openssl</span> rand <span class="t-f">-hex</span> 32 &gt; storage_key
 <span class="t-k">kubectl</span> <span class="t-f">-n</span> maple create secret generic maple-proxy <span class="t-f">--from-file</span>=access.proxy_tokens=./proxy_tokens \
   <span class="t-f">--from-file</span>=storage.redis_url=./redis_url <span class="t-f">--from-file</span>=storage.key=./storage_key
-<span class="t-k">helm</span> install maple-proxy oci://registry-1.docker.io/kinncj/maple-proxy <span class="t-f">--version</span> 4.1.4 <span class="t-f">-n</span> maple \
+<span class="t-k">helm</span> install maple-proxy oci://registry-1.docker.io/kinncj/maple-proxy <span class="t-f">--version</span> 4.1.5 <span class="t-f">-n</span> maple \
   <span class="t-f">--set</span> mode=redis <span class="t-f">--set</span> replicaCount=3 <span class="t-f">--set</span> existingSecret=maple-proxy \
   <span class="t-f">--set</span> persistence.data.size=1Gi \
   <span class="t-f">--set</span> redis.enabled=true <span class="t-f">--set</span> redis.existingSecret=maple-redis
@@ -128,17 +128,17 @@ replicas' claims (<code>data-maple-proxy-0</code>, <code>-1</code>, ...) when yo
 on its old claim still notices a Redis that lost its data. Back up the Redis claim's data folder (its
 <code>appendonlydir</code>).</p>
 <h2 id="one-replica">One replica <a class="anchor" href="#one-replica" aria-label="Link to this heading">#</a></h2>
-<p><strong>1. Choose the image.</strong> From 3.0, use the published one, <code>docker.io/kinncj/maple-harness:proxy-4.1.4</code> (the tag is
+<p><strong>1. Choose the image.</strong> From 3.0, use the published one, <code>docker.io/kinncj/maple-harness:proxy-4.1.5</code> (the tag is
 <code>proxy-</code> and the release without a leading <code>v</code>): the samples name it already, so pin the release you run in step 2
 and skip this step. Or build and push your own (see <a href="docker.html#step-1-build-the-image">Docker</a>; there
 <code>MAPLE_VERSION</code> is the release tag, with its <code>v</code>):</p>
 <div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">git</span> clone <span class="t-f">--depth</span> 1 https://github.com/kinncj/maple-harness-dist.git
 <span class="t-k">cd</span> maple-harness-dist/infra/docker
-<span class="t-k">docker</span> buildx build <span class="t-f">--build-arg</span> MAPLE_VERSION=v4.1.4 <span class="t-f">--platform</span> linux/amd64,linux/arm64 \
-  <span class="t-f">-t</span> registry.example.com/you/maple-proxy:4.1.4 <span class="t-f">--push</span> .</code></pre></div>
+<span class="t-k">docker</span> buildx build <span class="t-f">--build-arg</span> MAPLE_VERSION=v4.1.5 <span class="t-f">--platform</span> linux/amd64,linux/arm64 \
+  <span class="t-f">-t</span> registry.example.com/you/maple-proxy:4.1.5 <span class="t-f">--push</span> .</code></pre></div>
 <p><strong>2. Set the image and the secrets.</strong> In <code>config/single</code>:</p>
 <div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">cd</span> ../config/single
-<span class="t-k">kustomize</span> edit set image maple-proxy=docker.io/kinncj/maple-harness:proxy-4.1.4   <span class="t-c"># or the image you built</span></code></pre></div>
+<span class="t-k">kustomize</span> edit set image maple-proxy=docker.io/kinncj/maple-harness:proxy-4.1.5   <span class="t-c"># or the image you built</span></code></pre></div>
 <p>Edit <code>manifest/maple-proxy/secret.example.yaml</code> (or create the Secret <code>maple-proxy</code> from your secret manager): the
 key <code>access.proxy_tokens</code> holds one <code>label=value</code> per line, the tokens your tools use (with <code>mh_</code> in front). Each key
 of the Secret is a file in <code>/run/secrets/maple</code>, read-only.</p>
@@ -175,7 +175,7 @@ recommendation.</p>
 the recommended one, builds on it and keeps the settings in PostgreSQL (see
 <a href="#run-several-replicas-how-settings-reach-every-replica">how settings reach every replica</a>):</p>
 <div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">cd</span> config/ha
-<span class="t-k">kustomize</span> edit set image maple-proxy=docker.io/kinncj/maple-harness:proxy-4.1.4</code></pre></div>
+<span class="t-k">kustomize</span> edit set image maple-proxy=docker.io/kinncj/maple-harness:proxy-4.1.5</code></pre></div>
 <p>Edit the Secret patch in <code>kustomization.yaml</code> (and <code>manifest/postgres/service.yaml</code>'s password, the same in both):</p>
 <div class="tablewrap"><table><thead><tr><th>Secret key</th><th>What it holds</th></tr></thead><tbody><tr><td><code>storage.postgres_dsn</code></td><td><code>postgres://user:password@host:5432/db?sslmode=require</code></td></tr><tr><td><code>storage.redis_url</code></td><td><code>redis://:password@host:6379/0</code>, or <code>rediss://</code> for TLS</td></tr><tr><td><code>storage.key</code></td><td>The storage key, <code>storage.encryption_key</code> (<code>MAPLE_STORAGE_KEY</code>, read from this Secret key as <code>${secret:storage/key}</code>): 64 hex characters (<code>openssl rand -hex 32</code>). It encrypts what goes to Redis and signs the shared settings</td></tr><tr><td><code>proxy.request_hash_salt</code>, <code>embeddings.cache_key</code>, <code>events.fingerprint_key</code></td><td>Optional. Left out, each is derived from <code>storage.key</code>, so every replica has the same ones and the shared caches work across replicas. If you set them, 64 hex characters each, the same for every replica: a replica refuses to start with a placeholder such as <code>REPLACE-ME</code>, or with values other than those of a replica that is running (to change them, stop every replica first; <code>storage.key</code> changes without stopping, see <a href="#change-the-storage-key">Change the storage key</a>)</td></tr></tbody></table></div>
 <p>The Deployment refers to them as <code>${secret:storage/postgres_dsn}</code> and so on, never by value. Then:</p>
@@ -252,7 +252,7 @@ reported.</p>
 <ol class="steps"><li><p>Put your starting <code>config.yaml</code> in <code>manifest/maple-proxy/configmap.yaml</code>: it is copied into PostgreSQL at the first
 start (<code>MAPLE_SETTINGS_SEED</code>).</p></li><li><p>Edit the Secret patch in <code>config/ha/kustomization.yaml</code> (<code>config/ha-shared</code> builds on it), then:</p>
 <div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">cd</span> config/ha-shared
-<span class="t-k">kustomize</span> edit set image maple-proxy=docker.io/kinncj/maple-harness:proxy-4.1.4
+<span class="t-k">kustomize</span> edit set image maple-proxy=docker.io/kinncj/maple-harness:proxy-4.1.5
 <span class="t-k">kubectl</span> apply <span class="t-f">-k</span> .
 <span class="t-k">kubectl</span> <span class="t-f">-n</span> maple rollout status deploy/maple-proxy</code></pre></div></li><li><p>Open the setup page of any replica (see <a href="#on-the-setup-page">On the setup page</a>), change a setting, and check
 <strong>Data &amp; storage</strong>: <strong>Settings</strong> says kept in PostgreSQL, <strong>This replica's settings</strong> says the store's current
@@ -585,7 +585,7 @@ append-only file, <code>noeviction</code> and a PersistentVolumeClaim; for tryin
 run as a StatefulSet too, so each keeps its data folder on a volume of its own (see below why that matters). The
 Helm chart does the same with <code>mode: redis</code> (<a href="#storage-mode-redis-with-helm">Storage mode redis with Helm</a>):</p>
 <div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">cd</span> config/ha-redis
-<span class="t-k">kustomize</span> edit set image maple-proxy=docker.io/kinncj/maple-harness:proxy-4.1.4
+<span class="t-k">kustomize</span> edit set image maple-proxy=docker.io/kinncj/maple-harness:proxy-4.1.5
 <span class="t-c"># the Secret patch: storage.redis_url (redis://maple:password@redis:6379/0, or rediss:// for TLS) and storage.key</span>
 <span class="t-c"># manifest/redis-durable/service.yaml: the same Redis password</span>
 <span class="t-k">kubectl</span> apply <span class="t-f">-k</span> .

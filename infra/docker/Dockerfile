@@ -1,10 +1,10 @@
 # maple-proxy in a container, built from a published release (nothing is compiled here):
 #
-#   docker buildx build --build-arg MAPLE_VERSION=v4.1.4 \
-#     --platform linux/amd64,linux/arm64 -t registry.example.com/you/maple-proxy:4.1.4 --push .
+#   docker buildx build --build-arg MAPLE_VERSION=v4.1.5 \
+#     --platform linux/amd64,linux/arm64 -t registry.example.com/you/maple-proxy:4.1.5 --push .
 #
 # MAPLE_VERSION is the release TAG, with its leading v (v4.1.3). The published image on Docker Hub
-# is tagged without it: docker.io/kinncj/maple-harness:proxy-4.1.4.
+# is tagged without it: docker.io/kinncj/maple-harness:proxy-4.1.5.
 #
 # The build stage downloads maple-proxy_linux_<arch> from the release, and refuses it unless its
 # checksum is in the release's SHA256SUMS and, for a signed release, that file's signature verifies

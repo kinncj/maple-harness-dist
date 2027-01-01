@@ -23,7 +23,7 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       containers:
         - name: maple-proxy
-          # Set with: kustomize edit set image maple-proxy=docker.io/kinncj/maple-harness:proxy-4.1.4
+          # Set with: kustomize edit set image maple-proxy=docker.io/kinncj/maple-harness:proxy-4.1.5
           image: maple-proxy
           args: ["serve"]
           ports:

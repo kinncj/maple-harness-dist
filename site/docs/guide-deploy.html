@@ -61,10 +61,10 @@ log in again; <code>service start proxy</code> starts it now.</p></li><li><p>On 
 <span class="t-k">mkdir</span> <span class="t-f">-p</span> <span class="t-f">-m</span> 700 secrets
 <span class="t-k">printf</span> <span class="t-s">'laptop=%s\n'</span> <span class="t-s">"$(openssl rand -hex 24)"</span> &gt; secrets/proxy_tokens
 <span class="t-k">chmod</span> 644 secrets/*
-<span class="t-k">echo</span> MAPLE_VERSION=4.1.4 &gt; .env</code></pre></div></li><li><p>Start it with the published image (Intel/AMD and ARM):</p>
+<span class="t-k">echo</span> MAPLE_VERSION=4.1.5 &gt; .env</code></pre></div></li><li><p>Start it with the published image (Intel/AMD and ARM):</p>
 <div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">docker</span> compose <span class="t-f">-f</span> compose.quickstart.yaml up <span class="t-f">-d</span></code></pre></div></li><li><p>Check it: <code>curl http://127.0.0.1:11535/healthz</code> answers <code>ok</code>, and <code>/readyz</code> answers <code>ok</code> once providers are loaded.
 The image's own health check runs <code>maple-proxy healthcheck</code>.</p></li><li><p>Your tools use <code>http://127.0.0.1:11535/v1</code> (OpenAI) or <code>http://127.0.0.1:11537</code> (Anthropic), with the token after
-<code>laptop=</code>, with <code>mh_</code> in front. The ports are published on <code>127.0.0.1</code> only.</p></li><li><p>Pin what you deploy: a release tag such as <code>docker.io/kinncj/maple-harness:proxy-4.1.4</code>, or its digest, never
+<code>laptop=</code>, with <code>mh_</code> in front. The ports are published on <code>127.0.0.1</code> only.</p></li><li><p>Pin what you deploy: a release tag such as <code>docker.io/kinncj/maple-harness:proxy-4.1.5</code>, or its digest, never
 <code>proxy-latest</code> alone.</p></li><li><p>Add providers with their keys as mounted secrets (<a href="docker.html#add-a-provider-its-key-as-a-mounted-secret">Add a provider</a>),
 The setup page listens only on the container's own loopback address; on Linux, host networking makes it reachable
 from your browser (<a href="docker.html#the-setup-page-from-your-browser">The setup page from your browser</a>).</p></li></ol>
@@ -73,7 +73,7 @@ from your browser (<a href="docker.html#the-setup-page-from-your-browser">The se
 <div class="codeblock"><span class="lang">Shell</span><pre><code class="language-sh"><span class="t-k">kubectl</span> create namespace maple
 <span class="t-k">printf</span> <span class="t-s">'laptop=%s\n'</span> <span class="t-s">"$(openssl rand -hex 24)"</span> &gt; proxy_tokens
 <span class="t-k">kubectl</span> <span class="t-f">-n</span> maple create secret generic maple-proxy <span class="t-f">--from-file</span>=access.proxy_tokens=./proxy_tokens
-<span class="t-k">helm</span> install maple-proxy oci://registry-1.docker.io/kinncj/maple-proxy <span class="t-f">--version</span> 4.1.4 \
+<span class="t-k">helm</span> install maple-proxy oci://registry-1.docker.io/kinncj/maple-proxy <span class="t-f">--version</span> 4.1.5 \
   <span class="t-f">-n</span> maple <span class="t-f">--set</span> existingSecret=maple-proxy
 <span class="t-k">kubectl</span> <span class="t-f">-n</span> maple rollout status deploy/maple-proxy</code></pre></div></li><li><p>The chart never holds a secret: you create the Secrets, the chart names them.</p></li><li><p>Several replicas: <code>mode: central</code> in the values, with PostgreSQL for the durable data and Redis for sessions and
 shared state, and a storage key that encrypts what they hold. The setup page's <strong>Data &amp; storage</strong> page says whether
