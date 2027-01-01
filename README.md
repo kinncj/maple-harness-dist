@@ -13,7 +13,7 @@
 </p>
 
 <!-- This file is the template for the README of the public binaries repository,
-     kinncj/maple-harness-dist. The release workflow renders v4.1.2 and pushes it. -->
+     kinncj/maple-harness-dist. The release workflow renders v4.1.3 and pushes it. -->
 
 Pre-built binaries of **Maple Harness**, the harness that gets shit done: tested, verified, shipped. A terminal coding agent for the models you actually use, cloud or
 local, all behind one local proxy that holds your sign-ins: Amazon Bedrock, your company's gateway, Claude,
@@ -23,7 +23,7 @@ your tokens go, keeps going when an account runs out, and comes with a web page 
 phone. Bring your own models; Maple brings the toque.
 
 This repository holds **binaries and installers only**, plus the built website. It has no source code, no issue
-tracker and no build; releases are published to it automatically. The latest is **v4.1.2**.
+tracker and no build; releases are published to it automatically. The latest is **v4.1.3**.
 
 **Website and documentation: <https://kinncj.github.io/maple-harness-dist/>**  ·  **Downloads: [latest release](https://github.com/kinncj/maple-harness-dist/releases/latest)**
 
