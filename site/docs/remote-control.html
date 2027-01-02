@@ -61,7 +61,9 @@ using the machine's Tailscale name (the certificate does not match a bare IP add
 and sign in from inside it: tap <strong>Scan QR code</strong> or type the code. Then turn on notifications below.</li></ol>
 <p>Without Tailscale, the gateway serves a self-signed certificate on your local network. The phone warns once;
 compare the certificate fingerprint it shows with the one printed on the computer (under the pairing code, and
-in <code>maple-harness gateway status</code>) before you continue.
+in <code>maple-harness gateway status</code>) before you continue. The pairing link and QR code carry that fingerprint too
+(the <code>fp=</code> part after the code), so an app that pins certificates checks this machine's for you and nobody types 64
+characters on a phone keyboard; a browser simply ignores it.
 Everything works except notifications with the page closed, which browsers refuse on a self-signed
 certificate. Never forward the port through your router to the internet.</p>
 <h2 id="sharing-a-session">Sharing a session <a class="anchor" href="#sharing-a-session" aria-label="Link to this heading">#</a></h2>
