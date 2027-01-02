@@ -351,6 +351,9 @@ or token.</p>
 <img class="shot shot-light" src="../img/docs/remote-share-device-qr-light.webp" alt="After Continue and Yes, make a pairing link, the Share this session sheet shows a QR code with no link or code beside it, a note to scan it with the device&#x27;s camera or choose Scan QR in the Maple app within 5 minutes, and Shared now listing work phone, device, this session only, link not opened yet." width="560" height="1290" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/remote-share-device-qr-dark.webp" alt="After Continue and Yes, make a pairing link, the Share this session sheet shows a QR code with no link or code beside it, a note to scan it with the device&#x27;s camera or choose Scan QR in the Maple app within 5 minutes, and Shared now listing work phone, device, this session only, link not opened yet." width="560" height="1290" loading="lazy" decoding="async">
 <figcaption>The device pairs by scanning this QR code; the code is not shown as text. A demo setup.</figcaption>
 </figure>
+<p>Tick <strong>Pair by typing a code instead of scanning a QR code</strong> and the sheet shows the link and, under it, the code to
+type on the device. On a gateway with its own self-signed certificate it also shows the certificate fingerprint
+under the code, the one the link and QR code carry, in case the device asks for it.</p>
 <p>From a terminal, inside the session itself, <code>/remote share --device</code> does the same: it prints the QR code only
 (widen the window if it does not fit), asks for <code>--confirm</code>, and for <code>--confirm-unattended</code> too when the session is
 in auto or yolo. <code>--typed</code> prints a link and a code to type instead. A device made from the terminal is announced
