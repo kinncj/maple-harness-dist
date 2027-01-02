@@ -272,8 +272,8 @@ workspaces. A machine with no remote workspaces has nothing to show that way.</p
 <p>A machine beside a proxy that is <a href="chaining.html">chained</a> to the hub needs nothing more: with <code>via: parent</code> (the
 default) its proxy lists it at the hub, and the card says <strong>Through 1 proxy below this one</strong>. <code>via: local</code> keeps the
 machine to its own proxy's machines page, when that proxy has one. The proxy below needs no setting of its own for
-this; its link to the hub is the chain it already has. A machine is named on the list by <code>remote.relay.name</code>, or
-its host name.</p>
+this; its link to the hub is the chain it already has. A machine is named on the list by <code>remote.relay.name</code>, else
+<code>remote.machine_name</code>, else its host name.</p>
 <h2 id="a-page-the-hub-cannot-change">A page the hub cannot change <a class="anchor" href="#a-page-the-hub-cannot-change" aria-label="Link to this heading">#</a></h2>
 <p>In plain words: the machines page normally comes from the hub. Your phone's key never leaves it, and what you send
 is sealed from the page to each machine, but the page's own code comes from the hub. If you would rather the hub had
