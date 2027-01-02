@@ -105,9 +105,13 @@ still running, so a long one cannot hold off every other session.</p>
 cleaned of anything a terminal would act on, shortened, and the command is shown in quotes.</p>
 <p>A slot held by a session that ended, however it ended (closed, crashed, killed), is free again at once.</p>
 <h2 id="change-the-caps">Change the caps <a class="anchor" href="#change-the-caps" aria-label="Link to this heading">#</a></h2>
-<ol class="steps"><li>In a session, type <code>/settings</code>, then <code>limits</code> to filter the menu. Each cap shows its value, what it does and what
-it accepts.</li><li>Press <code>Enter</code> on one, type the new value (empty goes back to the default), and <code>Enter</code> again: it is saved to your
-own <code>config.yaml</code>.</li><li>Start a new session: the caps are read when a session starts.</li></ol>
+<ol class="steps"><li><p>In a session, type <code>/settings</code>, then <code>limits</code> to filter the menu. Each cap shows its value, what it does and what
+it accepts.</p>
+<figure>
+<img class="shot shot-light" src="../img/docs/tui-settings-limits-light.webp" alt="The Settings dialog filtered on limits: Most memory one command may use (limits.command_memory, default) selected, then Scripts wait for a limit to lift, More commands that count as heavy, Heavy runs at once on this machine (1 by default), Longest wait for a heavy-run slot (30m), That wait when nobody watches (10m), Longest wait for a limit to lift (6h), Commands that never count as heavy; 8 of 11; below, limits.command_memory, now default, and what it does" width="1000" height="593" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/tui-settings-limits-dark.webp" alt="The Settings dialog filtered on limits: Most memory one command may use (limits.command_memory, default) selected, then Scripts wait for a limit to lift, More commands that count as heavy, Heavy runs at once on this machine (1 by default), Longest wait for a heavy-run slot (30m), That wait when nobody watches (10m), Longest wait for a limit to lift (6h), Commands that never count as heavy; 8 of 11; below, limits.command_memory, now default, and what it does" width="1000" height="593" loading="lazy" decoding="async">
+<figcaption><code>/settings</code> with <code>limits</code> typed: the caps and the heavy-run settings, each with its help. A demo setup.</figcaption>
+</figure></li><li><p>Press <code>Enter</code> on one, type the new value (empty goes back to the default), and <code>Enter</code> again: it is saved to your
+own <code>config.yaml</code>.</p></li><li><p>Start a new session: the caps are read when a session starts.</p></li></ol>
 <p>Or in <code>config.yaml</code>:</p>
 <div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">harness:</span>
 <span class="t-k">  limits:</span>

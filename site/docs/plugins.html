@@ -78,6 +78,11 @@ machine (or connect to the addresses listed), and its skills, commands and agent
 give the model instructions, and an agent may use a model of its own. Exactly these files: an update
 or a changed file is asked about again.
 /plugin trust hookify@claude-plugins-official trusts it as listed; it loads in the next session.</code></pre></div>
+<p>From a folder on your machine it looks the same, pinned to the files it read:</p>
+<figure>
+<img class="shot shot-light" src="../img/docs/tui-plugin-install-light.webp" alt="/plugin install ~/plugins/acme-format answers: Installed acme-format@folder with its sha256; plugin acme-format@folder 1.2.0, from /home/demo/plugins/acme-format, Go formatting checks for the Acme services; skills: /acme-format:check; commands: /acme-format:fmt; hook on PostToolUse edit_file|write_file: gofmt -l .; what trusting it means; and /plugin trust acme-format@folder trusts it as listed, it loads in the next session" width="1000" height="436" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/tui-plugin-install-dark.webp" alt="/plugin install ~/plugins/acme-format answers: Installed acme-format@folder with its sha256; plugin acme-format@folder 1.2.0, from /home/demo/plugins/acme-format, Go formatting checks for the Acme services; skills: /acme-format:check; commands: /acme-format:fmt; hook on PostToolUse edit_file|write_file: gofmt -l .; what trusting it means; and /plugin trust acme-format@folder trusts it as listed, it loads in the next session" width="1000" height="436" loading="lazy" decoding="async">
+<figcaption>Everything a plugin brings, listed before anything of it loads. A demo setup.</figcaption>
+</figure>
 <p>In a terminal, <code>maple-harness plugin install</code> asks you right away whether to trust it.</p>
 <h2 id="trust-a-plugin">Trust a plugin <a class="anchor" href="#trust-a-plugin" aria-label="Link to this heading">#</a></h2>
 <p><code>/plugin show &lt;id&gt;</code> lists what a plugin brings; <code>/plugin trust &lt;id&gt;</code> then trusts exactly what was listed. Trust is

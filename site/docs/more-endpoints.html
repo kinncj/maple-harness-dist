@@ -74,6 +74,10 @@ the model's own id.</p>
 guardrails, or by a classification model you run yourself. Off until you set it up, on the setup page (<strong>Guards &amp; limits</strong>, fold <strong>Moderation on this machine</strong>, which needs a
 page password) or with <code>moderations:</code> in <code>config.yaml</code>;
 without it, every moderation request goes to a provider as above.</p>
+<figure>
+<img class="shot shot-light" src="../img/docs/setup-moderation-light.webp" alt="Guards &amp; limits on the setup page, the fold Moderation on this machine opened, from the next request: Serve /v1/moderations here, the model builtin runs your built-in guardrails and each classifier is a local classification model behind one of your providers; Builtin with its (?) and the names no-secrets, no-pii; Classifiers, none yet, with Add; Save and Discard changes" width="846" height="449" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/setup-moderation-dark.webp" alt="Guards &amp; limits on the setup page, the fold Moderation on this machine opened, from the next request: Serve /v1/moderations here, the model builtin runs your built-in guardrails and each classifier is a local classification model behind one of your providers; Builtin with its (?) and the names no-secrets, no-pii; Classifiers, none yet, with Add; Save and Discard changes" width="846" height="449" loading="lazy" decoding="async">
+<figcaption>The same settings on the setup page, signed in with the page password. A demo setup.</figcaption>
+</figure>
 <div class="codeblock"><span class="lang">YAML</span><pre><code class="language-yaml"><span class="t-k">guardrails:</span>
 <span class="t-k">  - name:</span> no-secrets
 <span class="t-k">    type:</span> secrets
@@ -102,6 +106,10 @@ moderation shape: each <code>flag</code> label is a category, flagged at or abov
 serves its API elsewhere (it must end in <code>/classify</code> or <code>/predict</code>). It is asked like any request to that provider:
 model lists, budgets and a usage line (surface <code>moderations</code>).</li><li><strong>Text only.</strong> The built-in model and classifiers check strings and <code>{"type": "text"}</code> parts; an image input is
 refused with <code>400</code>. At most 256 inputs per request.</li><li>A guardrail can use any of these as its check: see the <code>moderation</code> type in <a href="guardrails.html">Guardrails</a>.</li></ul>
+<figure>
+<img class="shot shot-light" src="../img/docs/term-moderation-builtin-light.webp" alt="A curl to the proxy&#x27;s /v1/moderations with model builtin and two inputs, one holding an AWS-style example access key and one about an order that shipped, through jq: model builtin; the first result flagged true, with categories no-secrets true and no-pii false and their scores 1 and 0; the second flagged false, both categories false, scores 0" width="1000" height="612" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/term-moderation-builtin-dark.webp" alt="A curl to the proxy&#x27;s /v1/moderations with model builtin and two inputs, one holding an AWS-style example access key and one about an order that shipped, through jq: model builtin; the first result flagged true, with categories no-secrets true and no-pii false and their scores 1 and 0; the second flagged false, both categories false, scores 0" width="1000" height="612" loading="lazy" decoding="async">
+<figcaption>Two guardrails as the moderation model <code>builtin</code>, answered on this machine: the key is flagged by <code>no-secrets</code>, the order line passes. A demo setup.</figcaption>
+</figure>
 <p><strong>Prices for images and audio.</strong> These answers state no price, so a request costs nothing in the usage log until
 you give the model a price per unit, on the setup page (<strong>Providers</strong>, <strong>Model details and cloud accounts</strong>) or in
 <code>config.yaml</code>. The proxy then counts what the request used and records the

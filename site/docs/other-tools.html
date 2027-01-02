@@ -94,6 +94,10 @@ or export it to CSV or Parquet (<a href="usage-export.html">Your usage data</a>)
 <ul><li><strong><code>agent</code></strong> is taken from the tool's User-Agent. Claude Code shows as <code>claude-code</code>, OpenCode as <code>opencode</code> and Codex as <code>codex</code>.
 pi, Copilot CLI and Hermes show as <code>other</code>.</li><li><strong><code>client</code></strong> is the label of the access token a tool used. That is the reliable way to separate tools on other
 machines, or two tools that both show as <code>other</code>: give each one its own token.</li></ul>
+<figure>
+<img class="shot shot-light" src="../img/docs/term-usage-by-agent-light.webp" alt="maple-proxy usage query --group-by agent --metrics requests,input_tokens,output_tokens: a table with one row for maple-harness (45 requests), one for claude-code (2 requests), and the total, with input and output tokens for each" width="1000" height="132" loading="lazy" decoding="async"><img class="shot shot-dark" src="../img/docs/term-usage-by-agent-dark.webp" alt="maple-proxy usage query --group-by agent --metrics requests,input_tokens,output_tokens: a table with one row for maple-harness (45 requests), one for claude-code (2 requests), and the total, with input and output tokens for each" width="1000" height="132" loading="lazy" decoding="async">
+<figcaption>Maple Harness sessions and a real Claude Code run through the same proxy, told apart by <code>agent</code>. A demo setup with a scripted model.</figcaption>
+</figure>
 <p>The <strong>Cache</strong> card (hit rate and cache tokens, per model and per client) and the <strong>Savings</strong> card (what the proxy's
 own settings saved and cost, each figure marked measured or estimated) include these tools' requests. The
 <strong>Sessions</strong> card does not. It groups requests by a session id that Maple Harness sends and these tools do not.</p>
