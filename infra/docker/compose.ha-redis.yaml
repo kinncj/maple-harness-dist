@@ -20,7 +20,7 @@
 #   # settings, or does not start, and says why in its log
 #   # printf '%s' "$OPENAI_API_KEY" > secrets/provider.openai.api_key
 #   chmod 644 secrets/*      # the proxy reads them as user 65532; the folder stays private
-#   echo MAPLE_VERSION=v4.1.5 > .env   # the release TAG, WITH its leading v: the build downloads it
+#   echo MAPLE_VERSION=v4.1.6 > .env   # the release TAG, WITH its leading v: the build downloads it
 #   docker compose -f compose.ha-redis.yaml up -d --build
 #   # With Podman, build with a BuildKit pinned by digest (BUILDX_BUILDER; the Docker page has the line)
 #

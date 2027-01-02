@@ -35,9 +35,9 @@ From 3.0, the image is published, built from `docker/Dockerfile` for linux/amd64
 cosign, keyless) and with an SBOM and build provenance, on Docker Hub (tags `proxy-4.1.4`, `proxy-4.1`, `proxy-latest`: the release without a leading v):
 
 ```sh
-docker pull docker.io/kinncj/maple-harness:proxy-4.1.5
-cosign verify docker.io/kinncj/maple-harness:proxy-4.1.5 \
-  --certificate-identity https://github.com/kinncj/maple-harness-dist/.github/workflows/image.yml@refs/tags/v4.1.5 \
+docker pull docker.io/kinncj/maple-harness:proxy-4.1.6
+cosign verify docker.io/kinncj/maple-harness:proxy-4.1.6 \
+  --certificate-identity https://github.com/kinncj/maple-harness-dist/.github/workflows/image.yml@refs/tags/v4.1.6 \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
@@ -45,8 +45,8 @@ Or build it yourself, from any published release (`MAPLE_VERSION` is the release
 
 ```sh
 cd docker
-docker buildx build --build-arg MAPLE_VERSION=v4.1.5 \
-  --platform linux/amd64,linux/arm64 -t registry.example.com/you/maple-proxy:4.1.5 --push .
+docker buildx build --build-arg MAPLE_VERSION=v4.1.6 \
+  --platform linux/amd64,linux/arm64 -t registry.example.com/you/maple-proxy:4.1.6 --push .
 ```
 
 With Helm (3.0 and later):
@@ -54,14 +54,14 @@ With Helm (3.0 and later):
 ```sh
 kubectl create namespace maple
 kubectl -n maple create secret generic maple-proxy --from-file=access.proxy_tokens=./proxy_tokens
-helm install maple-proxy oci://registry-1.docker.io/kinncj/maple-proxy --version 4.1.5 -n maple --set existingSecret=maple-proxy
+helm install maple-proxy oci://registry-1.docker.io/kinncj/maple-proxy --version 4.1.6 -n maple --set existingSecret=maple-proxy
 ```
 
 Or with Kustomize:
 
 ```sh
 cd config/single        # or config/ha-shared, or config/ha
-kustomize edit set image maple-proxy=docker.io/kinncj/maple-harness:proxy-4.1.5   # the release you run
+kustomize edit set image maple-proxy=docker.io/kinncj/maple-harness:proxy-4.1.6   # the release you run
 # edit the Secret (manifest/maple-proxy/secret.example.yaml, and config/ha's patch) first
 kubectl apply -k .
 ```

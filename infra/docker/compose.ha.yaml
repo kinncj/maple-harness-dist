@@ -10,7 +10,7 @@
 #   printf 'redis://:%s@redis:6379/0' "$(cat secrets/redis_password)" > secrets/redis_url
 #   printf 'postgres://maple:%s@postgres:5432/maple?sslmode=disable' "$(cat secrets/postgres_password)" > secrets/postgres_dsn
 #   chmod 644 secrets/*      # the proxy reads them as user 65532; the folder stays private
-#   echo MAPLE_VERSION=v4.1.5 > .env   # the release TAG, WITH its leading v: the build downloads it
+#   echo MAPLE_VERSION=v4.1.6 > .env   # the release TAG, WITH its leading v: the build downloads it
 #   docker compose -f compose.ha.yaml up -d --build
 #   # With Podman, build with a BuildKit pinned by digest (BUILDX_BUILDER; the Docker page has the line)
 #
